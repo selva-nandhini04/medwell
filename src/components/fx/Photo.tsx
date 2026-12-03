@@ -1,0 +1,38 @@
+import type { CSSProperties } from 'react'
+
+/** Responsive graded photo from public/img/photos (see scripts/prepare-photos.mjs). */
+export function Photo({
+  name,
+  alt,
+  duo = false,
+  className = '',
+  style,
+  eager = false,
+  sizes = '(max-width: 768px) 100vw, 60vw',
+}: {
+  name: string
+  alt: string
+  duo?: boolean
+  className?: string
+  style?: CSSProperties
+  eager?: boolean
+  sizes?: string
+}) {
+  const base = `/img/photos/${name}${duo ? '-duo' : ''}`
+  return (
+    <img
+      src={`${base}.webp`}
+      srcSet={`${base}-sm.webp 800w, ${base}.webp 1600w`}
+      sizes={sizes}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      draggable={false}
+      className={className}
+      style={style}
+    />
+  )
+}
+
+export const photoUrl = (name: string, duo = false, small = false) =>
+  `/img/photos/${name}${duo ? '-duo' : ''}${small ? '-sm' : ''}.webp`

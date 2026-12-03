@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="620" viewBox="0 0 520 620">
+  <!--
+    Original artwork for Medwell: a late-term fetus in profile, facing right, in the classic
+    tight curl: an oversized head bowed chin-to-chest, C-shaped spine, knees drawn up beneath
+    the face, shins folded back with the foot near the seat, a fist at the mouth, and the cord.
+    Every limb is outlined by a dark gap, so each one stays legible once turned into dots.
+    One key light from the upper right shades the forms; particle density follows brightness.
+  -->
+  <defs>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="380" cy="120" r="600">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.32" stop-color="#e2e2e2"/>
+      <stop offset="0.65" stop-color="#9c9c9c"/>
+      <stop offset="1" stop-color="#404040"/>
+    </radialGradient>
+    <radialGradient id="dome" gradientUnits="userSpaceOnUse" cx="330" cy="110" r="210">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="ao" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+  </defs>
+  <rect width="520" height="620" fill="#000"/>
+  <g transform="translate(16 4) scale(0.94)" stroke-linejoin="round">
+
+    <!-- torso: C-curved back from the nape to the seat -->
+    <path fill="url(#light)" d="
+      M178 222 C112 282 74 380 86 470 C96 548 150 604 226 612
+      C262 616 290 604 300 588 L318 470 C300 420 278 360 262 300 Z"/>
+    <!-- shade along the spine so the back curls away from the light -->
+    <path d="M170 236 C110 300 82 390 94 470 C104 540 150 594 222 604" fill="none" stroke="#000" stroke-width="34" opacity="0.45" filter="url(#ao)"/>
+
+    <!-- near shin folded back beneath the thigh -->
+    <path fill="url(#light)" stroke="#000" stroke-width="6" d="
+      M436 428 C462 438 468 470 450 492 C412 532 364 570 324 600
+      C304 614 278 602 288 580 C322 544 378 492 418 450 Z"/>
+    <!-- foot at the seat, toes forward -->
+    <path fill="url(#light)" stroke="#000" stroke-width="6" d="
+      M286 584 C316 574 360 578 392 590 C410 598 406 618 388 618
+      C352 620 316 616 296 610 C278 604 274 590 286 584 Z"/>
+    <path d="M380 594 L384 616 M368 592 L370 617 M356 590 L357 617" stroke="#000" stroke-width="1.8" opacity="0.55" filter="url(#soft)"/>
+
+    <!-- near thigh drawn up, knee tucked under the chin -->
+    <path d="M200 528 C262 474 330 414 386 380" fill="none" stroke="#000" stroke-width="14" opacity="0.6" filter="url(#ao)"/>
+    <path fill="url(#light)" stroke="#000" stroke-width="6" d="
+      M206 520 C262 470 330 410 386 374 C424 352 466 374 466 410
+      C466 440 448 456 426 466 C372 500 304 558 256 596
+      C220 620 176 572 206 520 Z"/>
+
+    <!-- umbilical cord, looping in front of the legs -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M300 470 C340 486 392 482 428 470 C462 458 488 476 484 504 C480 532 446 540 420 530" stroke="#000" stroke-width="17"/>
+      <path d="M300 470 C340 486 392 482 428 470 C462 458 488 476 484 504 C480 532 446 540 420 530" stroke="url(#light)" stroke-width="10"/>
+      <path d="M300 470 C340 486 392 482 428 470 C462 458 488 476 484 504 C480 532 446 540 420 530" stroke="#000" stroke-width="10" stroke-dasharray="2.5 9" opacity="0.35"/>
+    </g>
+
+    <!-- head: large cranium, bowed so the face turns down towards the knees -->
+    <path fill="url(#light)" stroke="#000" stroke-width="6" d="
+      M300 38 C382 38 442 96 444 170 C445 194 440 210 434 220
+      C442 228 442 240 434 247 C436 256 430 264 422 266
+      C424 274 418 282 408 284 C406 296 394 306 376 308
+      C352 310 322 300 302 290 C252 292 204 272 178 232
+      C152 192 156 112 196 72 C222 48 260 38 300 38 Z"/>
+    <path fill="url(#dome)" d="M300 50 C370 50 428 100 430 168 C380 150 290 130 200 150 C196 100 236 50 300 50 Z"/>
+    <!-- shadow where the chin meets the chest -->
+    <path d="M206 262 C240 290 280 302 320 304" fill="none" stroke="#000" stroke-width="10" opacity="0.6" filter="url(#ao)"/>
+
+    <!-- near arm: upper arm down the side, forearm up, fist at the mouth -->
+    <path fill="url(#light)" stroke="#000" stroke-width="6" d="
+      M226 318 C250 304 276 318 278 344 C281 378 292 408 292 434
+      C292 460 262 466 250 446 C240 420 232 386 228 360 C225 344 214 330 226 318 Z"/>
+    <path fill="url(#light)" stroke="#000" stroke-width="6" d="
+      M262 430 C292 398 330 358 354 328 C368 312 394 320 390 342
+      C372 376 332 420 296 456 C276 472 246 452 262 430 Z"/>
+    <ellipse cx="388" cy="316" rx="28" ry="23" transform="rotate(-32 388 316)" fill="url(#light)" stroke="#000" stroke-width="6"/>
+    <path d="M374 302 Q 390 306 402 318 M368 314 Q 382 320 392 334" stroke="#000" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.7" filter="url(#soft)"/>
+
+    <!-- closed eye, ear, nostril, lips: quiet strokes -->
+    <g fill="none" stroke="#000" stroke-linecap="round" filter="url(#soft)">
+      <path d="M380 206 Q 398 216 416 210" stroke-width="3.4" opacity="0.85"/>
+      <path d="M374 188 Q 394 180 414 186" stroke-width="1.8" opacity="0.4"/>
+      <path d="M426 242 Q 431 246 435 244" stroke-width="2.2" opacity="0.7"/>
+      <path d="M412 270 Q 418 272 422 268" stroke-width="2.2" opacity="0.7"/>
+      <path d="M262 176 C244 182 238 204 244 222 C250 236 262 240 274 232" stroke-width="4" opacity="0.8"/>
+      <path d="M258 196 C254 206 256 218 262 222" stroke-width="2" opacity="0.6"/>
+    </g>
+  </g>
+</svg>

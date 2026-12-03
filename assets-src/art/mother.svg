@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="1000" viewBox="0 0 500 1000">
+  <!--
+    Original artwork for Medwell: an expectant mother, front-facing, in a flowing gown,
+    head gently lowered, one hand resting on top of her belly, the other cradling it.
+    Built for particle sampling: strong value contrast (bright belly and hands, darker gown),
+    and shadow gaps that separate the arms from the body so the form survives as dots.
+    The face is featureless on purpose: she is every mother, not a particular person.
+  -->
+  <defs>
+    <radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="292" cy="300" r="420">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#cfcfcf"/>
+      <stop offset="1" stop-color="#5c5c5c"/>
+    </radialGradient>
+    <radialGradient id="gown" gradientUnits="userSpaceOnUse" cx="290" cy="560" r="520">
+      <stop offset="0" stop-color="#8e8e8e"/>
+      <stop offset="0.55" stop-color="#4e4e4e"/>
+      <stop offset="1" stop-color="#161616"/>
+    </radialGradient>
+    <radialGradient id="belly" gradientUnits="userSpaceOnUse" cx="270" cy="532" r="140">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.45" stop-color="#e2e2e2" stop-opacity="0.95"/>
+      <stop offset="0.8" stop-color="#9c9c9c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7c7c7c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="face" gradientUnits="userSpaceOnUse" cx="264" cy="80" r="92">
+      <stop offset="0" stop-color="#f2f2f2"/>
+      <stop offset="0.6" stop-color="#a8a8a8"/>
+      <stop offset="1" stop-color="#4c4c4c"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a5a5a"/>
+      <stop offset="1" stop-color="#1a1a1a"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4b4b4" stop-opacity="0.0"/>
+      <stop offset="0.25" stop-color="#b4b4b4" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#b4b4b4" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="blur6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <rect width="500" height="1000" fill="#000"/>
+
+  <!-- long hair falling behind the shoulders -->
+  <path fill="url(#hair)" d="M250 40 C300 40 330 82 332 134 C336 206 338 270 326 336
+    C312 346 296 334 292 312 L208 312 C204 334 188 346 174 336
+    C162 270 164 206 168 134 C170 82 200 40 250 40 Z"/>
+
+  <!-- shoulders, neck and upper chest -->
+  <path fill="url(#skin)" d="M228 158 C230 182 226 202 216 214 C196 222 180 230 172 246
+    L328 246 C320 230 304 222 284 214 C274 202 270 182 272 158 Z"/>
+  <path fill="url(#skin)" d="M172 246 C168 262 170 280 176 292 L324 292 C330 280 332 262 328 246 Z"/>
+
+  <!-- the gown: scoop neckline, empire line beneath the bust, belly, then a long fall -->
+  <path fill="url(#gown)" d="
+    M176 258 C206 270 226 300 250 304 C274 300 294 270 324 258
+    C330 290 326 330 318 362
+    C346 410 362 470 358 534 C354 598 332 640 318 662
+    C334 760 356 870 384 986 L116 986
+    C144 870 166 760 182 662
+    C168 640 146 598 142 534 C138 470 154 410 182 362
+    C174 330 170 290 176 258 Z"/>
+  <!-- empire seam under the bust -->
+  <path d="M184 364 C214 380 286 380 316 364" fill="none" stroke="#000" stroke-width="7" opacity="0.6" filter="url(#blur3)"/>
+  <!-- the belly's light, glowing through the gown -->
+  <ellipse cx="256" cy="530" rx="116" ry="132" fill="url(#belly)"/>
+  <!-- the fall of fabric -->
+  <g fill="none" stroke="url(#fold)" stroke-linecap="round" filter="url(#blur3)">
+    <path d="M214 676 C204 780 190 880 172 980" stroke-width="10"/>
+    <path d="M262 680 C266 780 272 880 280 980" stroke-width="8"/>
+    <path d="M300 672 C316 770 334 870 352 980" stroke-width="10"/>
+  </g>
+  <path d="M190 668 C230 690 274 690 312 668" fill="none" stroke="#000" stroke-width="12" opacity="0.6" filter="url(#blur6)"/>
+
+  <!-- head, lowered towards the belly -->
+  <path fill="url(#face)" d="M250 54 C280 54 300 80 300 116 C300 148 282 172 250 174 C218 172 200 148 200 116 C200 80 220 54 250 54 Z"/>
+  <path d="M220 160 C236 172 264 172 280 160" fill="none" stroke="#000" stroke-width="8" opacity="0.5" filter="url(#blur3)"/>
+  <!-- front hair, centre parting, framing the face -->
+  <path fill="url(#hair)" d="M250 44 C292 44 312 80 304 126 C296 98 276 78 252 72 C228 78 206 98 196 126 C188 80 208 44 250 44 Z"/>
+  <path fill="url(#hair)" d="M204 106 C194 160 196 226 184 306 C198 302 208 272 212 238 C216 198 214 148 204 106 Z"/>
+  <path fill="url(#hair)" d="M296 106 C306 160 304 226 316 306 C302 302 292 272 288 238 C284 198 286 148 296 106 Z"/>
+
+  <!-- arms: a dark gap first, so each arm reads as its own form -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- left (viewer's left): resting on top of the belly -->
+    <path d="M170 262 C150 306 148 380 160 434 C176 466 204 476 234 468" stroke="#000" stroke-width="40"/>
+    <path d="M170 262 C150 306 148 380 160 434" stroke="url(#skin)" stroke-width="27"/>
+    <path d="M160 434 C176 466 204 476 234 468" stroke="url(#skin)" stroke-width="23"/>
+    <!-- right: cradling from below -->
+    <path d="M330 262 C352 312 356 398 346 462 C342 552 318 622 282 648" stroke="#000" stroke-width="40"/>
+    <path d="M330 262 C352 312 356 398 346 462" stroke="url(#skin)" stroke-width="27"/>
+    <path d="M346 462 C342 552 318 622 282 648" stroke="url(#skin)" stroke-width="23"/>
+  </g>
+
+  <!-- hands, bright, with quiet creases -->
+  <path fill="#000" filter="url(#blur3)" opacity="0.8" d="M222 456 C250 442 294 448 310 466 C318 480 304 498 282 500 C258 502 234 494 224 484 C216 474 214 462 222 456 Z"/>
+  <path fill="url(#skin)" d="M226 458 C250 446 290 450 304 466 C312 478 300 494 280 496 C258 498 236 492 226 482 C218 474 218 464 226 458 Z"/>
+  <path d="M262 462 C276 466 290 474 298 484 M256 474 C270 480 282 488 288 496" stroke="#000" stroke-width="2" opacity="0.55" fill="none" filter="url(#blur1)"/>
+
+  <path fill="#000" filter="url(#blur3)" opacity="0.8" d="M290 636 C264 626 220 628 202 644 C194 656 202 674 224 680 C248 684 274 680 288 668 C296 660 298 644 290 636 Z"/>
+  <path fill="url(#skin)" d="M286 640 C262 630 222 632 206 646 C198 656 206 672 226 676 C248 680 272 676 284 666 C292 658 294 646 286 640 Z"/>
+  <path d="M250 644 C236 646 222 652 214 660 M254 656 C240 660 228 666 222 672" stroke="#000" stroke-width="2" opacity="0.55" fill="none" filter="url(#blur1)"/>
+</svg>
