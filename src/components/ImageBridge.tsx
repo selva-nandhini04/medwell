@@ -50,10 +50,10 @@ export function ImageBridge() {
 
         <motion.div
           style={{ opacity: textO, y: textY }}
-          className="absolute inset-x-0 bottom-[10vh] mx-auto max-w-[1400px] px-6 md:px-12"
+          className="absolute inset-x-0 bottom-[max(2rem,9vh)] mx-auto max-w-[1400px] px-6 md:px-12"
         >
-          <p className="kicker mb-5">Since 2021, in Thanjavur</p>
-          <h2 className="display max-w-[16ch] text-[3rem] sm:text-7xl lg:text-[7.5rem]">
+          <p className="kicker mb-[clamp(0.5rem,2.2vh,1.25rem)]">Since 2021, in Thanjavur</p>
+          <h2 className="display t-bridge max-w-[16ch]">
             Where every woman’s <em className="accent text-glow">story</em> matters.
           </h2>
         </motion.div>

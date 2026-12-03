@@ -143,14 +143,14 @@ export function Journey({ ready }: { ready: boolean }) {
         {/* ---------- HERO ---------- */}
         <motion.div
           style={{ opacity: heroOpacity, y: heroY, filter: heroBlur, pointerEvents: heroPointer }}
-          className="absolute inset-0 mx-auto flex max-w-[1400px] flex-col justify-start px-6 pt-28 md:justify-center md:px-12 md:pt-0 [@media(max-height:520px)]:justify-start [@media(max-height:520px)]:pt-[4.6rem]"
+          className="absolute inset-0 mx-auto flex max-w-[1400px] flex-col justify-start px-6 pt-[calc(4.75rem+4vh)] wide:justify-center wide:px-12 wide:pb-[max(2.5rem,7vh)] wide:pt-[5.25rem]"
         >
           <div className="max-w-[48rem]">
             <motion.p
               initial={{ opacity: 0 }}
               animate={ready ? { opacity: 1 } : {}}
               transition={{ duration: 1.2, delay: 0.1 }}
-              className="kicker mb-6 md:mb-8 [@media(max-height:520px)]:mb-3"
+              className="kicker mb-[clamp(0.6rem,2.6vh,2rem)]"
             >
               Women's Speciality Clinic · Thanjavur
             </motion.p>
@@ -160,12 +160,12 @@ export function Journey({ ready }: { ready: boolean }) {
                 animateOnMount
                 delay={0.25}
                 stagger={0.07}
-                className="display text-[3rem] sm:text-7xl lg:text-[5rem] xl:text-[5.8rem] [@media(max-height:520px)]:text-[2.2rem]"
+                className="display t-hero"
                 text={'Every Beautiful\n*Beginning* Deserves\nExtraordinary *Care.*'}
               />
             )}
             {!ready && (
-              <h1 className="display text-[3rem] opacity-0 sm:text-7xl lg:text-[5rem] xl:text-[5.8rem]">
+              <h1 className="display t-hero opacity-0">
                 Every Beautiful Beginning Deserves Extraordinary Care.
               </h1>
             )}
@@ -173,7 +173,7 @@ export function Journey({ ready }: { ready: boolean }) {
               initial={{ opacity: 0, y: 16 }}
               animate={ready ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-[30rem] text-base leading-relaxed text-muted md:mt-8 md:text-lg [@media(max-height:520px)]:hidden"
+              className="gap-fluid max-w-[30rem] text-[clamp(0.95rem,2.3vh,1.125rem)] leading-relaxed text-muted [@media(max-height:480px)]:hidden"
             >
               Compassionate women's healthcare, guided by expertise and dedicated to every stage of your journey.
             </motion.p>
@@ -181,7 +181,7 @@ export function Journey({ ready }: { ready: boolean }) {
               initial={{ opacity: 0, y: 16 }}
               animate={ready ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1, delay: 1.3, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 flex flex-wrap items-center gap-6 md:mt-12 [@media(max-height:520px)]:mt-5"
+              className="mt-[clamp(1rem,4.4vh,3rem)] flex flex-wrap items-center gap-x-6 gap-y-3"
             >
               <Cta href="#appointment">Book an appointment</Cta>
               <a href="#services" className="link-draw px-2 text-text/90">
@@ -194,7 +194,7 @@ export function Journey({ ready }: { ready: boolean }) {
         {/* scroll cue */}
         <motion.div
           style={{ opacity: cueOpacity }}
-          className="pointer-events-none absolute bottom-7 left-1/2 hidden -translate-x-1/2 md:flex flex-col items-center gap-3 text-muted [@media(max-height:520px)]:!hidden"
+          className="pointer-events-none absolute bottom-7 left-1/2 hidden -translate-x-1/2 wide:flex flex-col items-center gap-3 text-muted [@media(max-height:640px)]:!hidden"
           aria-hidden
         >
           <span className="accent text-sm">scroll to begin</span>
@@ -211,14 +211,14 @@ export function Journey({ ready }: { ready: boolean }) {
         <Scene
           p={scrollYProgress}
           at={[0.14, 0.19, 0.28, 0.32]}
-          className="absolute inset-x-0 top-24 mx-auto flex max-w-[1400px] px-6 md:inset-y-0 md:top-0 md:items-center md:justify-end md:px-12"
+          className="absolute inset-x-0 top-24 mx-auto flex max-w-[1400px] px-6 wide:inset-y-0 wide:top-0 wide:items-center wide:justify-end wide:px-12"
         >
-          <div className="max-w-[34rem] md:pr-[2vw]">
+          <div className="max-w-[34rem] wide:pr-[2vw]">
             <p className="kicker mb-5">The beginning</p>
-            <h2 className="display text-[2.4rem] sm:text-6xl lg:text-[4.2rem] [@media(max-height:520px)]:max-w-[22rem] [@media(max-height:520px)]:text-[1.9rem]">
+            <h2 className="display t-panel">
               Every journey begins with a <em className="accent text-glow">little wonder.</em>
             </h2>
-            <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-muted md:text-base [@media(max-height:520px)]:hidden">{PHILOSOPHY.origin}</p>
+            <p className="gap-fluid max-w-md text-[clamp(0.9rem,2.2vh,1rem)] leading-relaxed text-muted [@media(max-height:600px)]:hidden">{PHILOSOPHY.origin}</p>
           </div>
         </Scene>
 
@@ -226,11 +226,11 @@ export function Journey({ ready }: { ready: boolean }) {
         <Scene
           p={scrollYProgress}
           at={[0.36, 0.41, 0.5, 0.55]}
-          className="absolute inset-x-0 top-24 mx-auto max-w-[1400px] px-6 md:bottom-[14vh] md:top-auto md:px-12"
+          className="absolute inset-x-0 top-24 mx-auto max-w-[1400px] px-6 wide:bottom-[14vh] wide:top-auto wide:px-12"
         >
           <div className="max-w-[22rem]">
             <p className="kicker mb-4">Becoming</p>
-            <p className="accent text-2xl leading-snug text-text md:text-[2rem] [@media(max-height:520px)]:text-xl">
+            <p className="accent t-quote leading-snug text-text">
               “Pregnancy is not just a medical event. It is a profound human transformation.”
             </p>
           </div>
@@ -240,9 +240,9 @@ export function Journey({ ready }: { ready: boolean }) {
         <Scene
           p={scrollYProgress}
           at={[0.62, 0.68, 0.82, 0.88]}
-          className="absolute inset-x-0 top-20 mx-auto flex max-w-[1400px] px-6 md:inset-y-0 md:top-0 md:items-end md:pb-[12vh] md:px-12"
+          className="absolute inset-x-0 top-28 mx-auto flex max-w-[1400px] px-6 wide:inset-y-[max(0px,calc((100svh-1080px)/2))] wide:items-end wide:pb-[min(12vh,130px)] wide:px-12"
         >
-          <h2 className="display max-w-[32rem] text-[2.3rem] sm:text-6xl lg:text-[4rem] [@media(max-height:520px)]:max-w-[22rem] [@media(max-height:520px)]:text-[1.9rem]">
+          <h2 className="display t-panel max-w-[min(32rem,90vw)] wide:max-w-[clamp(18rem,calc(50%-min(17vh,184px)-1rem),32rem)]">
             Some journeys change everything.
             <em className="accent mt-2 block text-glow">We’re here for every moment.</em>
           </h2>

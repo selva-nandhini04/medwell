@@ -30,3 +30,5 @@ undefined/
 # Only the derived dot-density map (public/particles/fetus.png) ships.
 assets-src/reference/
 .vercel
+
+.vercel

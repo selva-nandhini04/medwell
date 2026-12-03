@@ -57,17 +57,17 @@ export function CurvedGallery({ reduced }: { reduced: boolean }) {
 
   return (
     <section ref={ref} aria-labelledby="gallery-title" className="relative h-[340svh] bg-ink-950">
-      <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-[4.75rem] [justify-content:safe_center]">
         <div
           aria-hidden
           className="absolute inset-0"
           style={{ background: 'radial-gradient(60% 50% at 50% 60%, rgba(40,17,62,0.75), transparent 75%)' }}
         />
-        <div className="relative mx-auto mb-10 w-full max-w-[1400px] px-6 md:mb-14 md:px-12">
-          <Kicker>A gallery of beginnings</Kicker>
+        <div className="relative mx-auto mb-[clamp(1.25rem,5vh,3.5rem)] w-full max-w-[1400px] px-6 md:px-12">
+          <Kicker className="[@media(max-height:480px)]:hidden">A gallery of beginnings</Kicker>
           <StaggerText
             as="h2"
-            className="display mt-3 text-[2.6rem] sm:text-6xl lg:text-7xl"
+            className="display t-panel mt-2"
             text={'One roof. *One partner.*'}
           />
           <span id="gallery-title" className="sr-only">
@@ -81,7 +81,7 @@ export function CurvedGallery({ reduced }: { reduced: boolean }) {
               ref={(el) => {
                 cards.current[i] = el
               }}
-              className="w-[68vw] shrink-0 will-change-transform sm:w-[42vw] lg:w-[25vw]"
+              className="w-[min(68vw,36vh)] shrink-0 will-change-transform sm:w-[min(42vw,38vh)] lg:w-[min(25vw,42vh)]"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
                 {it.name === 'team' ? (
@@ -96,8 +96,8 @@ export function CurvedGallery({ reduced }: { reduced: boolean }) {
                 )}
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/50 to-transparent" />
               </div>
-              <figcaption className="mt-4 flex items-baseline justify-between gap-4">
-                <span className="accent text-xl text-text/90">{it.caption}</span>
+              <figcaption className="mt-[clamp(0.5rem,1.6vh,1rem)] flex items-baseline justify-between gap-4">
+                <span className="accent text-[clamp(1rem,2.4vh,1.25rem)] text-text/90">{it.caption}</span>
                 <span className="text-xs tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
               </figcaption>
             </figure>

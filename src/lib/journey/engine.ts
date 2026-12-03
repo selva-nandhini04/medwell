@@ -78,10 +78,17 @@ interface Layout {
 }
 
 /** Maps scroll progress (0..1 across the journey) to the stage. Pure function of viewport + progress. */
-export function computeLayout(w: number, h: number, s: number): Layout {
-  const mobile = w < 768
+export function computeLayout(vw: number, vh: number, s: number): Layout {
+  const mobile = !(vw >= 768 && vh <= vw * 1.15) // phones and portrait tablets (matches the CSS "wide" variant)
   // phones held sideways: little height, so the mother stands to the right of the copy
-  const short = !mobile && h < 560
+  const short = !mobile && vh < 560
+  // The figures are composed on a stage no larger than 1920×1080, centred in the viewport, so
+  // very large screens (and browsers zoomed far out) keep the 1080p composition instead of
+  // stretching the mother and thinning her dots out.
+  const w = Math.min(vw, 1920)
+  const h = Math.min(vh, 1080)
+  const ox = (vw - w) / 2
+  const oy = (vh - h) / 2
   const travel = seg(s, 0.08, 0.24)
   const toWomb = seg(s, 0.33, 0.58)
   const motherIn = seg(s, 0.27, 0.46)
@@ -91,18 +98,35 @@ export function computeLayout(w: number, h: number, s: number): Layout {
   const fadeOut = seg(s, 0.86, 0.995)
 
   // mother, centred
-  const mh = mobile ? Math.min(h * 0.7, w * 1.6) : h * 0.86
+  // keep the mother below the fixed nav (~76px) and inside the viewport at any zoom
+  const mTop = mobile ? h * 0.26 : Math.max(h * 0.09, 80)
+  const mh = mobile ? Math.min(h * 0.7, w * 1.6) : Math.min(h * 0.86, h - mTop - h * 0.02)
   const mK = mh / SOURCES.mother.height
   const mw = SOURCES.mother.width * mK
   const mLeft = (short ? w * 0.72 : w * 0.5) - mw * 0.5
-  const mTop = mobile ? h * 0.26 : h * 0.09
+  // (mTop is computed above, before mh)
   const wx = mLeft + WOMB.x * mK
   const wy = mTop + WOMB.y * mK
   const wr = WOMB.r * mK
 
   // fetus path: hero → horizontal journey → curved descent between the mother's hands
-  const S0 = mobile ? Math.min(w * 0.6, h * 0.3) : Math.min(h * 0.66, w * 0.4)
-  const P0 = mobile ? [w * 0.7, h * 0.86] : short ? [w * 0.76, h * 0.55] : [w * 0.72, h * 0.54]
+  // Hero: keep the fetus clear of the headline at any viewport (and so at any browser zoom).
+  // The headline uses .t-hero = clamp(2.2rem, min(7vw, 10.5vh), 6.2rem); its longest line is
+  // about 7.9em wide and it sits in a 1400px container with 3rem padding.
+  let S0: number
+  let P0: number[]
+  if (mobile) {
+    S0 = Math.min(w * 0.6, h * 0.3)
+    P0 = [w * 0.7, h * 0.86]
+  } else {
+    const fontPx = Math.min(99.2, Math.max(35.2, Math.min(w * 0.07, h * 0.105)))
+    const textRight = Math.max(0, (w - 1400) / 2) + 48 + fontPx * 7.9
+    const FW = 0.42 // fetus half-width as a fraction of its size
+    S0 = Math.min(h * 0.66, w * 0.4, (w - textRight - 48) / (FW * 2))
+    S0 = Math.max(S0, Math.min(h * 0.4, w * 0.22))
+    const x = Math.max(w * 0.6, textRight + 24 + S0 * FW)
+    P0 = [Math.min(x, w - S0 * FW - 16), h * (short ? 0.55 : 0.54)]
+  }
   const P1 = mobile ? [w * 0.38, h * 0.68] : [w * 0.26, h * 0.52]
   const C = mobile ? [w * 0.24, h * 0.42] : [w * 0.34, h * 0.24]
   const S1 = S0 * 0.82
@@ -125,23 +149,23 @@ export function computeLayout(w: number, h: number, s: number): Layout {
   }
 
   return {
-    fx,
-    fy,
+    fx: fx + ox,
+    fy: fy + oy,
     fSize,
     fRot,
     fetusForm: 1 - fadeOut * 0.75,
     fetusAlpha: 1 - fadeOut * 0.85,
-    mLeft,
-    mTop,
+    mLeft: mLeft + ox,
+    mTop: mTop + oy,
     mK,
     motherAlpha: motherIn * (1 - fadeOut),
     motherForm: motherForm * (1 - fadeOut * 0.85),
-    wx,
-    wy,
+    wx: wx + ox,
+    wy: wy + oy,
     wr,
     converge: converge * (1 - fadeOut * 0.6),
     wombGlow: wombGlow * (1 - fadeOut),
-    bgShift: travel * w * 0.28 + toWomb * w * 0.1,
+    bgShift: travel * vw * 0.28 + toWomb * vw * 0.1,
     staticAmt: 1 - 0.72 * toWomb,
     bgAlpha: 1 - 0.5 * motherIn,
     global: 1 - fadeOut * 0.55,
@@ -327,6 +351,7 @@ export class JourneyEngine {
   private smX = -9999
   private smY = -9999
   private lastProgress = -1
+  private lastFrame = -1
   private dirty = true
   private onResize = () => this.resize()
   private onMove = (e: PointerEvent) => {
@@ -496,8 +521,12 @@ export class JourneyEngine {
     const bandW = H * 0.07
     const tick = Math.floor(t * 18)
     const out = this.out
-    const ease = reduced ? 1 : 0.11
-    const motherEase = reduced ? 1 : 0.07
+    // easing is scaled to the real frame time, so slow GPUs (or huge, zoomed-out canvases)
+    // form the figures as quickly as a 60fps machine does
+    const dt = this.lastFrame < 0 ? 1 : Math.min(30, Math.max(0.25, (now - this.lastFrame) / (1000 / 60)))
+    this.lastFrame = now
+    const ease = reduced ? 1 : 1 - Math.pow(1 - 0.11, dt)
+    const motherEase = reduced ? 1 : 1 - Math.pow(1 - 0.07, dt)
 
     for (let i = 0; i < this.n; i++) {
       const role = this.role[i]
