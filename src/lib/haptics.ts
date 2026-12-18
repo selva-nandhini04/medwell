@@ -9,11 +9,13 @@
  * Anywhere else (desktop, older iOS) this does nothing.
  */
 
-// [buzz, pause, buzz, …] in ms: a firm thump, then a smaller nudge, as a kick feels
+// [buzz, pause, buzz, …] in ms: a firm thump, then a smaller nudge, as a kick feels.
+// Long enough that a phone's motor spins up fully and the kick is felt in the hand
+// (very short pulses under ~50 ms are too faint on many Android phones).
 const PATTERNS: number[][] = [
-  [38, 85, 22],
-  [30, 60, 16, 110, 26],
-  [45, 95, 18],
+  [120, 90, 60],
+  [100, 70, 45, 130, 70],
+  [140, 110, 55],
 ]
 
 let iosLabel: HTMLLabelElement | null = null
@@ -35,11 +37,12 @@ function iosTick() {
   iosLabel.click()
 }
 
-export function kick() {
+/** Plays a kick on the phone's vibration motor and returns the pattern used, so a sound can follow it. */
+export function kick(): number[] {
   const pattern = PATTERNS[Math.floor(Math.random() * PATTERNS.length)]
   if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
     navigator.vibrate(pattern)
-    return
+    return pattern
   }
   // iOS fallback: one tick per buzz in the pattern
   let t = 0
@@ -50,6 +53,7 @@ export function kick() {
     }
     t += ms
   })
+  return pattern
 }
 
 /**
@@ -59,7 +63,7 @@ export function kick() {
  */
 export function tick(strong = false) {
   if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-    navigator.vibrate(strong ? [18, 45, 18] : 9)
+    navigator.vibrate(strong ? [28, 50, 28] : 14)
     return
   }
   iosTick()

@@ -1,12 +1,13 @@
 import { AnimatePresence, motion, useAnimate } from 'motion/react'
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { kick } from '../../lib/haptics'
+import { kickSound } from '../../lib/sound'
 
 type Ripple = { id: number; x: number; y: number }
 
 /**
  * Tapping or clicking the child (the bump photograph) feels like a baby's kick: a soft ring
- * pulsing out from the touch point and a tiny jolt of the image, plus a kick-shaped vibration
+ * pulsing out from the touch point, a tiny jolt of the image and a soft thump, plus a kick-shaped vibration
  * on any device that can vibrate (Android phones and tablets, iPhone on iOS 18+). Computers
  * have no vibration motor, so there it is the visual kick alone.
  */
@@ -21,7 +22,7 @@ export function KickZone({ children, reduced, className = '' }: { children: Reac
     if (now - lastKick.current < 450) return // let one kick finish before the next
     lastKick.current = now
 
-    kick()
+    kickSound(kick())
     if (reduced) return
     const r = e.currentTarget.getBoundingClientRect()
     const id = nextId.current++
