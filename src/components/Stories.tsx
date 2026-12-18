@@ -36,8 +36,8 @@ export function Stories() {
         <div className="absolute inset-0 bg-gradient-to-b from-ink-950 via-transparent to-ink-950" />
       </div>
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
-        <div className="grid gap-6 md:grid-cols-12">
-          <div className="md:col-span-7">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <Kicker>Patient stories</Kicker>
             <StaggerText
               as="h2"
@@ -45,13 +45,13 @@ export function Stories() {
               text={'Journeys of hope\n*and healing.*'}
             />
           </div>
-          <p className="relative self-end leading-relaxed text-muted md:col-span-4 md:col-start-9 lg:hidden">
+          <p className="relative self-end leading-relaxed text-muted lg:hidden">
             Nothing speaks louder than lived experiences. Here are a few reflections from the women who visit us.
           </p>
         </div>
 
         <div
-          className="mt-16 grid gap-10 overflow-x-clip md:mt-24 md:grid-cols-12"
+          className="mt-16 grid gap-10 overflow-x-clip md:mt-24 lg:grid-cols-12"
           onPointerEnter={() => setPaused(true)}
           onPointerLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
@@ -60,12 +60,12 @@ export function Stories() {
           aria-roledescription="carousel"
           aria-label="Patient stories"
         >
-          <div className="md:col-span-1">
+          <div className="lg:col-span-1">
             <span aria-hidden className="grad-text block font-sans text-8xl font-bold leading-[0.8] md:text-9xl">
               “
             </span>
           </div>
-          <div className="relative min-h-[17rem] md:col-span-10 md:min-h-[15rem] lg:col-span-8" aria-live="polite">
+          <div className="relative min-h-[17rem] md:min-h-[15rem] lg:col-span-8" aria-live="polite">
             <AnimatePresence mode="wait" custom={dir}>
               <motion.figure
                 key={i}

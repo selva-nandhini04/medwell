@@ -54,15 +54,15 @@ export function SupportCircles() {
 export function Faq() {
   return (
     <section aria-labelledby="faq-title" className="relative bg-ink-950 pb-28 md:pb-40">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-6 md:grid-cols-12 md:px-12">
-        <div className="md:col-span-4">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-12 md:px-12">
+        <div className="lg:col-span-4">
           <Kicker>Patient FAQ</Kicker>
-          <h2 id="faq-title" className="display mt-6 text-[2rem] sm:text-5xl">
+          <h2 id="faq-title" className="display mt-6 text-[2rem] sm:text-5xl lg:text-[clamp(2.4rem,3.6vw,3rem)]">
             Questions, <em className="stroke-text">answered.</em>
           </h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted">Answering common hesitations with clarity and warmth.</p>
         </div>
-        <div className="md:col-span-7 md:col-start-6">
+        <div className="lg:col-span-7 lg:col-start-6">
           <ul className="grid gap-3">
             {FAQ.map((f, i) => (
               <Reveal as="li" key={f.q} delay={i * 0.05}>

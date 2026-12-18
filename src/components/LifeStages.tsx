@@ -34,8 +34,8 @@ export function LifeStages() {
   return (
     <section aria-labelledby="stages-title" className="relative bg-ink-950 pb-28 md:pb-44">
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
-        <div className="mb-16 grid gap-8 md:mb-24 md:grid-cols-12">
-          <div className="md:col-span-8">
+        <div className="mb-16 grid gap-8 md:mb-24 lg:grid-cols-12">
+          <div className="lg:col-span-8">
             <Kicker>Life stages</Kicker>
             <StaggerText
               as="h2"
@@ -46,7 +46,7 @@ export function LifeStages() {
               Life stages
             </span>
           </div>
-          <p className="self-end leading-relaxed text-muted md:col-span-3 md:col-start-10">
+          <p className="self-end leading-relaxed text-muted lg:col-span-3 lg:col-start-10">
             Clinical expertise shaped around the physical and emotional needs of each phase of a woman’s life.
           </p>
         </div>

@@ -8,8 +8,9 @@ import {
   useTransform,
   useVelocity,
 } from 'motion/react'
-import { ArrowUpRight, Star } from 'lucide-react'
-import { useRef } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { useIsMobile } from '../lib/hooks'
 import { GOOGLE_REVIEWS } from '../data/clinic'
 import { Kicker, Reveal, StaggerText } from './fx/Text'
 
@@ -27,7 +28,7 @@ function GoogleG({ size = 20 }: { size?: number }) {
   )
 }
 
-function ReviewCard({ r }: { r: Review }) {
+function ReviewCard({ r, className = 'w-[22rem]' }: { r: Review; className?: string }) {
   const initials = r.name
     .replace(/\./g, '')
     .split(' ')
@@ -36,7 +37,7 @@ function ReviewCard({ r }: { r: Review }) {
     .map((w) => w[0])
     .join('')
   return (
-    <figure className="glass flex h-full w-[18.5rem] shrink-0 flex-col p-6 sm:w-[22rem] md:p-7">
+    <figure className={`glass flex h-full shrink-0 flex-col p-6 md:p-7 ${className}`}>
       <div className="flex items-center justify-between">
         <span
           aria-hidden
@@ -114,8 +115,97 @@ function VelocityRow({ items, baseSpeed }: { items: Review[]; baseSpeed: number 
   )
 }
 
+/**
+ * Phones (and reduced motion): a swipeable deck. One card at a time with the next peeking in,
+ * snapping into place, with arrows and a counter. It turns on its own until the visitor
+ * touches it.
+ */
+function SwipeDeck({ items, auto }: { items: Review[]; auto: boolean }) {
+  const ref = useRef<HTMLUListElement>(null)
+  const [i, setI] = useState(0)
+  const [touched, setTouched] = useState(false)
+  const n = items.length
+
+  const go = (k: number) => {
+    const el = ref.current
+    if (!el) return
+    const card = el.children[((k % n) + n) % n] as HTMLElement | undefined
+    if (card) el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' })
+  }
+  const onScroll = () => {
+    const el = ref.current
+    if (!el) return
+    const mid = el.scrollLeft + el.clientWidth / 2
+    let best = 0
+    let bestD = Infinity
+    Array.from(el.children).forEach((c, k) => {
+      const h = c as HTMLElement
+      const d = Math.abs(h.offsetLeft + h.offsetWidth / 2 - mid)
+      if (d < bestD) {
+        bestD = d
+        best = k
+      }
+    })
+    setI(best)
+  }
+  useEffect(() => {
+    if (!auto || touched) return
+    const id = window.setTimeout(() => go(i + 1), 6500)
+    return () => window.clearTimeout(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, auto, touched])
+
+  return (
+    <div role="region" aria-roledescription="carousel" aria-label="Google reviews">
+      <ul
+        ref={ref}
+        onScroll={onScroll}
+        onPointerDown={() => setTouched(true)}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(1.5rem,calc((100%-22rem)/2))] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {items.map((r, k) => (
+          <li key={r.name} className="flex snap-center" aria-label={`${k + 1} of ${n}`}>
+            <ReviewCard r={r} className="w-[min(84vw,22rem)]" />
+          </li>
+        ))}
+      </ul>
+      <div className="mx-auto mt-6 flex max-w-[22rem] items-center justify-between px-6 sm:px-0">
+        <button
+          type="button"
+          onClick={() => {
+            setTouched(true)
+            go(i - 1)
+          }}
+          aria-label="Previous review"
+          className="orb orb--still h-11 w-11"
+        >
+          <ArrowLeft size={17} />
+        </button>
+        <p className="text-sm tabular-nums text-muted" aria-live="polite">
+          <span className="font-semibold text-text">{i + 1}</span> / {n}
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setTouched(true)
+            go(i + 1)
+          }}
+          aria-label="Next review"
+          className="orb orb--still h-11 w-11"
+        >
+          <ArrowRight size={17} />
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export function GoogleReviews() {
   const reduce = useReducedMotion()
+  // phones and tablets get the swipe deck; the drifting rows need a wide screen and a mouse
+  const narrow = useIsMobile(1024)
+  const [touch] = useState(() => window.matchMedia('(hover: none)').matches)
+  const mobile = narrow || touch
   const items = GOOGLE_REVIEWS.items
   const half = Math.ceil(items.length / 2)
   const full = Math.floor(GOOGLE_REVIEWS.rating)
@@ -125,8 +215,8 @@ export function GoogleReviews() {
     <section aria-label="Google reviews" className="relative overflow-hidden bg-ink-950 py-24 md:py-36">
       <div aria-hidden className="absolute left-1/2 top-1/2 h-[50vmax] w-[80vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(123_53_238/0.22),transparent)] blur-2xl" />
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
-        <div className="grid gap-10 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
             <Kicker>Google reviews</Kicker>
             <StaggerText
               as="h2"
@@ -134,14 +224,14 @@ export function GoogleReviews() {
               text={'Loved across\n*Thanjavur.*'}
             />
           </div>
-          <Reveal className="md:col-span-5 md:justify-self-end">
+          <Reveal className="lg:col-span-5 lg:justify-self-end">
             <a
               href={GOOGLE_REVIEWS.href}
               target="_blank"
               rel="noreferrer"
-              className="glass group flex items-center gap-5 p-5 pr-6 transition-colors hover:border-glow/50"
+              className="glass group inline-flex max-w-full items-center gap-4 p-4 pr-5 transition-colors hover:border-glow/50 sm:gap-5 sm:p-5 sm:pr-6"
             >
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-ivory">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ivory sm:h-14 sm:w-14">
                 <GoogleG size={30} />
               </span>
               <span>
@@ -161,7 +251,7 @@ export function GoogleReviews() {
                     ))}
                   </span>
                 </span>
-                <span className="mt-1.5 flex items-center gap-1.5 text-sm text-muted group-hover:text-text">
+                <span className="mt-1.5 flex items-center gap-1.5 whitespace-nowrap text-[0.8rem] text-muted group-hover:text-text sm:text-sm">
                   <span className="sr-only">Rated {GOOGLE_REVIEWS.rating} out of 5 from </span>
                   {GOOGLE_REVIEWS.count} reviews on Google <ArrowUpRight size={14} aria-hidden />
                 </span>
@@ -171,28 +261,22 @@ export function GoogleReviews() {
         </div>
       </div>
 
-      <div
-        className="relative mt-14 md:mt-20"
-        style={{
-          maskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
-          WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
-        }}
-      >
-        {reduce ? (
-          <ul className="flex snap-x gap-5 overflow-x-auto px-6 pb-4 md:px-12">
-            {items.map((r) => (
-              <li key={r.name} className="flex snap-start">
-                <ReviewCard r={r} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="flex flex-col gap-5">
-            <VelocityRow items={items.slice(0, half)} baseSpeed={-1.6} />
-            <VelocityRow items={items.slice(half)} baseSpeed={1.6} />
-          </div>
-        )}
-      </div>
+      {mobile || reduce ? (
+        <div className="relative mt-12 md:mt-20">
+          <SwipeDeck items={items} auto={!reduce} />
+        </div>
+      ) : (
+        <div
+          className="relative mt-20 flex flex-col gap-5"
+          style={{
+            maskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
+          }}
+        >
+          <VelocityRow items={items.slice(0, half)} baseSpeed={-1.6} />
+          <VelocityRow items={items.slice(half)} baseSpeed={1.6} />
+        </div>
+      )}
     </section>
   )
 }
