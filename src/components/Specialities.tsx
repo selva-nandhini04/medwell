@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useMotionValue, useSpring, useVelocity, useTransform } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
 import { useState, type PointerEvent } from 'react'
 import { SERVICES } from '../data/clinic'
 import { usePrefersReducedMotion } from '../lib/hooks'
@@ -47,7 +48,7 @@ export function Specialities() {
             <Kicker>Our specialities</Kicker>
             <StaggerText
               as="h2"
-              className="display mt-6 text-[2.7rem] sm:text-6xl lg:text-[5.4rem]"
+              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
               text={'Comprehensive care,\n*close to home.*'}
             />
             <span id="services-title" className="sr-only">
@@ -93,7 +94,7 @@ export function Specialities() {
             {SERVICES.map((s, i) => {
               const isOpen = open === s.id
               return (
-                <li key={s.id} className="border-b border-white/10" onPointerEnter={() => setHover(s.id)}>
+                <li key={s.id} id={s.id} className={`scroll-mt-24 border-b border-white/10 transition-colors duration-500 ${isOpen ? 'bg-white/[0.025]' : ''}`} onPointerEnter={() => setHover(s.id)}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -104,21 +105,17 @@ export function Specialities() {
                     <span className="h-11 w-11 overflow-hidden rounded-full sm:h-14 sm:w-14 md:hidden">
                       <Photo name={IMG[s.id].name} alt="" sizes="60px" className="h-full w-full object-cover" />
                     </span>
-                    <span className="hidden text-sm tabular-nums text-muted md:col-span-1 md:block">
+                    <span className="index-num hidden text-xl md:col-span-1 md:block md:pl-2">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className="md:col-span-7">
-                      <span className="display block break-words text-[1.55rem] leading-[1.04] min-[380px]:text-[1.9rem] transition-[color,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3 group-hover:text-glow md:text-6xl">
+                      <span className="display block break-words text-[1.2rem] leading-[1.08] min-[380px]:text-[1.35rem] transition-[color,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3 group-hover:text-glow md:text-[2.1rem] lg:text-[2.7rem]">
                         {s.title}
                       </span>
                     </span>
-                    <span className="hidden text-muted md:col-span-3 md:block">{s.summary}</span>
-                    <span
-                      aria-hidden
-                      className={`relative h-9 w-9 shrink-0 rounded-full border sm:h-10 sm:w-10 border-white/20 transition-[transform,background-color] duration-500 md:col-span-1 md:justify-self-end ${isOpen ? 'rotate-45 bg-ivory' : ''}`}
-                    >
-                      <span className={`absolute left-1/2 top-1/2 h-px w-3.5 -translate-x-1/2 ${isOpen ? 'bg-ink-950' : 'bg-text'}`} />
-                      <span className={`absolute left-1/2 top-1/2 h-3.5 w-px -translate-y-1/2 ${isOpen ? 'bg-ink-950' : 'bg-text'}`} />
+                    <span className="hidden text-[0.95rem] leading-relaxed text-muted md:col-span-3 md:block">{s.summary}</span>
+                    <span aria-hidden className={`orb md:col-span-1 md:mr-2 md:justify-self-end ${isOpen ? 'is-on' : ''}`}>
+                      <ArrowRight size={17} strokeWidth={1.75} />
                     </span>
                   </button>
                   <AnimatePresence initial={false}>
@@ -131,7 +128,7 @@ export function Specialities() {
                         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="grid gap-6 pb-10 md:grid-cols-12 md:gap-8">
+                        <div className="grid gap-6 pb-10 md:grid-cols-12 md:gap-8 md:px-2">
                           <p className="text-muted md:hidden">{s.summary}</p>
                           <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 md:col-span-7 md:col-start-2">
                             {s.items.map((it) => (

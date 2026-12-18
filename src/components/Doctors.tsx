@@ -42,7 +42,7 @@ function DepthPhoto() {
         </div>
         <figcaption className="flex items-center justify-between gap-4 px-5 py-4 text-sm text-muted">
           <span>The Medwell team, Thanjavur</span>
-          <span className="accent text-base text-lavender">since 2021</span>
+          <span className="chip">Since 2021</span>
         </figcaption>
       </motion.figure>
     </div>
@@ -56,13 +56,13 @@ export function Doctors() {
         <Kicker>Meet our doctor</Kicker>
         <div className="mt-10 grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="label">A letter from our founder</p>
+            <p className="label mt-2">A letter from our founder</p>
             <StaggerText
               as="h2"
-              className="display mt-6 text-[2.6rem] sm:text-6xl lg:text-[4.4rem]"
+              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[3.6rem]"
               text={`${DOCTOR.letterTitle[0]}\n*${DOCTOR.letterTitle[1].split(' ').join(' *')}*`}
             />
-            <div className="mt-10 space-y-5 text-lg leading-relaxed text-text/85">
+            <div className="mt-10 space-y-5 text-[1.05rem] font-light leading-relaxed text-text/85">
               {DOCTOR.letter.map((p) => (
                 <Reveal key={p}>
                   <p>{p}</p>
@@ -86,7 +86,7 @@ export function Doctors() {
                 </div>
               )}
               <div>
-                <h3 id="doctors-title" className="display text-3xl">
+                <h3 id="doctors-title" className="display text-2xl">
                   {DOCTOR.name}
                 </h3>
                 <p className="mt-1 text-sm text-lavender">{DOCTOR.qualifications}</p>
@@ -101,7 +101,7 @@ export function Doctors() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-8 max-w-xl leading-relaxed text-muted">
-                {DOCTOR.origin} A dedicated team of experts walking beside you.
+                {DOCTOR.origin} {DOCTOR.legacy} A dedicated team of experts walking beside you.
               </p>
             </Reveal>
           </div>

@@ -97,8 +97,8 @@ export function CurvedGallery({ reduced }: { reduced: boolean }) {
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/50 to-transparent" />
               </div>
               <figcaption className="mt-[clamp(0.5rem,1.6vh,1rem)] flex items-baseline justify-between gap-4">
-                <span className="accent text-[clamp(1rem,2.4vh,1.25rem)] text-text/90">{it.caption}</span>
-                <span className="text-xs tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[clamp(0.72rem,1.7vh,0.85rem)] font-semibold uppercase tracking-[0.08em] text-text/90">{it.caption}</span>
+                <span className="index-num text-sm">{String(i + 1).padStart(2, '0')}</span>
               </figcaption>
             </figure>
           ))}

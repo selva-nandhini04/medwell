@@ -17,7 +17,7 @@ function motionTag(tag: ElementType): typeof motion.div {
 
 /**
  * Line-by-line masked reveal: each line rises out of its own mask, with a slight blur.
- * Words wrapped in *asterisks* render in the serif italic.
+ * Words wrapped in *asterisks* render as hollow, outlined capitals (the headline's second voice).
  */
 export function StaggerText({
   text,
@@ -57,7 +57,7 @@ export function StaggerText({
           >
             {line.split(/(\*[^*]+\*)/g).map((part, pi) =>
               part.startsWith('*') ? (
-                <em key={pi} className="accent text-glow">
+                <em key={pi} className="stroke-text">
                   {part.slice(1, -1)}
                 </em>
               ) : (
@@ -100,7 +100,7 @@ export function Reveal({
   )
 }
 
-/** A quiet serif-italic kicker that opens a section. */
+/** Wide-tracked capitals behind a short gradient rule: opens a section. */
 export function Kicker({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <p className={`kicker ${className}`}>{children}</p>
 }

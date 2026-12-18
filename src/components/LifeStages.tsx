@@ -39,7 +39,7 @@ export function LifeStages() {
             <Kicker>Life stages</Kicker>
             <StaggerText
               as="h2"
-              className="display mt-6 text-[2.7rem] sm:text-6xl lg:text-[5.4rem]"
+              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
               text={'Specialised care for\n*every life stage.*'}
             />
             <span id="stages-title" className="sr-only">
@@ -74,8 +74,8 @@ export function LifeStages() {
                 </motion.div>
               </AnimatePresence>
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-                <p className="display text-4xl text-ivory">{LIFE_STAGES[active].title}</p>
-                <p className="text-sm tabular-nums text-ivory/70">
+                <p className="display text-3xl text-ivory xl:text-4xl">{LIFE_STAGES[active].title}</p>
+                <p className="index-num text-sm">
                   {active + 1} / {LIFE_STAGES.length}
                 </p>
               </div>
@@ -96,9 +96,9 @@ export function LifeStages() {
                 <div className="mb-8 overflow-hidden rounded-[1.5rem] md:hidden">
                   <Photo name={IMAGES[i].name} alt={IMAGES[i].alt} className="aspect-[4/3] w-full object-cover" />
                 </div>
-                <p className="label">{s.span}</p>
-                <h3 className="display mt-5 text-5xl md:text-7xl">
-                  {s.title.split(' ')[0]} <em className="accent text-glow">{s.title.split(' ').slice(1).join(' ')}</em>
+                <p className="kicker">{s.span}</p>
+                <h3 className="display mt-5 text-[2.3rem] min-[400px]:text-[2.6rem] md:text-[2.6rem] lg:text-[3.4rem] xl:text-6xl">
+                  {s.title.split(' ')[0]} <em className="accent">{s.title.split(' ').slice(1).join(' ')}</em>
                 </h3>
                 <p lang="ta" className="mt-6 text-lg leading-relaxed text-glow/80">
                   {s.tamil}
@@ -108,6 +108,7 @@ export function LifeStages() {
                 </blockquote>
                 <p className="mt-10 font-medium text-lavender">{s.promise}</p>
                 <p className="mt-3 leading-relaxed text-muted">{s.body}</p>
+                <p className="mt-4 text-[0.95rem] text-text/70">{s.summary}</p>
                 <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                   {s.bullets.map((b) => (
                     <li key={b} className="border-t border-white/[0.07] pt-3 text-[0.95rem] leading-snug text-text/85">
@@ -115,6 +116,7 @@ export function LifeStages() {
                     </li>
                   ))}
                 </ul>
+                <p className="chip mt-8 !border-glow/30 !text-glow">{s.sign}</p>
               </article>
             ))}
           </div>

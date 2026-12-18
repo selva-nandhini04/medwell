@@ -41,7 +41,7 @@ export function Stories() {
             <Kicker>Patient stories</Kicker>
             <StaggerText
               as="h2"
-              className="display mt-6 text-[2.7rem] sm:text-6xl lg:text-[5.4rem]"
+              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
               text={'Journeys of hope\n*and healing.*'}
             />
           </div>
@@ -61,7 +61,7 @@ export function Stories() {
           aria-label="Patient stories"
         >
           <div className="md:col-span-1">
-            <span aria-hidden className="accent block text-8xl leading-none text-glow/60 md:text-9xl">
+            <span aria-hidden className="grad-text block font-sans text-8xl font-bold leading-[0.8] md:text-9xl">
               “
             </span>
           </div>
@@ -77,11 +77,19 @@ export function Stories() {
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${n}`}
               >
-                <blockquote className="display text-[2rem] leading-[1.1] sm:text-4xl lg:text-[3.4rem]">{t.quote}</blockquote>
+                <blockquote className="statement text-[1.45rem] sm:text-[1.9rem] lg:text-[2.6rem]">{t.quote}</blockquote>
                 <figcaption className="mt-10 flex items-center gap-4">
-                  <span aria-hidden className="h-px w-10 bg-glow" />
+                  <span
+                    aria-hidden
+                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-orchid text-sm font-bold uppercase text-ivory shadow-[0_8px_24px_-8px_rgb(214_92_246/0.7)]"
+                  >
+                    {t.name
+                      .split(' ')
+                      .map((w) => w[0])
+                      .join('')}
+                  </span>
                   <span>
-                    <span className="block font-medium">{t.name}</span>
+                    <span className="block font-semibold uppercase tracking-[0.04em]">{t.name}</span>
                     <span className="block text-sm text-muted">{t.context}</span>
                   </span>
                 </figcaption>
@@ -96,7 +104,7 @@ export function Stories() {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous story"
-              className="grid h-12 w-12 place-items-center rounded-full border border-white/15 transition-colors hover:border-glow/60"
+              className="orb orb--still h-12 w-12"
             >
               <ArrowLeft size={18} />
             </button>
@@ -104,7 +112,7 @@ export function Stories() {
               type="button"
               onClick={() => go(1)}
               aria-label="Next story"
-              className="grid h-12 w-12 place-items-center rounded-full border border-white/15 transition-colors hover:border-glow/60"
+              className="orb orb--still h-12 w-12"
             >
               <ArrowRight size={18} />
             </button>
@@ -112,7 +120,7 @@ export function Stories() {
               {TESTIMONIALS.map((_, k) => (
                 <span
                   key={k}
-                  className={`h-px transition-all duration-700 ${k === i ? 'w-10 bg-glow' : 'w-5 bg-white/20'}`}
+                  className={`h-[2px] rounded-full transition-all duration-700 ${k === i ? 'w-10 bg-gradient-to-r from-violet to-orchid' : 'w-5 bg-white/20'}`}
                 />
               ))}
             </div>
@@ -122,7 +130,7 @@ export function Stories() {
               href={GBP_LINK}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-text hover:text-glow"
+              className="link-draw text-text hover:text-glow"
             >
               Read our reviews on Google <ArrowUpRight size={15} aria-hidden />
             </a>

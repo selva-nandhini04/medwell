@@ -4,16 +4,17 @@ import { useEffect, useState } from 'react'
 import { CLINIC } from '../data/clinic'
 import { Cta } from './fx/Cta'
 
-export const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Our Services', href: '#services' },
-  { label: 'Why Medwell', href: '#why' },
-  { label: 'Patient Stories', href: '#stories' },
-  { label: 'Contact', href: '#contact' },
+export type PageId = 'home' | 'about' | 'services' | 'stories' | 'contact'
+
+export const NAV_LINKS: { id: PageId; label: string; href: string }[] = [
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'about', label: 'About', href: '/about/' },
+  { id: 'services', label: 'Our Services', href: '/services/' },
+  { id: 'stories', label: 'Patient Stories', href: '/stories/' },
+  { id: 'contact', label: 'Contact', href: '/contact/' },
 ]
 
-export function Nav() {
+export function Nav({ page }: { page: PageId }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -45,7 +46,7 @@ export function Nav() {
           aria-label="Primary"
           className="mx-auto flex h-[4.5rem] max-w-[1400px] items-center justify-between px-6 md:px-12"
         >
-          <a href="#home" className="relative z-10 shrink-0" aria-label="Medwell Women's Speciality Clinic — home">
+          <a href="/" className="relative z-10 shrink-0" aria-label="Medwell Women's Speciality Clinic — home">
             <img
               src="/img/medwell-logo-light.png"
               alt="Medwell Women's Speciality Clinic"
@@ -55,15 +56,16 @@ export function Nav() {
             />
           </a>
 
-          <ul className="hidden items-center gap-8 lg:flex">
+          <ul className="hidden items-center gap-8 lg:flex xl:gap-10">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="group relative text-[0.86rem] font-medium text-muted transition-colors hover:text-text"
+                  aria-current={l.id === page ? 'page' : undefined}
+                  className={`group relative text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-text ${l.id === page ? 'text-text' : 'text-text/70'}`}
                 >
                   {l.label}
-                  <span className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-glow transition-transform duration-500 group-hover:scale-x-100" />
+                  <span className={`absolute -bottom-2 left-0 h-[2px] w-full origin-left rounded-full bg-gradient-to-r from-glow via-violet to-orchid transition-transform duration-500 group-hover:scale-x-100 ${l.id === page ? 'scale-x-100' : 'scale-x-0'}`} />
                 </a>
               </li>
             ))}
@@ -109,10 +111,11 @@ export function Nav() {
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="display flex items-baseline justify-between py-4 text-[2.6rem]"
+                    aria-current={l.id === page ? 'page' : undefined}
+                    className="display flex aria-[current=page]:text-glow items-baseline justify-between gap-4 py-4 text-[1.75rem] min-[400px]:text-[2rem]"
                   >
                     {l.label}
-                    <span className="text-xs tabular-nums text-muted">0{i + 1}</span>
+                    <span className="index-num text-sm">0{i + 1}</span>
                   </a>
                 </motion.li>
               ))}

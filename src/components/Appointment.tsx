@@ -31,10 +31,10 @@ export function Appointment() {
         <div aria-hidden className="absolute inset-0 bg-brand/20 mix-blend-color" />
 
         <div className="relative mx-auto w-full max-w-[1400px] px-6 pb-20 pt-40 md:px-12 md:pb-28">
-          <p className="kicker text-ivory/90">Take your first step today</p>
+          <p className="kicker">Take your first step today</p>
           <StaggerText
             as="h2"
-            className="display mt-6 max-w-[12ch] text-[3.2rem] text-ivory sm:text-7xl lg:text-[7.4rem]"
+            className="display mt-6 max-w-[16ch] text-[2.2rem] text-ivory min-[400px]:text-[2.5rem] sm:text-6xl lg:text-[6rem]"
             text={'Your well-being matters.\n*Let’s begin.*'}
           />
 

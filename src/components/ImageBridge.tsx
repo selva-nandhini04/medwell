@@ -53,8 +53,8 @@ export function ImageBridge() {
           className="absolute inset-x-0 bottom-[max(2rem,9vh)] mx-auto max-w-[1400px] px-6 md:px-12"
         >
           <p className="kicker mb-[clamp(0.5rem,2.2vh,1.25rem)]">Since 2021, in Thanjavur</p>
-          <h2 className="display t-bridge max-w-[16ch]">
-            Where every woman’s <em className="accent text-glow">story</em> matters.
+          <h2 className="display t-bridge max-w-[18ch]">
+            Where every woman’s <em className="accent">story</em> matters.
           </h2>
         </motion.div>
       </div>

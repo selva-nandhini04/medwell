@@ -35,6 +35,7 @@ export function Journey({ ready }: { ready: boolean }) {
   const wrap = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const mother = useRef<HTMLDivElement>(null)
+  const motherFront = useRef<HTMLDivElement>(null)
   const halo = useRef<HTMLDivElement>(null)
   const womb = useRef<HTMLDivElement>(null)
   const engine = useRef<JourneyEngine | null>(null)
@@ -52,7 +53,7 @@ export function Journey({ ready }: { ready: boolean }) {
     loadSources().then((sources) => {
       if (cancelled || !canvas.current || !mother.current || !halo.current || !womb.current || !wrap.current) return
       e = new JourneyEngine(
-        { canvas: canvas.current, mother: mother.current, halo: halo.current, womb: womb.current },
+        { canvas: canvas.current, mother: mother.current, motherFront: motherFront.current ?? undefined, halo: halo.current, womb: womb.current },
         { getProgress: () => scrollYProgress.get(), reducedMotion: reduced, tier: detectTier(), sources },
       )
       engine.current = e
@@ -109,9 +110,14 @@ export function Journey({ ready }: { ready: boolean }) {
         </motion.div>
 
         <motion.div aria-hidden style={{ opacity: stageFade }} className="absolute inset-0">
-          {/* the mother: a soft violet aura beneath her particles (the engine sizes this box) */}
+          {/* the mother: a soft violet figure of light (the engine sizes and fades this box) */}
           <div ref={mother} className="pointer-events-none absolute left-0 top-0 opacity-0 will-change-transform">
-            <img src={SOURCES.motherGlow} alt="" className="h-full w-full opacity-25 mix-blend-screen" draggable={false} />
+            <img
+              src={SOURCES.mother.src}
+              alt=""
+              className="h-full w-full opacity-[0.62] mix-blend-screen [filter:drop-shadow(0_0_40px_rgba(165,106,224,0.35))]"
+              draggable={false}
+            />
           </div>
 
           {/* womb illumination + fetus halo */}
@@ -130,6 +136,11 @@ export function Journey({ ready }: { ready: boolean }) {
           />
 
           <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full" />
+
+          {/* her bump, over the baby: skin and fabric wash across the fetus so it sits inside her */}
+          <div ref={motherFront} className="pointer-events-none absolute left-0 top-0 opacity-0 will-change-transform">
+            <img src={SOURCES.motherBelly} alt="" className="belly-veil h-full w-full" draggable={false} />
+          </div>
         </motion.div>
 
         <div aria-hidden className="scanlines pointer-events-none absolute inset-0" />
@@ -145,7 +156,7 @@ export function Journey({ ready }: { ready: boolean }) {
           style={{ opacity: heroOpacity, y: heroY, filter: heroBlur, pointerEvents: heroPointer }}
           className="absolute inset-0 mx-auto flex max-w-[1400px] flex-col justify-start px-6 pt-[calc(4.75rem+4vh)] wide:justify-center wide:px-12 wide:pb-[max(2.5rem,7vh)] wide:pt-[5.25rem]"
         >
-          <div className="max-w-[48rem]">
+          <div className="max-w-[62rem]">
             <motion.p
               initial={{ opacity: 0 }}
               animate={ready ? { opacity: 1 } : {}}
@@ -173,7 +184,7 @@ export function Journey({ ready }: { ready: boolean }) {
               initial={{ opacity: 0, y: 16 }}
               animate={ready ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="gap-fluid max-w-[30rem] text-[clamp(0.95rem,2.3vh,1.125rem)] leading-relaxed text-muted [@media(max-height:480px)]:hidden"
+              className="gap-fluid max-w-[30rem] text-[clamp(0.9rem,2.2vh,1.05rem)] font-light leading-relaxed text-text/70 [@media(max-height:480px)]:hidden"
             >
               Compassionate women's healthcare, guided by expertise and dedicated to every stage of your journey.
             </motion.p>
@@ -184,7 +195,7 @@ export function Journey({ ready }: { ready: boolean }) {
               className="mt-[clamp(1rem,4.4vh,3rem)] flex flex-wrap items-center gap-x-6 gap-y-3"
             >
               <Cta href="#appointment">Book an appointment</Cta>
-              <a href="#services" className="link-draw px-2 text-text/90">
+              <a href="/services/" className="link-draw px-2 text-text/90">
                 Explore our care
               </a>
             </motion.div>
@@ -197,7 +208,7 @@ export function Journey({ ready }: { ready: boolean }) {
           className="pointer-events-none absolute bottom-7 left-1/2 hidden -translate-x-1/2 wide:flex flex-col items-center gap-3 text-muted [@media(max-height:640px)]:!hidden"
           aria-hidden
         >
-          <span className="accent text-sm">scroll to begin</span>
+          <span className="text-[0.62rem] font-medium uppercase tracking-[0.35em]">Scroll to begin</span>
           <span className="relative h-10 w-px overflow-hidden bg-white/10">
             <motion.span
               className="absolute left-0 top-0 h-4 w-px bg-glow"
@@ -216,7 +227,7 @@ export function Journey({ ready }: { ready: boolean }) {
           <div className="max-w-[34rem] wide:pr-[2vw]">
             <p className="kicker mb-5">The beginning</p>
             <h2 className="display t-panel">
-              Every journey begins with a <em className="accent text-glow">little wonder.</em>
+              Every journey begins with a <em className="accent">little wonder.</em>
             </h2>
             <p className="gap-fluid max-w-md text-[clamp(0.9rem,2.2vh,1rem)] leading-relaxed text-muted [@media(max-height:600px)]:hidden">{PHILOSOPHY.origin}</p>
           </div>
@@ -244,7 +255,7 @@ export function Journey({ ready }: { ready: boolean }) {
         >
           <h2 className="display t-panel max-w-[min(32rem,90vw)] wide:max-w-[clamp(18rem,calc(50%-min(17vh,184px)-1rem),32rem)]">
             Some journeys change everything.
-            <em className="accent mt-2 block text-glow">We’re here for every moment.</em>
+            <em className="stroke-text mt-2 block">We’re here for every moment.</em>
           </h2>
         </Scene>
 

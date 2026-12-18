@@ -48,7 +48,7 @@ export function Contact() {
         <Kicker>Visit us</Kicker>
         <StaggerText
           as="h2"
-          className="display mt-6 text-[2.7rem] sm:text-6xl lg:text-[5.4rem]"
+          className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
           text={'We look forward to\n*walking beside you.*'}
         />
 
@@ -58,7 +58,7 @@ export function Contact() {
               <MapPin size={20} className="mt-1 shrink-0 text-glow" aria-hidden />
               <div>
                 <h3 className="label">Clinic location</h3>
-                <address className="mt-3 text-lg not-italic leading-relaxed">
+                <address className="mt-3 text-[1.05rem] not-italic leading-relaxed">
                   {CLINIC.address.map((l) => (
                     <span key={l} className="block">
                       {l}
@@ -71,7 +71,7 @@ export function Contact() {
               <Phone size={20} className="mt-1 shrink-0 text-glow" aria-hidden />
               <div>
                 <h3 className="label">Appointments</h3>
-                <a href={CLINIC.phoneHref} className="display mt-3 block text-4xl hover:text-glow">
+                <a href={CLINIC.phoneHref} className="display mt-3 block text-[2rem] tracking-[-0.02em] hover:text-glow sm:text-4xl">
                   {CLINIC.phoneDisplay}
                 </a>
                 <p className="mt-2 text-sm text-muted">

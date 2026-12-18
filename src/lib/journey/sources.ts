@@ -4,12 +4,14 @@
  */
 export const SOURCES = {
   fetus: { src: '/particles/fetus.png', width: 520, height: 631 },
-  mother: { src: '/particles/mother.png', width: 420, height: 850 },
-  motherGlow: '/particles/mother-glow.png',
+  // the mother is a soft violet figure (scripts/prepare-mother-figure.py), not particles
+  mother: { src: '/particles/mother-figure.webp', width: 480, height: 984 },
+  // her bump alone (same box), drawn over the fetus
+  motherBelly: '/particles/mother-belly.webp',
 }
 
-/** Where the baby settles: between the mother's hands, in her artwork's pixel space. */
-export const WOMB = { x: 166, y: 540, r: 80 }
+/** Where the baby settles: inside the mother's belly, in her figure's pixel space. */
+export const WOMB = { x: 150, y: 615, r: 74 }
 
 export interface SourceImage {
   data: Uint8ClampedArray

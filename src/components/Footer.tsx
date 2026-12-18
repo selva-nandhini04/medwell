@@ -18,8 +18,11 @@ export function Footer() {
       />
       <div className="relative mx-auto grid max-w-[1400px] gap-14 px-6 md:grid-cols-2 lg:grid-cols-12 md:px-12">
         <div className="md:col-span-2 lg:col-span-5">
-          <p className="display text-4xl leading-[1.05] md:text-5xl">
-            Every beautiful beginning deserves <em className="accent text-glow">extraordinary care.</em>
+          <p className="display text-[1.75rem] leading-[1.05] min-[400px]:text-[2rem] md:text-[2.6rem] lg:text-[2.3rem] xl:text-5xl">
+            Every beautiful beginning deserves <em className="stroke-text">extraordinary care.</em>
+          </p>
+          <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-muted">
+            “{CLINIC.tagline}” {CLINIC.about}
           </p>
           <a href="#appointment" className="link-draw mt-8 text-glow">
             Book an appointment
@@ -30,7 +33,7 @@ export function Footer() {
           <ul className="mt-5 grid gap-2.5">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="text-text/80 transition-colors hover:text-glow">
+                <a href={l.href} className="text-[0.95rem] text-text/80 transition-colors hover:text-glow">
                   {l.label}
                 </a>
               </li>
@@ -81,9 +84,9 @@ export function Footer() {
             textLength="980"
             lengthAdjust="spacingAndGlyphs"
             fill="url(#footer-word)"
-            style={{ fontFamily: 'Gambetta, Georgia, serif', fontWeight: 300, fontSize: 262 }}
+            style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 800, fontSize: 262, letterSpacing: '-0.02em' }}
           >
-            Medwell
+            MEDWELL
           </text>
         </motion.svg>
       </div>

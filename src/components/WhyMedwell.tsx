@@ -19,7 +19,7 @@ function Counter({ value, suffix, plain }: { value: number; suffix: string; plai
     <span ref={ref} className="tabular-nums" aria-label={`${plain ? value : value.toLocaleString('en-IN')}${suffix}`}>
       <span aria-hidden>
         {shown}
-        <span className="text-glow">{suffix}</span>
+        <span className="grad-text">{suffix}</span>
       </span>
     </span>
   )
@@ -37,7 +37,7 @@ export function WhyMedwell() {
         <Kicker>Why Medwell</Kicker>
         <StaggerText
           as="h2"
-          className="display mt-6 max-w-5xl text-[2.7rem] sm:text-6xl lg:text-[5.4rem]"
+          className="display mt-6 max-w-5xl text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
           text={'No problem is too small.\n*We are here for you.*'}
         />
       </div>
@@ -58,8 +58,8 @@ export function WhyMedwell() {
           <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4">
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col-reverse gap-3 border-l border-white/25 pl-5 md:pl-8">
-                <dt className="text-sm text-ivory/75">{s.label}</dt>
-                <dd className="display text-[3.2rem] leading-none text-ivory sm:text-7xl lg:text-[6rem]">
+                <dt className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-ivory/75">{s.label}</dt>
+                <dd className="display text-[2.2rem] leading-none tracking-[-0.03em] text-ivory min-[400px]:text-[2.5rem] sm:text-6xl lg:text-[5rem]">
                   <Counter value={s.value} suffix={s.suffix} plain={s.plain} />
                 </dd>
               </div>
@@ -78,8 +78,9 @@ export function WhyMedwell() {
               delay={i * 0.04}
               className="group grid gap-3 border-t border-white/10 py-9 last:border-b md:grid-cols-12 md:gap-8 md:py-12"
             >
-              <h3 className="display text-3xl transition-[color,transform] duration-700 group-hover:translate-x-2 group-hover:text-glow md:col-span-6 md:text-[2.8rem]">
-                {d.title}
+              <h3 className="display flex items-baseline gap-5 text-[1.45rem] leading-[1.1] transition-[color,transform] duration-700 group-hover:translate-x-2 group-hover:text-glow md:col-span-6 md:text-[2.1rem]">
+                <span className="index-num shrink-0 text-sm tracking-normal md:text-base">{String(i + 1).padStart(2, '0')}</span>
+                <span>{d.title}</span>
               </h3>
               <p className="leading-relaxed text-muted md:col-span-5 md:col-start-8 md:pt-2">{d.body}</p>
             </Reveal>

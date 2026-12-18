@@ -4,8 +4,9 @@
  * One continuous particle system drives the whole narrative:
  *  - background particles behave like analogue TV static,
  *  - a subset converges into a fetus (sampled from shaded artwork), then travels with scroll,
- *  - another subset gathers into the front-facing mother (also sampled from artwork),
- *  - the fetus settles between her hands while nearby static drifts into an orbit around it.
+ *  - the mother appears as a soft violet figure (a DOM layer the engine sizes and fades;
+ *    her particle count is zero),
+ *  - the fetus settles inside her belly while nearby static drifts into an orbit around it.
  *
  * Simulation runs on typed arrays inside requestAnimationFrame. React never re-renders per frame.
  * Rendering uses WebGL points (additive blending) and falls back to Canvas 2D.
@@ -18,6 +19,8 @@ export type Tier = 'high' | 'mid' | 'low'
 export interface EngineHandles {
   canvas: HTMLCanvasElement
   mother: HTMLElement
+  /** her bump alone, layered above the particles so the fetus reads as inside her */
+  motherFront?: HTMLElement
   halo: HTMLElement
   womb: HTMLElement
 }
@@ -30,9 +33,10 @@ export interface EngineOptions {
 }
 
 const COUNTS: Record<Tier, { bg: number; fetus: number; mother: number }> = {
-  high: { bg: 6000, fetus: 11000, mother: 15000 },
-  mid: { bg: 3600, fetus: 7000, mother: 9000 },
-  low: { bg: 1800, fetus: 4000, mother: 5000 },
+  // the mother is drawn as a figure (a DOM layer), so she takes no particles
+  high: { bg: 6000, fetus: 11000, mother: 0 },
+  mid: { bg: 3600, fetus: 7000, mother: 0 },
+  low: { bg: 1800, fetus: 4000, mother: 0 },
 }
 
 const ROLE_BG = 0
@@ -111,16 +115,16 @@ export function computeLayout(vw: number, vh: number, s: number): Layout {
 
   // fetus path: hero → horizontal journey → curved descent between the mother's hands
   // Hero: keep the fetus clear of the headline at any viewport (and so at any browser zoom).
-  // The headline uses .t-hero = clamp(2.2rem, min(7vw, 10.5vh), 6.2rem); its longest line is
-  // about 7.9em wide and it sits in a 1400px container with 3rem padding.
+  // The headline uses .t-hero = clamp(2rem, min(5vw, 8vh), 4.6rem) (Poppins Bold, capitals); its
+  // longest line measures about 11.5em wide and it sits in a 1400px container with 3rem padding.
   let S0: number
   let P0: number[]
   if (mobile) {
     S0 = Math.min(w * 0.6, h * 0.3)
     P0 = [w * 0.7, h * 0.86]
   } else {
-    const fontPx = Math.min(99.2, Math.max(35.2, Math.min(w * 0.07, h * 0.105)))
-    const textRight = Math.max(0, (w - 1400) / 2) + 48 + fontPx * 7.9
+    const fontPx = Math.min(73.6, Math.max(32, Math.min(w * 0.05, h * 0.08)))
+    const textRight = Math.max(0, (w - 1400) / 2) + 48 + fontPx * 11.6
     const FW = 0.42 // fetus half-width as a fraction of its size
     S0 = Math.min(h * 0.66, w * 0.4, (w - textRight - 48) / (FW * 2))
     S0 = Math.max(S0, Math.min(h * 0.4, w * 0.22))
@@ -653,6 +657,15 @@ export class JourneyEngine {
     mother.style.height = `${mh}px`
     mother.style.transform = `translate3d(${L.mLeft}px, ${L.mTop + (1 - L.motherAlpha) * 24}px, 0)`
     mother.style.opacity = `${L.motherAlpha}`
+    mother.style.filter = L.motherAlpha > 0.99 ? '' : `blur(${((1 - L.motherAlpha) * 14).toFixed(1)}px)`
+    const front = this.h.motherFront
+    if (front) {
+      front.style.width = mother.style.width
+      front.style.height = mother.style.height
+      front.style.transform = mother.style.transform
+      front.style.opacity = mother.style.opacity
+      front.style.filter = mother.style.filter
+    }
 
     const hs = L.fSize * 1.5
     halo.style.width = halo.style.height = `${hs}px`
