@@ -38,7 +38,7 @@ export function Philosophy() {
               />
             </KickZone>
             <p className="mt-4 text-sm text-muted [@media(hover:none)]:hidden">
-              <span className="accent text-base text-lavender">Move across the image</span> — care that brings the colour back.
+              <span className="accent text-base text-lavender">Move across the image</span> — care that brings the colour back. Click the bump to feel a little kick.
             </p>
             <p className="mt-4 hidden text-sm text-muted [@media(hover:none)]:block">
               <span className="accent text-base text-lavender">Tap the bump</span> — and feel a little kick.

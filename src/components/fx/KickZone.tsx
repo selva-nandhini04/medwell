@@ -5,9 +5,10 @@ import { kick } from '../../lib/haptics'
 type Ripple = { id: number; x: number; y: number }
 
 /**
- * On touch screens, tapping the child (the bump photograph) feels like a baby's kick: a
- * kick-shaped vibration, a soft ring pulsing out from the touch point, and a tiny jolt of the
- * image. Pointer devices are left alone; they have their own liquid-reveal interaction.
+ * Tapping or clicking the child (the bump photograph) feels like a baby's kick: a soft ring
+ * pulsing out from the touch point and a tiny jolt of the image, plus a kick-shaped vibration
+ * on any device that can vibrate (Android phones and tablets, iPhone on iOS 18+). Computers
+ * have no vibration motor, so there it is the visual kick alone.
  */
 export function KickZone({ children, reduced, className = '' }: { children: ReactNode; reduced: boolean; className?: string }) {
   const [scope, animate] = useAnimate<HTMLDivElement>()
@@ -16,7 +17,6 @@ export function KickZone({ children, reduced, className = '' }: { children: Reac
   const lastKick = useRef(0)
 
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
-    if (!window.matchMedia('(hover: none)').matches) return
     const now = performance.now()
     if (now - lastKick.current < 450) return // let one kick finish before the next
     lastKick.current = now

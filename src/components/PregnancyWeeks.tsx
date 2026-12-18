@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import {
   careFor,
   checkpointFor,
@@ -10,6 +10,9 @@ import {
   trimesterOf,
 } from '../data/pregnancy'
 import { scrollToY } from '../lib/scroll'
+import { tick } from '../lib/haptics'
+import { chimeSound, isMuted, onMutedChange, setMuted, tickSound } from '../lib/sound'
+import { Volume2, VolumeX } from 'lucide-react'
 import { Photo } from './fx/Photo'
 
 /*
@@ -201,6 +204,24 @@ export function PregnancyWeeks() {
   const tri = TRIMESTERS[triIdx]
   const care = careFor(shown)
 
+  // a click of the dial for every week it turns: a haptic tick and a soft sound, and a
+  // chime as it crosses into a new trimester
+  const last = useRef({ week: shown, tri: triIdx, at: 0 })
+  useEffect(() => {
+    const l = last.current
+    if (shown === l.week) return
+    const newTri = triIdx !== l.tri
+    l.week = shown
+    l.tri = triIdx
+    const now = performance.now()
+    if (now - l.at < 45) return // a fast fling: don't buzz continuously
+    l.at = now
+    tick(newTri)
+    if (newTri) chimeSound()
+    else tickSound((shown - FIRST_WEEK) / (LAST_WEEK - FIRST_WEEK))
+  }, [shown, triIdx])
+  const muted = useSyncExternalStore(onMutedChange, isMuted)
+
   // a week's position on the page, so dragging or keys can turn the ring by scrolling
   const weekToY = (w: number) => {
     const el = ref.current!
@@ -287,7 +308,19 @@ export function PregnancyWeeks() {
         <div className="relative mx-auto grid h-full max-w-[1400px] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-5 pb-24 pt-[5.25rem] [grid-template-areas:'head'_'stage'_'baby'] wide:grid-cols-[minmax(0,3.2fr)_minmax(0,5fr)_minmax(0,3.2fr)] wide:grid-rows-[auto_minmax(0,1fr)] wide:gap-x-8 wide:px-12 wide:pb-10 wide:[grid-template-areas:'head_stage_side'_'baby_stage_side']">
           {/* heading */}
           <div className="relative z-10 [grid-area:head] wide:self-end">
-            <p className="kicker">Week by week</p>
+            <div className="flex items-center justify-between gap-4">
+              <p className="kicker">Week by week</p>
+              <button
+                type="button"
+                onClick={() => setMuted(!muted)}
+                aria-pressed={!muted}
+                aria-label={muted ? 'Turn ring sounds on' : 'Turn ring sounds off'}
+                title={muted ? 'Sound off' : 'Sound on'}
+                className="orb orb--still h-9 w-9 shrink-0 backdrop-blur-md"
+              >
+                {muted ? <VolumeX size={15} aria-hidden /> : <Volume2 size={15} aria-hidden />}
+              </button>
+            </div>
             <h2 id="pregnancy-title" className="display mt-3 text-[1.6rem] wide:mt-5 wide:text-[clamp(1.8rem,3vw,3rem)]">
               Your pregnancy, <em className="stroke-text">week by week.</em>
             </h2>

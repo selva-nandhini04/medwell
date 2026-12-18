@@ -51,3 +51,16 @@ export function kick() {
     t += ms
   })
 }
+
+/**
+ * A light detent tick, like a dial clicking into place: one per week as the ring turns.
+ * Android vibrates after the visitor's first tap on the page; on iPhone the tick only
+ * comes while a finger is dragging the ring (Safari allows it only inside a gesture).
+ */
+export function tick(strong = false) {
+  if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+    navigator.vibrate(strong ? [18, 45, 18] : 9)
+    return
+  }
+  iosTick()
+}
