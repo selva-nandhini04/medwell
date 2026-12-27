@@ -29,7 +29,7 @@ export function Preloader({ onDone, reduced }: { onDone: () => void; reduced: bo
         >
           <div className="flex flex-col items-center gap-7">
             <motion.img
-              src="/img/medwell-logo-light.png"
+              src="/img/medwell-logo.png"
               alt=""
               className="h-12 w-auto md:h-14"
               initial={{ opacity: 0, filter: 'blur(12px)' }}

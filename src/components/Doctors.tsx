@@ -38,7 +38,6 @@ function DepthPhoto() {
           </motion.picture>
           {/* tone the warm photo into the brand's night palette without hiding the people */}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
-          <div aria-hidden className="absolute inset-0 bg-plum/20 mix-blend-multiply" />
         </div>
         <figcaption className="flex items-center justify-between gap-4 px-5 py-4 text-sm text-muted">
           <span>The Medwell team, Thanjavur</span>
@@ -59,7 +58,7 @@ export function Doctors() {
             <p className="label mt-2">A letter from our founder</p>
             <StaggerText
               as="h2"
-              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[3.6rem]"
+              className="display mt-6 text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.5rem] lg:text-[2.8rem]"
               text={`${DOCTOR.letterTitle[0]}\n*${DOCTOR.letterTitle[1].split(' ').join(' *')}*`}
             />
             <div className="mt-10 space-y-5 text-[1.05rem] font-light leading-relaxed text-text/85">
@@ -78,7 +77,7 @@ export function Doctors() {
                 <div
                   data-placeholder="doctor-portrait"
                   title="Portrait placeholder — awaiting a verified photograph"
-                  className="grid h-20 w-20 shrink-0 place-items-center rounded-full border border-dashed border-lavender/40 bg-plum/40 text-center text-[0.6rem] uppercase leading-tight tracking-[0.12em] text-lavender/80"
+                  className="grid h-20 w-20 shrink-0 place-items-center rounded-full border border-dashed border-lavender/40 bg-plum/40 text-center text-[0.6rem] leading-tight text-lavender/80"
                 >
                   Photo
                   <br />

@@ -48,10 +48,10 @@ export function Nav({ page }: { page: PageId }) {
         >
           <a href="/" className="relative z-10 shrink-0" aria-label="Medwell Women's Speciality Clinic — home">
             <img
-              src="/img/medwell-logo-light.png"
+              src="/img/medwell-logo.svg"
               alt="Medwell Women's Speciality Clinic"
-              width={913}
-              height={260}
+              width={1212}
+              height={386}
               className="h-9 w-auto md:h-10"
             />
           </a>
@@ -62,7 +62,7 @@ export function Nav({ page }: { page: PageId }) {
                 <a
                   href={l.href}
                   aria-current={l.id === page ? 'page' : undefined}
-                  className={`group relative text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-text ${l.id === page ? 'text-text' : 'text-text/70'}`}
+                  className={`group relative text-[0.92rem] font-medium transition-colors hover:text-text ${l.id === page ? 'text-text' : 'text-text/70'}`}
                 >
                   {l.label}
                   <span className={`absolute -bottom-2 left-0 h-[2px] w-full origin-left rounded-full bg-gradient-to-r from-glow via-violet to-orchid transition-transform duration-500 group-hover:scale-x-100 ${l.id === page ? 'scale-x-100' : 'scale-x-0'}`} />

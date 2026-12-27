@@ -29,22 +29,22 @@ export function ImageBridge() {
         <div
           aria-hidden
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(70% 60% at 50% 52%, #3a1a5c 0%, #28113e 30%, #160c24 70%, #10091b 100%)' }}
+          style={{ background: 'radial-gradient(70% 60% at 50% 52%, #ece5f8 0%, #f3eff9 35%, #faf8fb 70%, #fbfaf8 100%)' }}
         />
         <motion.div aria-hidden style={{ opacity: ring, scale: ringScale }} className="absolute left-1/2 top-[52%] -ml-[7vmax] -mt-[7vmax] h-[14vmax] w-[14vmax] rounded-full">
-          <div className="h-full w-full rounded-full" style={{ boxShadow: '0 0 80px 20px rgba(198,160,242,0.35), inset 0 0 60px rgba(230,212,251,0.4)' }} />
+          <div className="h-full w-full rounded-full" style={{ boxShadow: '0 0 80px 20px rgba(123,53,238,0.12), inset 0 0 60px rgba(214,92,246,0.12)' }} />
         </motion.div>
 
         <motion.div style={{ clipPath: clip, y: descend }} className="absolute inset-0 will-change-[clip-path]">
           <motion.div style={{ scale: imgScale }} className="absolute inset-0">
             <Photo
-              name="bump-window"
-              alt="An expectant mother in silhouette by a round window, one hand resting on her belly"
+              name="couple"
+              alt="An expectant mother smiling, held close by her partner"
               className="h-full w-full object-cover object-[50%_40%]"
               sizes="100vw"
             />
           </motion.div>
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/10 to-plum/30" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/10 to-transparent" />
           <motion.div aria-hidden style={{ opacity: veil }} className="absolute inset-0 bg-ink-950" />
         </motion.div>
 

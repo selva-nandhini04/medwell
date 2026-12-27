@@ -13,7 +13,7 @@ export function SupportCircles() {
           <Kicker>{SUPPORT_CIRCLES.kicker}</Kicker>
           <StaggerText
             as="h2"
-            className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
+            className="display mt-6 text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[3.4rem]"
             text={'You are\n*not alone.*'}
           />
           <span id="circles-title" className="sr-only">
@@ -57,7 +57,7 @@ export function Faq() {
       <div className="mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-12 md:px-12">
         <div className="lg:col-span-4">
           <Kicker>Patient FAQ</Kicker>
-          <h2 id="faq-title" className="display mt-6 text-[2rem] sm:text-5xl lg:text-[clamp(2.4rem,3.6vw,3rem)]">
+          <h2 id="faq-title" className="display mt-6 text-[2rem] sm:text-[2.4rem] lg:text-[clamp(2.4rem,3.6vw,3rem)]">
             Questions, <em className="stroke-text">answered.</em>
           </h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted">Answering common hesitations with clarity and warmth.</p>

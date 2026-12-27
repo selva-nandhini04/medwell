@@ -23,7 +23,7 @@ export function Philosophy() {
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
         <Kicker>Our philosophy</Kicker>
         <StaggerText
-          className="display mt-6 max-w-[17ch] text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5.6rem]"
+          className="display mt-6 max-w-[17ch] text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.8rem] lg:text-[3.6rem]"
           text={'Care that understands\n*every stage*\nof womanhood.'}
         />
 

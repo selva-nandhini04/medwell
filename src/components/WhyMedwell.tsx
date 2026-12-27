@@ -37,7 +37,7 @@ export function WhyMedwell() {
         <Kicker>Why Medwell</Kicker>
         <StaggerText
           as="h2"
-          className="display mt-6 max-w-5xl text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
+          className="display mt-6 max-w-5xl text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[3.4rem]"
           text={'No problem is too small.\n*We are here for you.*'}
         />
       </div>
@@ -52,14 +52,13 @@ export function WhyMedwell() {
             className="h-full w-full object-cover object-[50%_35%]"
           />
         </motion.div>
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink-950/70 via-ink-950/10 to-ink-950" />
-        <div aria-hidden className="absolute inset-0 bg-plum/25 mix-blend-multiply" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink-950 via-transparent to-[#15102b]/75" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1400px] px-6 pb-16 md:px-12 md:pb-24">
           <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4">
             {STATS.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse gap-3 border-l border-white/25 pl-5 md:pl-8">
-                <dt className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-ivory/75">{s.label}</dt>
-                <dd className="display text-[2.2rem] leading-none tracking-[-0.03em] text-ivory min-[400px]:text-[2.5rem] sm:text-6xl lg:text-[5rem]">
+              <div key={s.label} className="flex flex-col-reverse gap-3 border-l border-[rgb(255_255_255/0.35)] pl-5 md:pl-8">
+                <dt className="text-[0.68rem] font-medium tracking-[0.2em] text-ivory/75">{s.label}</dt>
+                <dd className="display text-[2rem] leading-none text-ivory min-[400px]:text-[2.3rem] sm:text-[2.8rem] lg:text-[3.6rem]">
                   <Counter value={s.value} suffix={s.suffix} plain={s.plain} />
                 </dd>
               </div>

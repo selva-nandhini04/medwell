@@ -41,7 +41,7 @@ export function Stories() {
             <Kicker>Patient stories</Kicker>
             <StaggerText
               as="h2"
-              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
+              className="display mt-6 text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[3.4rem]"
               text={'Journeys of hope\n*and healing.*'}
             />
           </div>
@@ -61,7 +61,7 @@ export function Stories() {
           aria-label="Patient stories"
         >
           <div className="lg:col-span-1">
-            <span aria-hidden className="grad-text block font-sans text-8xl font-bold leading-[0.8] md:text-9xl">
+            <span aria-hidden className="grad-text block font-sans text-8xl font-bold leading-[0.8] md:text-8xl">
               “
             </span>
           </div>
@@ -77,11 +77,11 @@ export function Stories() {
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${n}`}
               >
-                <blockquote className="statement text-[1.45rem] sm:text-[1.9rem] lg:text-[2.6rem]">{t.quote}</blockquote>
+                <blockquote className="statement text-[1.25rem] sm:text-[1.5rem] lg:text-[1.9rem]">{t.quote}</blockquote>
                 <figcaption className="mt-10 flex items-center gap-4">
                   <span
                     aria-hidden
-                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-orchid text-sm font-bold uppercase text-ivory shadow-[0_8px_24px_-8px_rgb(214_92_246/0.7)]"
+                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-orchid text-sm font-bold text-ivory shadow-[0_8px_24px_-8px_rgb(214_92_246/0.7)]"
                   >
                     {t.name
                       .split(' ')
@@ -89,7 +89,7 @@ export function Stories() {
                       .join('')}
                   </span>
                   <span>
-                    <span className="block font-semibold uppercase tracking-[0.04em]">{t.name}</span>
+                    <span className="block font-semibold">{t.name}</span>
                     <span className="block text-sm text-muted">{t.context}</span>
                   </span>
                 </figcaption>

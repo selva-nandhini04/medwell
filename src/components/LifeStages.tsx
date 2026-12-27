@@ -39,7 +39,7 @@ export function LifeStages() {
             <Kicker>Life stages</Kicker>
             <StaggerText
               as="h2"
-              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
+              className="display mt-6 text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[3.4rem]"
               text={'Specialised care for\n*every life stage.*'}
             />
             <span id="stages-title" className="sr-only">
@@ -70,7 +70,7 @@ export function LifeStages() {
                     sizes="40vw"
                     className="h-full w-full object-cover"
                   />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-plum/20" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#15102b]/60 via-transparent to-transparent" />
                 </motion.div>
               </AnimatePresence>
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
@@ -97,13 +97,13 @@ export function LifeStages() {
                   <Photo name={IMAGES[i].name} alt={IMAGES[i].alt} className="aspect-[4/3] w-full object-cover" />
                 </div>
                 <p className="kicker">{s.span}</p>
-                <h3 className="display mt-5 text-[2.3rem] min-[400px]:text-[2.6rem] md:text-[2.6rem] lg:text-[3.4rem] xl:text-6xl">
+                <h3 className="display mt-5 text-[1.9rem] min-[400px]:text-[2.1rem] md:text-[2.3rem] lg:text-[2.6rem] xl:text-[2.8rem]">
                   {s.title.split(' ')[0]} <em className="accent">{s.title.split(' ').slice(1).join(' ')}</em>
                 </h3>
                 <p lang="ta" className="mt-6 text-lg leading-relaxed text-glow/80">
                   {s.tamil}
                 </p>
-                <blockquote className="accent mt-10 text-2xl leading-snug text-text/90 md:text-[1.75rem]">
+                <blockquote className="accent mt-10 text-xl leading-snug text-text/90 md:text-[1.4rem]">
                   “{s.story.replace(/^"|"$/g, '')}”
                 </blockquote>
                 <p className="mt-10 font-medium text-lavender">{s.promise}</p>

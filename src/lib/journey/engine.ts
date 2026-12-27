@@ -40,6 +40,8 @@ const COUNTS: Record<Tier, { bg: number; fetus: number; mother: number }> = {
 }
 
 const ROLE_BG = 0
+/** the static is quieter on the light page, so it reads as texture rather than dirt */
+const BG_INK = 0.42
 const ROLE_FETUS = 1
 const ROLE_MOTHER = 2
 
@@ -115,16 +117,16 @@ export function computeLayout(vw: number, vh: number, s: number): Layout {
 
   // fetus path: hero → horizontal journey → curved descent between the mother's hands
   // Hero: keep the fetus clear of the headline at any viewport (and so at any browser zoom).
-  // The headline uses .t-hero = clamp(2rem, min(5vw, 8vh), 4.6rem) (Poppins Bold, capitals); its
-  // longest line measures about 11.5em wide and it sits in a 1400px container with 3rem padding.
+  // The headline uses .t-hero = clamp(2rem, min(3.7vw, 6.2vh), 3.5rem) (Archivo Narrow, sentence
+  // case); its longest line measures about 8.6em wide and it sits in a 1400px container with 3rem padding.
   let S0: number
   let P0: number[]
   if (mobile) {
     S0 = Math.min(w * 0.6, h * 0.3)
     P0 = [w * 0.7, h * 0.86]
   } else {
-    const fontPx = Math.min(73.6, Math.max(32, Math.min(w * 0.05, h * 0.08)))
-    const textRight = Math.max(0, (w - 1400) / 2) + 48 + fontPx * 11.6
+    const fontPx = Math.min(56, Math.max(32, Math.min(w * 0.037, h * 0.062)))
+    const textRight = Math.max(0, (w - 1400) / 2) + 48 + fontPx * 9.2
     const FW = 0.42 // fetus half-width as a fraction of its size
     S0 = Math.min(h * 0.66, w * 0.4, (w - textRight - 48) / (FW * 2))
     S0 = Math.max(S0, Math.min(h * 0.4, w * 0.22))
@@ -208,12 +210,14 @@ varying float v_tone;
 void main(){
   vec2 d = gl_PointCoord - 0.5;
   float r = length(d);
-  float a = v_alpha * (1.0 - smoothstep(0.18, 0.5, r));
-  // brand purple → particle highlight → soft white for the brightest specks
-  vec3 deep = vec3(0.443, 0.216, 0.647);
-  vec3 hi = vec3(0.776, 0.627, 0.949);
-  vec3 col = mix(deep, hi, clamp(v_tone, 0.0, 1.0));
-  col = mix(col, vec3(0.98, 0.95, 1.0), clamp(v_tone - 1.0, 0.0, 1.0));
+  float a = v_alpha * (1.0 - smoothstep(0.2, 0.5, r));
+  // ink on a light page: soft lilac for the faint static → brand indigo #4120a9 for the form
+  vec3 lilac = vec3(0.70, 0.63, 0.92);
+  vec3 violet = vec3(0.416, 0.247, 0.847);
+  vec3 indigo = vec3(0.255, 0.125, 0.663);
+  vec3 col = mix(lilac, violet, smoothstep(0.0, 0.6, v_tone));
+  col = mix(col, indigo, smoothstep(0.55, 1.05, v_tone));
+  col = mix(col, vec3(0.17, 0.08, 0.45), clamp(v_tone - 1.05, 0.0, 1.0));
   gl_FragColor = vec4(col * a, a);
 }`
 
@@ -258,7 +262,7 @@ function createWebGL(canvas: HTMLCanvasElement): Renderer | null {
   const uRes = gl.getUniformLocation(prog, 'u_res')
   const uDpr = gl.getUniformLocation(prog, 'u_dpr')
   gl.enable(gl.BLEND)
-  gl.blendFunc(gl.ONE, gl.ONE) // additive light
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA) // ink: normal (premultiplied) blending on the light page
   gl.clearColor(0, 0, 0, 0)
   let capacity = 0
 
@@ -303,14 +307,14 @@ function create2D(canvas: HTMLCanvasElement): Renderer {
     draw(buf, n) {
       ctx.setTransform(D, 0, 0, D, 0, 0)
       ctx.clearRect(0, 0, W, H)
-      ctx.globalCompositeOperation = 'lighter'
+      ctx.globalCompositeOperation = 'source-over'
       for (let i = 0; i < n; i++) {
         const o = i * 5
         const a = buf[o + 3]
         if (a < 0.02) continue
         const t = Math.min(1, buf[o + 4])
         ctx.globalAlpha = Math.min(1, a)
-        ctx.fillStyle = `rgb(${(113 + 85 * t) | 0},${(55 + 105 * t) | 0},${(165 + 77 * t) | 0})`
+        ctx.fillStyle = `rgb(${(178 - 113 * t) | 0},${(160 - 128 * t) | 0},${(235 - 66 * t) | 0})`
         const s = Math.max(0.8, buf[o + 2] * 0.8)
         ctx.fillRect(buf[o] - s / 2, buf[o + 1] - s / 2, s, s)
       }
@@ -500,20 +504,9 @@ export class JourneyEngine {
     const mx = this.smX
     const my = this.smY
     const mR = Math.min(170, W * 0.18)
-    // the fetus and mother disintegrate around the pointer: dots are blown outward with a
-    // little swirl, then ease back into the figure when the pointer moves on
-    const dR = Math.min(120, W * 0.14)
-    const scatter = (gx: number, gy: number, sd: number): [number, number, number] => {
-      if (reduced || mx < -9000) return [gx, gy, 0]
-      const dx = gx - mx
-      const dy = gy - my
-      const dist = Math.hypot(dx, dy)
-      if (dist >= dR || dist < 0.01) return [gx, gy, 0]
-      const k = (1 - dist / dR) ** 2
-      const push = k * (32 + sd * 52)
-      const swirl = k * (sd - 0.5) * 60
-      return [gx + (dx / dist) * push - (dy / dist) * swirl, gy + (dy / dist) * push + (dx / dist) * swirl, k]
-    }
+    // The fetus and mother never react to the pointer: dots flying apart under a cursor read as
+    // harm to the baby. They hold their form; only the background static parts around it.
+    const scatter = (gx: number, gy: number, _sd: number): [number, number, number] => [gx, gy, 0]
 
     const breath = 1 + (reduced ? 0 : Math.sin(t * 1.15) * 0.014)
     const cosR = Math.cos(L.fRot)
@@ -556,8 +549,8 @@ export class JourneyEngine {
       let size = 0.7 + d * 1.5
       let tone = 0.12 + 0.45 * d + band * 0.3
 
-      /* --- pointer: a gentle parting of the static --- */
-      if (mx > -9000) {
+      /* --- pointer: a gentle parting of the background static only --- */
+      if (role === ROLE_BG && mx > -9000) {
         const dx = x - mx
         const dy = y - my
         const dist = Math.hypot(dx, dy)
@@ -583,7 +576,7 @@ export class JourneyEngine {
         }
         this.px[i] = x
         this.py[i] = y
-        alpha *= L.bgAlpha
+        alpha *= L.bgAlpha * BG_INK
       } else if (role === ROLE_FETUS) {
         let f = smooth(clamp01((intro * 1.45 - this.delay[i] * 0.95) / 0.5)) * L.fetusForm
         let lx = this.tx[i] * fScale

@@ -61,7 +61,7 @@ export function CurvedGallery({ reduced }: { reduced: boolean }) {
         <div
           aria-hidden
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(60% 50% at 50% 60%, rgba(40,17,62,0.75), transparent 75%)' }}
+          style={{ background: 'radial-gradient(60% 50% at 50% 60%, rgba(123,53,238,0.06), transparent 75%)' }}
         />
         <div className="relative mx-auto mb-[clamp(1.25rem,5vh,3.5rem)] w-full max-w-[1400px] px-6 md:px-12">
           <Kicker className="[@media(max-height:480px)]:hidden">A gallery of beginnings</Kicker>
@@ -94,10 +94,9 @@ export function CurvedGallery({ reduced }: { reduced: boolean }) {
                 ) : (
                   <Photo name={it.name} alt={it.alt} sizes="(max-width: 768px) 70vw, 30vw" className="h-full w-full object-cover" />
                 )}
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950/50 to-transparent" />
               </div>
               <figcaption className="mt-[clamp(0.5rem,1.6vh,1rem)] flex items-baseline justify-between gap-4">
-                <span className="text-[clamp(0.72rem,1.7vh,0.85rem)] font-semibold uppercase tracking-[0.08em] text-text/90">{it.caption}</span>
+                <span className="text-[clamp(0.72rem,1.7vh,0.85rem)] font-semibold text-text/90">{it.caption}</span>
                 <span className="index-num text-sm">{String(i + 1).padStart(2, '0')}</span>
               </figcaption>
             </figure>

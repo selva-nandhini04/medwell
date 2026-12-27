@@ -1,6 +1,9 @@
 import type { CSSProperties } from 'react'
 
-/** Responsive graded photo from public/img/photos (see scripts/prepare-photos.mjs). */
+/**
+ * Responsive photo from public/img/photos (see scripts/prepare-photos.mjs). The light theme
+ * shows every photo in colour; `duo` is accepted for compatibility and ignored.
+ */
 export function Photo({
   name,
   alt,
@@ -18,7 +21,8 @@ export function Photo({
   eager?: boolean
   sizes?: string
 }) {
-  const base = `/img/photos/${name}${duo ? '-duo' : ''}`
+  void duo
+  const base = `/img/photos/${name}`
   return (
     <img
       src={`${base}.webp`}
@@ -34,5 +38,6 @@ export function Photo({
   )
 }
 
+/** URL of a photo; the duotone grade is still used by LiquidReveal's colour-reveal effect. */
 export const photoUrl = (name: string, duo = false, small = false) =>
   `/img/photos/${name}${duo ? '-duo' : ''}${small ? '-sm' : ''}.webp`

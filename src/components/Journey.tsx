@@ -31,7 +31,25 @@ function Scene({
   )
 }
 
-export function Journey({ ready }: { ready: boolean }) {
+export function Journey({
+  ready,
+  id = 'home',
+  label = 'Introduction',
+  kicker = "Women's Speciality Clinic · Thanjavur",
+  title = 'Every beautiful\n*beginning* deserves\nextraordinary *care.*',
+  intro = "Compassionate women's healthcare, guided by expertise and dedicated to every stage of your journey.",
+  heading = 'h1',
+}: {
+  ready: boolean
+  id?: string
+  label?: string
+  kicker?: string
+  /** lines split by \n, *accent* words in asterisks */
+  title?: string
+  intro?: string
+  heading?: 'h1' | 'h2'
+}) {
+  const Heading = heading
   const wrap = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const mother = useRef<HTMLDivElement>(null)
@@ -87,7 +105,7 @@ export function Journey({ ready }: { ready: boolean }) {
   const stageFade = useTransform(scrollYProgress, [0.9, 1], [1, 0.25])
 
   return (
-    <section id="home" ref={wrap} aria-label="Introduction" className="relative h-[520svh] md:h-[640svh]">
+    <section id={id} ref={wrap} aria-label={label} className="relative h-[520svh] md:h-[640svh]">
       <div className="sticky top-0 h-svh w-full overflow-hidden bg-ink-950">
         {/* atmosphere */}
         <div
@@ -95,7 +113,7 @@ export function Journey({ ready }: { ready: boolean }) {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(120% 80% at 75% 45%, rgba(40,17,62,0.9) 0%, rgba(24,15,39,0.6) 40%, rgba(16,9,27,1) 75%)',
+              'radial-gradient(120% 80% at 75% 45%, #f0eaf9 0%, #f6f2fb 40%, #fbfaf8 75%)',
           }}
         />
         <motion.div
@@ -105,7 +123,7 @@ export function Journey({ ready }: { ready: boolean }) {
         >
           <div
             className="absolute inset-0"
-            style={{ background: 'radial-gradient(50% 55% at 50% 52%, rgba(113,55,165,0.22), transparent 70%)' }}
+            style={{ background: 'radial-gradient(50% 55% at 50% 52%, rgba(123,53,238,0.10), transparent 70%)' }}
           />
         </motion.div>
 
@@ -115,7 +133,7 @@ export function Journey({ ready }: { ready: boolean }) {
             <img
               src={SOURCES.mother.src}
               alt=""
-              className="h-full w-full opacity-[0.62] mix-blend-screen [filter:drop-shadow(0_0_40px_rgba(165,106,224,0.35))]"
+              className="h-full w-full opacity-[0.88] [filter:drop-shadow(0_30px_50px_rgba(65,32,169,0.18))]"
               draggable={false}
             />
           </div>
@@ -123,16 +141,16 @@ export function Journey({ ready }: { ready: boolean }) {
           {/* womb illumination + fetus halo */}
           <div
             ref={womb}
-            className="pointer-events-none absolute left-0 top-0 rounded-full opacity-0 mix-blend-screen will-change-transform"
+            className="pointer-events-none absolute left-0 top-0 rounded-full opacity-0 will-change-transform"
             style={{
               background:
-                'radial-gradient(circle, rgba(230,212,251,0.32) 0%, rgba(198,160,242,0.2) 14%, rgba(113,55,165,0.14) 34%, transparent 62%)',
+                'radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(214,92,246,0.12) 20%, rgba(123,53,238,0.08) 38%, transparent 62%)',
             }}
           />
           <div
             ref={halo}
             className="pointer-events-none absolute left-0 top-0 rounded-full opacity-0 will-change-transform"
-            style={{ background: 'radial-gradient(circle, rgba(113,55,165,0.28) 0%, rgba(40,17,62,0.15) 40%, transparent 68%)' }}
+            style={{ background: 'radial-gradient(circle, rgba(123,53,238,0.10) 0%, rgba(65,32,169,0.05) 40%, transparent 68%)' }}
           />
 
           <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full" />
@@ -145,11 +163,6 @@ export function Journey({ ready }: { ready: boolean }) {
 
         <div aria-hidden className="scanlines pointer-events-none absolute inset-0" />
         <div aria-hidden className="grain pointer-events-none absolute inset-0" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(140% 100% at 50% 50%, transparent 55%, rgba(8,4,14,0.75) 100%)' }}
-        />
 
         {/* ---------- HERO ---------- */}
         <motion.div
@@ -163,22 +176,20 @@ export function Journey({ ready }: { ready: boolean }) {
               transition={{ duration: 1.2, delay: 0.1 }}
               className="kicker mb-[clamp(0.6rem,2.6vh,2rem)]"
             >
-              Women's Speciality Clinic · Thanjavur
+              {kicker}
             </motion.p>
             {ready && (
               <StaggerText
-                as="h1"
+                as={heading}
                 animateOnMount
                 delay={0.25}
                 stagger={0.07}
                 className="display t-hero"
-                text={'Every Beautiful\n*Beginning* Deserves\nExtraordinary *Care.*'}
+                text={title}
               />
             )}
             {!ready && (
-              <h1 className="display t-hero opacity-0">
-                Every Beautiful Beginning Deserves Extraordinary Care.
-              </h1>
+              <Heading className="display t-hero opacity-0">{title.replace(/\*/g, '').replace(/\n/g, ' ')}</Heading>
             )}
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -186,7 +197,7 @@ export function Journey({ ready }: { ready: boolean }) {
               transition={{ duration: 1, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
               className="gap-fluid max-w-[30rem] text-[clamp(0.9rem,2.2vh,1.05rem)] font-light leading-relaxed text-text/70 [@media(max-height:480px)]:hidden"
             >
-              Compassionate women's healthcare, guided by expertise and dedicated to every stage of your journey.
+              {intro}
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -208,7 +219,7 @@ export function Journey({ ready }: { ready: boolean }) {
           className="pointer-events-none absolute bottom-7 left-1/2 hidden -translate-x-1/2 wide:flex flex-col items-center gap-3 text-muted [@media(max-height:640px)]:!hidden"
           aria-hidden
         >
-          <span className="text-[0.62rem] font-medium uppercase tracking-[0.35em]">Scroll to begin</span>
+          <span className="text-[0.78rem] font-medium">Scroll to begin</span>
           <span className="relative h-10 w-px overflow-hidden bg-white/10">
             <motion.span
               className="absolute left-0 top-0 h-4 w-px bg-glow"
@@ -263,7 +274,7 @@ export function Journey({ ready }: { ready: boolean }) {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
-          style={{ background: 'linear-gradient(to bottom, transparent, rgba(16,9,27,0.9))' }}
+          style={{ background: 'linear-gradient(to bottom, transparent, #fbfaf8)' }}
         />
       </div>
     </section>

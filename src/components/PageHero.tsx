@@ -56,7 +56,7 @@ export function PageHero({
 
       <div className="relative mx-auto w-full max-w-[1400px] px-6 md:px-12">
         <nav aria-label="Breadcrumb" className="mb-8">
-          <ol className="flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-text/60">
+          <ol className="flex items-center gap-2 text-[0.7rem] font-medium text-text/60">
             <li>
               <a href="/" className="hover:text-glow">
                 Home
@@ -74,7 +74,7 @@ export function PageHero({
           as="h1"
           animateOnMount
           delay={0.1}
-          className="display max-w-[16ch] text-[2.6rem] min-[400px]:text-[3rem] sm:text-7xl lg:text-[6.6rem]"
+          className="display max-w-[16ch] text-[2.3rem] min-[400px]:text-[2.6rem] sm:text-[3.4rem] lg:text-[4.4rem]"
           text={title}
         />
         <Reveal delay={0.35} className="mt-10 grid gap-6 md:mt-14 md:grid-cols-12 md:items-end">

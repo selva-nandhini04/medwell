@@ -3,7 +3,7 @@ import { detectTier, usePrefersReducedMotion } from '../../lib/hooks'
 import { mulberry32 } from '../../lib/journey/sampler'
 
 /**
- * The Medwell mark drawn in light: particles sampled from the logo, given a little depth,
+ * The Medwell mark drawn in ink: particles sampled from the logo, given a little depth,
  * gathering out of the dark and turning slowly in 3D. Same palette and point shader as the
  * home page's foetus so the two read as one family.
  */
@@ -52,11 +52,13 @@ varying float v_tone;
 void main(){
   vec2 d = gl_PointCoord - 0.5;
   float r = length(d);
-  float a = v_alpha * (1.0 - smoothstep(0.18, 0.5, r));
-  vec3 deep = vec3(0.443, 0.216, 0.647);
-  vec3 hi = vec3(0.776, 0.627, 0.949);
-  vec3 col = mix(deep, hi, clamp(v_tone, 0.0, 1.0));
-  col = mix(col, vec3(0.98, 0.95, 1.0), clamp(v_tone - 1.0, 0.0, 1.0));
+  float a = v_alpha * (1.0 - smoothstep(0.2, 0.5, r));
+  vec3 lilac = vec3(0.70, 0.63, 0.92);
+  vec3 violet = vec3(0.416, 0.247, 0.847);
+  vec3 indigo = vec3(0.255, 0.125, 0.663);
+  vec3 col = mix(lilac, violet, smoothstep(0.0, 0.6, v_tone));
+  col = mix(col, indigo, smoothstep(0.55, 1.05, v_tone));
+  col = mix(col, vec3(0.17, 0.08, 0.45), clamp(v_tone - 1.05, 0.0, 1.0));
   gl_FragColor = vec4(col * a, a);
 }`
 
@@ -110,7 +112,7 @@ function buildCloud(img: HTMLImageElement, markCount: number, dustCount: number)
     seed[i * 4 + 1] = edge ? 0.9 + rnd() * 0.7 : 0.3 + rnd() * 0.7 // tone
     seed[i * 4 + 2] = 1.2 + rnd() * (edge ? 1.7 : 1.3) // size
     seed[i * 4 + 3] = rnd()
-    alpha[i] = edge ? 1.1 : 0.85
+    alpha[i] = edge ? 0.95 : 0.7
   }
 
   // a faint halo of static orbiting the mark
@@ -127,7 +129,7 @@ function buildCloud(img: HTMLImageElement, markCount: number, dustCount: number)
     seed[i * 4 + 1] = 0.15 + rnd() * 0.6
     seed[i * 4 + 2] = 0.8 + rnd() * 1.1
     seed[i * 4 + 3] = rnd()
-    alpha[i] = 0.18 + rnd() * 0.3
+    alpha[i] = 0.12 + rnd() * 0.2
   }
   return { target, start, seed, alpha, n }
 }
@@ -166,7 +168,7 @@ export function LogoParticles({ className = '' }: { className?: string }) {
     }
     gl.useProgram(prog)
     gl.enable(gl.BLEND)
-    gl.blendFunc(gl.ONE, gl.ONE)
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     gl.clearColor(0, 0, 0, 0)
 
     const U = (name: string) => gl.getUniformLocation(prog, name)
@@ -312,7 +314,7 @@ export function LogoParticles({ className = '' }: { className?: string }) {
   if (fallback)
     return (
       <div aria-hidden className={`grid place-items-center ${className}`}>
-        <img src={MARK_SRC} alt="" className="w-[38vmin] opacity-40 md:ml-[44%] md:-mt-[10%]" />
+        <img src={MARK_SRC} alt="" className="w-[38vmin] opacity-25 md:ml-[44%] md:-mt-[10%]" />
       </div>
     )
   return <canvas ref={canvasRef} aria-hidden className={`block ${className}`} />

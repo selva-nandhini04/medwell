@@ -37,7 +37,7 @@ export function Layout({ page, children }: { page: PageId; children: ReactNode }
       </a>
       <Nav page={page} />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer rise={page !== 'home'} />
       <MobileCTA />
     </MotionConfig>
   )

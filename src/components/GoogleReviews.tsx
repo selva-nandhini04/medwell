@@ -45,7 +45,7 @@ function ReviewCard({ r, className = 'w-[22rem]' }: { r: Review; className?: str
         >
           “
         </span>
-        <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-text/70">
+        <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[0.68rem] font-medium text-text/70">
           <GoogleG size={14} />
           Google review
         </span>
@@ -54,7 +54,7 @@ function ReviewCard({ r, className = 'w-[22rem]' }: { r: Review; className?: str
       <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
         <span
           aria-hidden
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-orchid text-xs font-bold uppercase text-ivory"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-orchid text-xs font-bold text-ivory"
         >
           {initials}
         </span>
@@ -220,7 +220,7 @@ export function GoogleReviews() {
             <Kicker>Google reviews</Kicker>
             <StaggerText
               as="h2"
-              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
+              className="display mt-6 text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[3.4rem]"
               text={'Loved across\n*Thanjavur.*'}
             />
           </div>
@@ -229,6 +229,7 @@ export function GoogleReviews() {
               href={GOOGLE_REVIEWS.href}
               target="_blank"
               rel="noreferrer"
+              data-thread-anchor="reviews-badge"
               className="glass group inline-flex max-w-full items-center gap-4 p-4 pr-5 transition-colors hover:border-glow/50 sm:gap-5 sm:p-5 sm:pr-6"
             >
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ivory sm:h-14 sm:w-14">

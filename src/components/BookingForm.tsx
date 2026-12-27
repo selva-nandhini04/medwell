@@ -39,7 +39,7 @@ export function BookingForm() {
       <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 md:grid-cols-12 md:px-12">
         <div className="md:col-span-5">
           <Kicker>Appointment booking</Kicker>
-          <h2 id="booking-title" className="display mt-6 text-[2rem] sm:text-5xl">
+          <h2 id="booking-title" className="display mt-6 text-[2rem] sm:text-[2.6rem]">
             Book my <em className="stroke-text">visit today.</em>
           </h2>
           <p className="mt-6 max-w-md leading-relaxed text-muted">

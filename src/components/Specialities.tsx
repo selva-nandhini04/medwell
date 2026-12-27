@@ -40,7 +40,7 @@ export function Specialities() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'linear-gradient(180deg, #10091b 0%, #180f27 40%, #10091b 100%)' }}
+        style={{ background: 'linear-gradient(180deg, #fbfaf8 0%, #f5f2f8 45%, #fbfaf8 100%)' }}
       />
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid gap-8 lg:grid-cols-12">
@@ -48,7 +48,7 @@ export function Specialities() {
             <Kicker>Our specialities</Kicker>
             <StaggerText
               as="h2"
-              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[clamp(3.6rem,5.6vw,5rem)]"
+              className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-[2.6rem] lg:text-[3.4rem]"
               text={'Comprehensive care,\n*close to home.*'}
             />
             <span id="services-title" className="sr-only">
@@ -109,7 +109,7 @@ export function Specialities() {
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className="lg:col-span-7">
-                      <span className="display block break-words text-[1.2rem] leading-[1.08] min-[380px]:text-[1.35rem] transition-[color,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3 group-hover:text-glow md:text-[2.1rem] lg:text-[2.7rem]">
+                      <span className="display block break-words text-[1.2rem] leading-[1.08] min-[380px]:text-[1.35rem] transition-[color,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3 group-hover:text-glow md:text-[1.7rem] lg:text-[2rem]">
                         {s.title}
                       </span>
                     </span>

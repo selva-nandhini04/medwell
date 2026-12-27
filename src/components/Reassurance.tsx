@@ -10,7 +10,7 @@ export function Reassurance() {
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
         <StaggerText
           as="h2"
-          className="display max-w-[20ch] text-[2rem] min-[400px]:text-[2.3rem] sm:text-6xl lg:text-[4.6rem]"
+          className="display max-w-[20ch] text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[3.2rem]"
           text={REASSURANCE.title}
         />
         <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-12">

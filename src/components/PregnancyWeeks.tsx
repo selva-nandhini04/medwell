@@ -30,6 +30,8 @@ const BAND = 84 // band height
 const PAD = 340
 const RING_W = VB_W + 2 * PAD
 const STEP = (8 * Math.PI) / 180 // one week of turn
+/** the ring's geometry, for the Living Thread that wraps it (ThreadStory) */
+export const RING_GEOM = { VB_W, VB_H, CX, CY, A, B, BAND, PAD, RING_W } as const
 
 const clampWeek = (w: number) => Math.min(LAST_WEEK, Math.max(FIRST_WEEK, w))
 const pct = (x: number, y: number) => `${(((x + PAD) / RING_W) * 100).toFixed(2)}% ${((y / VB_H) * 100).toFixed(2)}%`
@@ -75,14 +77,14 @@ function Ring({ week }: { week: number }) {
     const showLabel = s > 0.58 && Math.abs(off) > 0.85
     ticks.push(
       <g key={w} opacity={op}>
-        <line x1={x} x2={x} y1={y + 6} y2={y + 6 + len} stroke="#f6f1ec" strokeWidth={major ? 3 : 2} strokeLinecap="round" />
+        <line x1={x} x2={x} y1={y + 6} y2={y + 6 + len} stroke="#4120a9" strokeOpacity={0.75} strokeWidth={major ? 3 : 2} strokeLinecap="round" />
         {showLabel && (
           <text
             x={x}
             y={y - 6}
             textAnchor="middle"
-            fill="#f6f1ec"
-            style={{ font: `${major ? 600 : 400} ${Math.round(22 + 8 * d)}px Poppins, sans-serif` }}
+            fill="#21124f"
+            style={{ font: `${major ? 600 : 400} ${Math.round(22 + 8 * d)}px Archivo Narrow, Arial Narrow, sans-serif` }}
           >
             {w}
           </text>
@@ -94,24 +96,25 @@ function Ring({ week }: { week: number }) {
   const tri = TRIMESTERS[trimesterOf(shown)]
 
   return (
-    <div aria-hidden className="pointer-events-none absolute top-0 h-full" style={{ left: `${(-PAD / VB_W) * 100}%`, width: `${(RING_W / VB_W) * 100}%` }}>
+    <div aria-hidden data-thread-obj="ring" className="pointer-events-none absolute top-0 h-full" style={{ left: `${(-PAD / VB_W) * 100}%`, width: `${(RING_W / VB_W) * 100}%` }}>
       {/* back face, behind and above */}
       <div aria-hidden className="absolute inset-0 bg-white/[0.06]" style={{ clipPath: BACK }} />
       {/* front face: frosted glass, brightest where it faces you */}
       <div
         aria-hidden
+        data-ring-face="front"
         className="absolute inset-0 backdrop-blur-[6px]"
         style={{
           clipPath: FRONT,
           background:
-            'linear-gradient(90deg, rgba(255,255,255,0.03) 6%, rgba(255,255,255,0.16) 32%, rgba(255,240,252,0.3) 50%, rgba(255,255,255,0.16) 68%, rgba(255,255,255,0.03) 94%)',
+            'linear-gradient(90deg, rgba(255,255,255,0.35) 6%, rgba(255,255,255,0.62) 32%, rgba(255,255,255,0.78) 50%, rgba(255,255,255,0.62) 68%, rgba(255,255,255,0.35) 94%)',
         }}
       />
       <svg aria-hidden viewBox={`${-PAD} 0 ${RING_W} ${VB_H}`} className="absolute inset-0 h-full w-full overflow-visible">
         <defs>
           <linearGradient id="pw-bubble" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#9b3df0" />
-            <stop offset="1" stopColor="#d65cf6" />
+            <stop offset="0" stopColor="#4120a9" />
+            <stop offset="1" stopColor="#7b35ee" />
           </linearGradient>
           <filter id="pw-glow" x="-1" y="-1" width="3" height="3">
             <feGaussianBlur stdDeviation="18" />
@@ -123,7 +126,7 @@ function Ring({ week }: { week: number }) {
             key={k}
             d={`M ${CX - A} ${CY + (k * BAND) / 2} A ${A} ${B} 0 0 0 ${CX + A} ${CY + (k * BAND) / 2}`}
             fill="none"
-            stroke="rgba(246,241,236,0.55)"
+            stroke="rgba(65,32,169,0.35)"
             strokeWidth="2"
           />
         ))}
@@ -132,7 +135,7 @@ function Ring({ week }: { week: number }) {
             key={`b${k}`}
             d={`M ${CX - A} ${CY + (k * BAND) / 2} A ${A} ${B} 0 0 1 ${CX + A} ${CY + (k * BAND) / 2}`}
             fill="none"
-            stroke="rgba(246,241,236,0.16)"
+            stroke="rgba(65,32,169,0.14)"
             strokeWidth="1.5"
           />
         ))}
@@ -143,19 +146,19 @@ function Ring({ week }: { week: number }) {
           y={CY - B - BAND / 2 - 16}
           textAnchor="middle"
           fill="rgba(246,241,236,0.85)"
-          style={{ font: '600 22px Poppins, sans-serif', letterSpacing: '0.28em', textTransform: 'uppercase' }}
+          style={{ font: '600 22px Archivo Narrow, Arial Narrow, sans-serif', letterSpacing: '0.28em', textTransform: '' }}
         >
           {tri.name}
         </text>
         {/* the current week */}
-        <circle cx={CX} cy={CY + B} r="62" fill="#d65cf6" opacity="0.45" filter="url(#pw-glow)" />
+        <circle cx={CX} cy={CY + B} r="62" fill="#7b35ee" opacity="0.25" filter="url(#pw-glow)" />
         <circle cx={CX} cy={CY + B} r="44" fill="url(#pw-bubble)" stroke="rgba(246,241,236,0.8)" strokeWidth="2.5" />
         <text
           x={CX}
           y={CY + B + 13}
           textAnchor="middle"
           fill="#f6f1ec"
-          style={{ font: '700 38px Poppins, sans-serif' }}
+          style={{ font: '700 38px Archivo Narrow, Arial Narrow, sans-serif' }}
         >
           {shown}
         </text>
@@ -269,11 +272,11 @@ export function PregnancyWeeks() {
       </Swap>
       <div className="mt-4 grid grid-cols-2 gap-2.5">
         <div className="glass-tile px-4 py-3">
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.18em] text-text/55">Length</p>
+          <p className="text-[0.65rem] font-medium text-text/55">Length</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{fmtLength(m.lengthCm)}</p>
         </div>
         <div className="glass-tile px-4 py-3">
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.18em] text-text/55">Weight</p>
+          <p className="text-[0.65rem] font-medium text-text/55">Weight</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">{fmtWeight(m.weightG)}</p>
         </div>
       </div>
@@ -293,16 +296,16 @@ export function PregnancyWeeks() {
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         {/* coloured light for the glass to frost */}
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_55%,#28113e_0%,#10091b_75%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_55%,#efe8f9_0%,#fbfaf8_75%)]" />
         <motion.div
           aria-hidden
           style={{ y: orbA }}
-          className="absolute -left-[10%] top-[10%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle,rgb(123_53_238/0.45),transparent_65%)] blur-2xl"
+          className="absolute -left-[10%] top-[10%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle,rgb(123_53_238/0.10),transparent_65%)] blur-2xl"
         />
         <motion.div
           aria-hidden
           style={{ y: orbB }}
-          className="absolute -right-[12%] top-[30%] h-[50vmax] w-[50vmax] rounded-full bg-[radial-gradient(circle,rgb(214_92_246/0.35),transparent_65%)] blur-2xl"
+          className="absolute -right-[12%] top-[30%] h-[50vmax] w-[50vmax] rounded-full bg-[radial-gradient(circle,rgb(214_92_246/0.10),transparent_65%)] blur-2xl"
         />
 
         <div className="relative mx-auto grid h-full max-w-[1400px] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-5 pb-24 pt-[5.25rem] [grid-template-areas:'head'_'stage'_'baby'] wide:grid-cols-[minmax(0,3.2fr)_minmax(0,5fr)_minmax(0,3.2fr)] wide:grid-rows-[auto_minmax(0,1fr)] wide:gap-x-8 wide:px-12 wide:pb-10 wide:[grid-template-areas:'head_stage_side'_'baby_stage_side']">
@@ -328,7 +331,7 @@ export function PregnancyWeeks() {
 
           {/* the mother and the ring */}
           <div className="relative min-h-0 [grid-area:stage]">
-            <div className="absolute left-1/2 top-1/2 aspect-[1000/1368] w-[min(76vw,calc(100%*0.95))] -translate-x-[53%] -translate-y-[54%] wide:w-auto wide:h-[min(96%,900px)] wide:-translate-y-[55%]">
+            <div data-thread="stage" className="absolute left-1/2 top-1/2 aspect-[1000/1368] w-[min(76vw,calc(100%*0.95))] -translate-x-[53%] -translate-y-[54%] wide:w-auto wide:h-[min(96%,900px)] wide:-translate-y-[55%]">
               <Photo
                 name="mother-grass"
                 alt="An expectant mother sitting in tall grass, hands cradling her belly"
@@ -358,6 +361,9 @@ export function PregnancyWeeks() {
                   height: `${((2 * B + 2 * BAND) / VB_H) * 100}%`,
                 }}
               />
+              {/* the Living Thread's lane through this pinned view: over the photo and the ring, under
+                  the glass panels. ThreadStory (home page only) sizes it to the pinned view and draws it. */}
+              <canvas aria-hidden data-thread-lane="pregnancy" className="pointer-events-none absolute left-0 top-0 h-0 w-0" />
             </div>
           </div>
 

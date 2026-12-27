@@ -4,21 +4,18 @@ import { CLINIC } from '../data/clinic'
 import { PHOTO_CREDITS } from '../data/credits'
 import { NAV_LINKS } from './Nav'
 
-export function Footer() {
+/** `rise`: the logo rises into place as the footer scrolls in. The home page keeps it still,
+ *  because there the Living Thread ends on it and embroiders it. */
+export function Footer({ rise = true }: { rise?: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const wordY = useTransform(scrollYProgress, [0, 1], ['40%', '0%'])
+  const wordY = useTransform(scrollYProgress, [0, 1], ['25%', '0%'])
 
   return (
-    <footer ref={ref} className="relative overflow-hidden bg-[#0b0613] pb-28 pt-24 md:pb-10 md:pt-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%]"
-        style={{ background: 'radial-gradient(60% 70% at 50% 100%, rgba(113,55,165,0.28), transparent 70%)' }}
-      />
+    <footer ref={ref} className="relative overflow-hidden border-t border-white/[0.06] bg-ink-950 pb-28 pt-24 md:pb-10 md:pt-32">
       <div className="relative mx-auto grid max-w-[1400px] gap-14 px-6 md:grid-cols-2 lg:grid-cols-12 md:px-12">
         <div className="md:col-span-2 lg:col-span-5">
-          <p className="display text-[1.75rem] leading-[1.05] min-[400px]:text-[2rem] md:text-[2.6rem] lg:text-[2.3rem] xl:text-5xl">
+          <p className="display max-w-[20ch] text-[1.6rem] leading-[1.1] md:text-[2rem] xl:text-[2.3rem]">
             Every beautiful beginning deserves <em className="stroke-text">extraordinary care.</em>
           </p>
           <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-muted">
@@ -66,32 +63,22 @@ export function Footer() {
         </div>
       </div>
 
-      {/* the name, set enormous, rising into place. An SVG with textLength always fits the
-          viewport exactly, whatever the screen width or font metrics. */}
-      <div aria-hidden className="relative mx-auto mt-20 max-w-[1600px] overflow-hidden px-4 md:mt-28 md:px-8">
-        <motion.svg style={{ y: wordY }} viewBox="0 0 1000 250" className="block h-auto w-full select-none">
-          <defs>
-            <linearGradient id="footer-word" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#e6d4fb" />
-              <stop offset="0.5" stopColor="#a56ae0" />
-              <stop offset="1" stopColor="#7137a5" stopOpacity="0.2" />
-            </linearGradient>
-          </defs>
-          <text
-            x="500"
-            y="205"
-            textAnchor="middle"
-            textLength="980"
-            lengthAdjust="spacingAndGlyphs"
-            fill="url(#footer-word)"
-            style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 800, fontSize: 262, letterSpacing: '-0.02em' }}
-          >
-            MEDWELL
-          </text>
-        </motion.svg>
+      {/* the Medwell logo, as wide as the screen */}
+      <div className="relative mx-auto mt-20 max-w-[1600px] overflow-hidden px-4 md:mt-28 md:px-8">
+        <motion.img
+          style={rise ? { y: wordY } : undefined}
+          src="/img/medwell-logo.svg"
+          data-thread-obj="logo"
+          alt="Medwell Women’s Speciality Clinic"
+          width={1212}
+          height={386}
+          loading="lazy"
+          draggable={false}
+          className="block h-auto w-full select-none"
+        />
       </div>
 
-      <div className="relative mx-auto flex max-w-[1400px] flex-col gap-6 border-t border-white/[0.08] px-6 pt-8 text-xs text-muted/80 md:px-12">
+      <div className="relative mx-auto flex max-w-[1400px] flex-col gap-6 mt-12 border-t border-white/[0.08] px-6 pt-8 md:mt-16 text-xs text-muted/80 md:px-12">
         <div className="flex flex-col justify-between gap-3 md:flex-row">
           <p>© {new Date().getFullYear()} Medwell Women’s Speciality Clinic, Thanjavur. All rights reserved.</p>
           <p>This website offers general information and is not a substitute for medical advice.</p>

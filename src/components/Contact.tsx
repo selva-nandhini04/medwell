@@ -48,7 +48,7 @@ export function Contact() {
         <Kicker>Visit us</Kicker>
         <StaggerText
           as="h2"
-          className="display mt-6 text-[2.1rem] min-[400px]:text-[2.4rem] sm:text-6xl lg:text-[5rem]"
+          className="display mt-6 text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[3.4rem]"
           text={'We look forward to\n*walking beside you.*'}
         />
 
