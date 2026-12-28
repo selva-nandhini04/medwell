@@ -7,7 +7,7 @@ import { SideBackdrop } from './fx/SideBackdrop'
 export function SupportCircles() {
   return (
     <section aria-labelledby="circles-title" className="relative overflow-hidden bg-ink-950 py-28 md:py-40">
-      <SideBackdrop name="meditate" side="right" position="object-[50%_40%]" width="w-[40%]" opacity="opacity-60" />
+      <SideBackdrop name="women-bench" side="right" position="object-[50%_40%]" width="w-[40%]" opacity="opacity-60" />
       <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 md:grid-cols-12 md:items-center md:px-12">
         <div className="md:col-span-6">
           <Kicker>{SUPPORT_CIRCLES.kicker}</Kicker>
@@ -54,7 +54,7 @@ export function SupportCircles() {
 export function Faq() {
   return (
     <section aria-labelledby="faq-title" className="relative bg-ink-950 pb-28 md:pb-40">
-      <SideBackdrop name="wisdom" side="left" position="object-[50%_30%]" width="w-[38%]" opacity="opacity-60" />
+      <SideBackdrop name="thoughtful" side="left" position="object-[50%_30%]" width="w-[38%]" opacity="opacity-60" />
       <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-12 md:px-12">
         <div className="lg:col-span-4">
           <Kicker>Patient FAQ</Kicker>

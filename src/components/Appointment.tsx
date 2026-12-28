@@ -41,7 +41,7 @@ export function Appointment() {
         <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
           <div data-thread-anchor="appointment-photo" className="relative aspect-[4/5] max-h-[34rem] overflow-hidden rounded-[2rem] sm:aspect-[5/4] lg:aspect-[4/5]">
             <motion.div aria-hidden style={{ y }} className="absolute -inset-y-[10%] inset-x-0">
-              <Photo name="hands-navy-2" alt="" sizes="(max-width: 1024px) 100vw, 40vw" className="h-full w-full object-cover object-[50%_45%]" />
+              <Photo name="doctor-talk" alt="" sizes="(max-width: 1024px) 100vw, 40vw" className="h-full w-full object-cover object-[50%_45%]" />
             </motion.div>
           </div>
           <ul className="mt-8 grid gap-3 text-[0.95rem] text-text/80">

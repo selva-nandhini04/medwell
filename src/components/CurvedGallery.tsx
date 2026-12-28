@@ -4,14 +4,13 @@ import { Photo } from './fx/Photo'
 import { Kicker, StaggerText } from './fx/Text'
 
 const ITEMS = [
-  { name: 'hands-navy', caption: 'Pregnancy & maternity care', alt: 'Hands resting on a pregnant belly in a floral dress' },
-  { name: 'team', caption: 'The Medwell team, Thanjavur', alt: 'The Medwell care team standing together at the clinic' },
-  { name: 'young-woman', caption: 'Gentle first gynaecology visits', alt: 'A young woman holding a tablet showing the female reproductive system' },
-  { name: 'mother-grass', caption: 'Wellbeing through every trimester', alt: 'An expectant mother sitting in tall grass, face lifted to the sun' },
-  { name: 'couple', caption: 'Supporting your path to parenthood', alt: 'A couple embracing, holding a positive pregnancy test' },
-  { name: 'crimson', caption: 'Every beginning, cared for', alt: 'A pregnant woman in a crimson dress cradling her belly' },
-  { name: 'meditate', caption: 'Preventive & holistic wellness', alt: 'A woman meditating outdoors at sunrise' },
-  { name: 'wisdom', caption: 'Menopause & midlife wellness', alt: 'A smiling woman in midlife holding a yoga mat' },
+  { name: 'couple-scan', caption: 'Pregnancy & maternity care', alt: 'An expecting couple looking at an ultrasound scan' },
+  { name: 'pregnant-wicker', caption: 'Wellbeing through every trimester', alt: 'An expectant mother resting in a wicker chair' },
+  { name: 'baby-feet', caption: 'Every beginning, cared for', alt: 'A newborn’s tiny feet held in a parent’s hands' },
+  { name: 'baby-finger', caption: 'Safe, gentle deliveries', alt: 'A newborn holding a parent’s finger' },
+  { name: 'mother-kiss', caption: 'Supporting new mothers', alt: 'A mother kissing her baby' },
+  { name: 'mother-lift', caption: 'Postnatal care & recovery', alt: 'A mother lifting her baby up' },
+  { name: 'yoga', caption: 'Preventive & holistic wellness', alt: 'A woman practising yoga' },
 ]
 
 /**
@@ -84,16 +83,7 @@ export function CurvedGallery({ reduced }: { reduced: boolean }) {
               className="w-[min(68vw,36vh)] shrink-0 will-change-transform sm:w-[min(42vw,38vh)] lg:w-[min(25vw,42vh)]"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
-                {it.name === 'team' ? (
-                  <img
-                    src="/img/clinic-photo-sm.webp"
-                    alt={it.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-[50%_30%]"
-                  />
-                ) : (
-                  <Photo name={it.name} alt={it.alt} sizes="(max-width: 768px) 70vw, 30vw" className="h-full w-full object-cover" />
-                )}
+                <Photo name={it.name} alt={it.alt} sizes="(max-width: 768px) 70vw, 30vw" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-[clamp(0.5rem,1.6vh,1rem)] flex items-baseline justify-between gap-4">
                 <span className="text-[clamp(0.72rem,1.7vh,0.85rem)] font-semibold text-text/90">{it.caption}</span>

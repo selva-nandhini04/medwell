@@ -7,25 +7,25 @@ const PAGES = [
     href: '/about/',
     title: 'About Medwell',
     body: 'Our philosophy, our doctor, and why women in Thanjavur trust us.',
-    photo: { name: 'bump-light', alt: 'An expectant mother in soft window light' },
+    photo: { name: 'stethoscope', alt: 'A doctor with a stethoscope' },
   },
   {
     href: '/services/',
     title: 'Our services',
     body: 'Gynaecology, maternity, fertility, menopause and preventive care.',
-    photo: { name: 'hands-navy', alt: 'Hands resting on a pregnant belly' },
+    photo: { name: 'scan-hold', alt: 'An expectant parent holding an ultrasound scan' },
   },
   {
     href: '/stories/',
     title: 'Patient stories',
     body: 'Journeys of hope and healing, in the words of the women we care for.',
-    photo: { name: 'couple', alt: 'A couple embracing with a positive pregnancy test' },
+    photo: { name: 'mother-laugh-baby', alt: 'A mother laughing with her baby' },
   },
   {
     href: '/contact/',
     title: 'Contact & visit',
     body: 'Find us in Thanjavur, see clinic hours, call or book online.',
-    photo: { name: 'meditate', alt: 'A woman meditating at sunrise' },
+    photo: { name: 'waiting-room', alt: 'A calm clinic waiting area' },
   },
 ]
 

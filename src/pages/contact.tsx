@@ -12,7 +12,7 @@ mount(
       crumb="Contact"
       title={'Contact\n*& visit.*'}
       intro="Call, message us on WhatsApp, book online, or visit the clinic in Thanjavur. We are open Monday to Saturday."
-      photo={{ name: 'meditate', alt: '', position: 'object-[50%_40%]' }}
+      photo={{ name: 'phone-call', alt: '', position: 'object-[50%_40%]' }}
       chips={[CLINIC.phoneDisplay, 'Mon – Sat', 'Thanjavur']}
     />
     <Contact />

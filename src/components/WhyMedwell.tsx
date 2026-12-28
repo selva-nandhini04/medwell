@@ -46,7 +46,7 @@ export function WhyMedwell() {
       <motion.div ref={band} style={{ clipPath: clip }} className="relative mt-16 h-[110svh] overflow-hidden md:mt-24">
         <motion.div style={{ y: imgY }} className="absolute -inset-y-[14%] inset-x-0">
           <Photo
-            name="mother-grass"
+            name="newborn-window"
             alt="An expectant mother sitting in tall grass, face lifted to the sun"
             sizes="100vw"
             className="h-full w-full object-cover object-[50%_35%]"

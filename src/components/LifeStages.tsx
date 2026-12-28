@@ -5,9 +5,9 @@ import { Photo } from './fx/Photo'
 import { Kicker, StaggerText } from './fx/Text'
 
 const IMAGES = [
-  { name: 'young-woman', alt: 'A young woman learning about her reproductive health' },
-  { name: 'hands-navy', alt: 'Hands resting on a pregnant belly' },
-  { name: 'wisdom', alt: 'A smiling woman in midlife, holding a yoga mat' },
+  { name: 'young-sari', alt: 'A young woman in a sari' },
+  { name: 'mother-red-sari', alt: 'A woman in a red sari' },
+  { name: 'elder-sari', alt: 'A smiling older woman in a yellow and orange sari' },
 ]
 
 /** the first sentence of each story: enough to set the scene in a split layout */

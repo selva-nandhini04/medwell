@@ -36,7 +36,7 @@ export function BookingForm() {
 
   return (
     <section aria-labelledby="booking-title" className="relative overflow-hidden bg-ink-950 pb-16 md:pb-24">
-      <SideBackdrop name="hands-navy" side="left" position="object-[50%_45%]" width="w-[40%]" opacity="opacity-60" />
+      <SideBackdrop name="writing" side="left" position="object-[50%_45%]" width="w-[40%]" opacity="opacity-60" />
       <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 md:grid-cols-12 md:px-12">
         <div className="md:col-span-5">
           <Kicker>Appointment booking</Kicker>
