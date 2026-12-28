@@ -47,10 +47,6 @@ export function BookingForm() {
             Whether it’s a routine checkup or a specific health concern, we’re here to walk beside you. Send your request on
             WhatsApp and our team will confirm a time with you.
           </p>
-          <p className="glass mt-8 max-w-md p-5 text-[0.95rem] leading-relaxed text-text/85">
-            <span className="label !text-glow block">Welcome offer</span>
-            <span className="mt-2 block">First-time patient? Mention this website for a special discounted wellness checkup.</span>
-          </p>
         </div>
 
         <Reveal className="md:col-span-6 md:col-start-7">

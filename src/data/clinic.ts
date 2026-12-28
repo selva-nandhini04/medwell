@@ -237,7 +237,6 @@ export const DIFFERENTIATORS = [
 ]
 
 export const WELCOME_OFFER = [
-  'First-visit special discounted wellness check',
   'Priority scheduling for new patients',
   'Book instantly via Docterz App',
 ]

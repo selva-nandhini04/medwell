@@ -51,9 +51,6 @@ export function Appointment() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-sm text-muted">
-            First-time patient? Mention this website for a special discounted wellness checkup.
-          </p>
         </Reveal>
       </div>
     </section>
