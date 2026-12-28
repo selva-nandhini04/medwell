@@ -1,13 +1,13 @@
 import { MessageCircle, Phone, Plus } from 'lucide-react'
 import { CLINIC, FAQ, SUPPORT_CIRCLES } from '../data/clinic'
 import { Kicker, Reveal, StaggerText } from './fx/Text'
+import { SideBackdrop } from './fx/SideBackdrop'
 
 /** Confidential support circles: topics, a participant's words, and a way to register interest. */
 export function SupportCircles() {
   return (
     <section aria-labelledby="circles-title" className="relative overflow-hidden bg-ink-950 py-28 md:py-40">
-      <div aria-hidden className="absolute -left-[10%] top-1/4 h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle,rgb(123_53_238/0.3),transparent_65%)] blur-2xl" />
-      <div aria-hidden className="absolute -right-[10%] bottom-0 h-[45vmax] w-[45vmax] rounded-full bg-[radial-gradient(circle,rgb(214_92_246/0.22),transparent_65%)] blur-2xl" />
+      <SideBackdrop name="meditate" side="right" position="object-[50%_40%]" width="w-[40%]" opacity="opacity-60" />
       <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 md:grid-cols-12 md:items-center md:px-12">
         <div className="md:col-span-6">
           <Kicker>{SUPPORT_CIRCLES.kicker}</Kicker>
@@ -54,7 +54,8 @@ export function SupportCircles() {
 export function Faq() {
   return (
     <section aria-labelledby="faq-title" className="relative bg-ink-950 pb-28 md:pb-40">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-12 md:px-12">
+      <SideBackdrop name="wisdom" side="left" position="object-[50%_30%]" width="w-[38%]" opacity="opacity-60" />
+      <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-12 md:px-12">
         <div className="lg:col-span-4">
           <Kicker>Patient FAQ</Kicker>
           <h2 id="faq-title" className="display mt-6 text-[2rem] sm:text-[2.4rem] lg:text-[clamp(2.4rem,3.6vw,3rem)]">

@@ -21,20 +21,14 @@ export function Philosophy() {
         style={{ background: 'radial-gradient(60% 40% at 85% 20%, rgba(113,55,165,0.18), transparent 70%)' }}
       />
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
-        <Kicker>Our philosophy</Kicker>
-        <StaggerText
-          className="display mt-6 max-w-[17ch] text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.8rem] lg:text-[3.6rem]"
-          text={'Care that understands\n*every stage*\nof womanhood.'}
-        />
-
-        <div className="mt-20 grid items-end gap-14 md:mt-28 md:grid-cols-12 md:gap-10">
+        <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10">
           <motion.div style={{ y: imgY }} className="md:col-span-7">
             <KickZone reduced={reduced} className="rounded-[2rem]">
               <LiquidReveal
                 name="bump-light"
                 alt="An expectant mother in soft window light, hands resting on her belly"
                 reduced={reduced}
-                className="aspect-[4/5] rounded-[2rem] md:aspect-[5/6] md:cursor-crosshair"
+                className="aspect-[4/5] rounded-[2rem] md:aspect-auto md:h-[min(80svh,46rem)] md:cursor-crosshair"
               />
             </KickZone>
             <p className="mt-4 text-sm text-muted [@media(hover:none)]:hidden">
@@ -44,15 +38,17 @@ export function Philosophy() {
               <span className="accent text-base text-lavender">Tap the bump</span> — and feel a little kick.
             </p>
           </motion.div>
-          <div className="flex flex-col gap-8 md:col-span-4 md:col-start-9 md:pb-16">
+          {/* the heading sits beside the photograph, with the words that answer it */}
+          <div className="order-first flex flex-col gap-8 md:order-none md:col-span-5 md:col-start-8">
+            <div>
+              <Kicker>Our philosophy</Kicker>
+              <StaggerText
+                className="display mt-6 max-w-[17ch] text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[clamp(2.4rem,min(3.4vw,6.4svh),3.2rem)]"
+                text={'Care that understands\n*every stage*\nof womanhood.'}
+              />
+            </div>
             <Reveal>
-              <p className="text-xl leading-relaxed text-text/90 md:text-[1.35rem]">{PHILOSOPHY.intro}</p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="leading-relaxed text-muted">{PHILOSOPHY.bridge}</p>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <p className="leading-relaxed text-muted">{PHILOSOPHY.belief}</p>
+              <p className="text-xl leading-relaxed text-text/90 md:text-[clamp(1.05rem,2.4svh,1.3rem)]">{PHILOSOPHY.intro}</p>
             </Reveal>
             <Reveal delay={0.2}>
               <ul className="flex flex-wrap gap-2.5" aria-label="Medwell at a glance">

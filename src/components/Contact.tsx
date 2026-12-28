@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CLINIC } from '../data/clinic'
 import { Cta } from './fx/Cta'
 import { Kicker, Reveal, StaggerText } from './fx/Text'
+import { SideBackdrop } from './fx/SideBackdrop'
 
 function LazyMap() {
   const ref = useRef<HTMLDivElement>(null)
@@ -44,7 +45,8 @@ function LazyMap() {
 export function Contact() {
   return (
     <section id="contact" className="relative bg-ink-950 py-28 md:py-44">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-12">
+      <SideBackdrop name="bump-window" side="right" position="object-[55%_40%]" width="w-[44%]" opacity="opacity-60" />
+      <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
         <Kicker>Visit us</Kicker>
         <StaggerText
           as="h2"

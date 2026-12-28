@@ -53,6 +53,9 @@ export function WhyMedwell() {
           />
         </motion.div>
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink-950 via-transparent to-[#15102b]/75" />
+        {/* a deeper shade behind the figures so the violet "+" reads against the photo */}
+        <div aria-hidden className="absolute inset-0 bg-[#0c0818]/55" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#0c0818]/70 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1400px] px-6 pb-16 md:px-12 md:pb-24">
           <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4">
             {STATS.map((s) => (

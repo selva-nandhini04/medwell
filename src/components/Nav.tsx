@@ -17,13 +17,29 @@ export const NAV_LINKS: { id: PageId; label: string; href: string }[] = [
 export function Nav({ page }: { page: PageId }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  // over a dark area (any element marked data-nav-dark) the bar turns white on dark glass
+  const [dark, setDark] = useState(false)
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40)
+    const on = () => {
+      setScrolled(window.scrollY > 40)
+      const y = 36 // the middle of the bar
+      setDark(
+        [...document.querySelectorAll('[data-nav-dark]')].some((el) => {
+          const r = el.getBoundingClientRect()
+          return r.top <= y && r.bottom > y
+        }),
+      )
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
+    window.addEventListener('resize', on)
+    return () => {
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+    }
   }, [])
+  const onDark = dark && !open
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -37,9 +53,13 @@ export function Nav({ page }: { page: PageId }) {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          scrolled && !open
-            ? 'border-b border-white/[0.07] bg-ink-950/70 backdrop-blur-xl backdrop-saturate-150'
-            : 'border-b border-transparent'
+          onDark
+            ? scrolled
+              ? 'border-b border-white/10 bg-[#0b0616]/60 backdrop-blur-xl backdrop-saturate-150'
+              : 'border-b border-transparent'
+            : scrolled && !open
+              ? 'border-b border-white/[0.07] bg-ink-950/70 backdrop-blur-xl backdrop-saturate-150'
+              : 'border-b border-transparent'
         }`}
       >
         <nav
@@ -48,10 +68,11 @@ export function Nav({ page }: { page: PageId }) {
         >
           <a href="/" className="relative z-10 shrink-0" aria-label="Medwell Women's Speciality Clinic — home">
             <img
-              src="/img/medwell-logo.svg"
+              src={onDark ? '/img/medwell-logo-light.png' : '/img/medwell-logo.svg'}
               alt="Medwell Women's Speciality Clinic"
               width={1212}
               height={386}
+              data-nav-logo
               className="h-9 w-auto md:h-10"
             />
           </a>
@@ -62,7 +83,7 @@ export function Nav({ page }: { page: PageId }) {
                 <a
                   href={l.href}
                   aria-current={l.id === page ? 'page' : undefined}
-                  className={`group relative text-[0.92rem] font-medium transition-colors hover:text-text ${l.id === page ? 'text-text' : 'text-text/70'}`}
+                  className={`group relative text-[0.92rem] font-medium transition-colors hover:text-text ${onDark ? (l.id === page ? '!text-[#fff]' : '!text-[#fff]/75 hover:!text-[#fff]') : l.id === page ? 'text-text' : 'text-text/70'}`}
                 >
                   {l.label}
                   <span className={`absolute -bottom-2 left-0 h-[2px] w-full origin-left rounded-full bg-gradient-to-r from-glow via-violet to-orchid transition-transform duration-500 group-hover:scale-x-100 ${l.id === page ? 'scale-x-100' : 'scale-x-0'}`} />
@@ -81,7 +102,7 @@ export function Nav({ page }: { page: PageId }) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="relative z-10 grid h-11 w-11 place-items-center rounded-full border border-white/15 text-text lg:hidden"
+              className={`relative z-10 grid h-11 w-11 place-items-center rounded-full border lg:hidden ${onDark ? 'border-[#fff]/25 !text-[#fff]' : 'border-white/15 text-text'}`}
             >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>

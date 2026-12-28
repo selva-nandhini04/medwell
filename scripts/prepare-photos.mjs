@@ -44,28 +44,29 @@ function duo(l) {
 }
 
 for (const [name, [file, gravity]] of Object.entries(PHOTOS)) {
-  for (const width of [1600, 800]) {
-    const suffix = width === 800 ? '-sm' : ''
+  // HD: 2400 px for large screens and sharp displays, 1200 px for phones (never enlarged)
+  for (const width of [2400, 1200]) {
+    const suffix = width === 1200 ? '-sm' : ''
     const base = sharp(SRC + file).rotate().resize({ width, withoutEnlargement: true, position: gravity })
 
     const meta = await base.clone().toBuffer({ resolveWithObject: true })
     const wash = await sharp({
-      create: { width: meta.info.width, height: meta.info.height, channels: 4, background: { r: 113, g: 55, b: 165, alpha: 0.28 } },
+      create: { width: meta.info.width, height: meta.info.height, channels: 4, background: { r: 113, g: 55, b: 165, alpha: 0.12 } },
     })
       .png()
       .toBuffer()
     await sharp(meta.data)
-      .modulate({ saturation: 0.86, brightness: 0.98 })
+      .modulate({ saturation: 0.96, brightness: 1 })
       .composite([{ input: wash, blend: 'soft-light' }])
-      .linear(0.95, 6)
-      .webp({ quality: 74 })
+      .linear(0.98, 2)
+      .webp({ quality: 82, smartSubsample: true, effort: 5 })
       .toFile(`${OUT}${name}${suffix}.webp`)
 
     const { data, info } = await base.clone().greyscale().normalise().raw().toBuffer({ resolveWithObject: true })
     const rgb = Buffer.alloc(info.width * info.height * 3)
     for (let i = 0; i < info.width * info.height; i++) rgb.set(duo(data[i] / 255), i * 3)
     await sharp(rgb, { raw: { width: info.width, height: info.height, channels: 3 } })
-      .webp({ quality: 72 })
+      .webp({ quality: 80 })
       .toFile(`${OUT}${name}-duo${suffix}.webp`)
   }
   console.log('graded', name)

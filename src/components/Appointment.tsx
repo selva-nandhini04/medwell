@@ -13,7 +13,7 @@ export function Appointment() {
   const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
 
   return (
-    <section id="appointment" ref={ref} className="relative overflow-hidden bg-ink-900 py-28 md:py-44">
+    <section id="appointment" ref={ref} className="relative overflow-hidden bg-ink-900 py-20 md:py-28">
       <div className="mx-auto grid max-w-[1200px] gap-16 px-6 md:px-12 lg:grid-cols-12 lg:items-center lg:gap-10">
         <div className="lg:col-span-6">
           <p className="kicker">Take your first step today</p>

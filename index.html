@@ -19,6 +19,18 @@
     <link rel="canonical" href="https://medwell.co.in/" />
     <meta property="og:image" content="https://medwell.co.in/logo.png" />
     <meta property="og:locale" content="en_IN" />
+    <script>
+      // The opening forms the logo from the thread, then hands it to the bar: until then the
+      // bar's own logo waits (not with reduced motion, and never for long).
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('intro')
+          setTimeout(function () {
+            document.documentElement.classList.remove('intro')
+          }, 15000)
+        }
+      } catch (e) {}
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

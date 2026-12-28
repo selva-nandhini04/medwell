@@ -4,6 +4,7 @@ import { JourneyEngine } from '../lib/journey/engine'
 import { detectTier, usePrefersReducedMotion } from '../lib/hooks'
 import { loadSources, SOURCES } from '../lib/journey/sources'
 import { PHILOSOPHY } from '../data/clinic'
+import { scrollToY } from '../lib/scroll'
 import { StaggerText } from './fx/Text'
 import { Cta } from './fx/Cta'
 
@@ -39,6 +40,8 @@ export function Journey({
   title = 'Every beautiful\n*beginning* deserves\nextraordinary *care.*',
   intro = "Compassionate women's healthcare, guided by expertise and dedicated to every stage of your journey.",
   heading = 'h1',
+  fetusLeft = false,
+  formOnEnter = false,
 }: {
   ready: boolean
   id?: string
@@ -48,6 +51,10 @@ export function Journey({
   title?: string
   intro?: string
   heading?: 'h1' | 'h2'
+  /** the fetus opens on the left, the words on the right */
+  fetusLeft?: boolean
+  /** the fetus gathers only as the section scrolls into view (the About hero's dots fly into it) */
+  formOnEnter?: boolean
 }) {
   const Heading = heading
   const wrap = useRef<HTMLDivElement>(null)
@@ -72,13 +79,13 @@ export function Journey({
       if (cancelled || !canvas.current || !mother.current || !halo.current || !womb.current || !wrap.current) return
       e = new JourneyEngine(
         { canvas: canvas.current, mother: mother.current, motherFront: motherFront.current ?? undefined, halo: halo.current, womb: womb.current },
-        { getProgress: () => scrollYProgress.get(), reducedMotion: reduced, tier: detectTier(), sources },
+        { getProgress: () => scrollYProgress.get(), reducedMotion: reduced, tier: detectTier(), sources, mirror: fetusLeft, introMs: formOnEnter ? 2400 : undefined },
       )
       engine.current = e
       io = new IntersectionObserver(([entry]) => e?.setActive(entry.isIntersecting), { threshold: 0 })
       io.observe(wrap.current)
       document.addEventListener('visibilitychange', onVis)
-      if (readyRef.current) e.beginIntro()
+      if (readyRef.current && !formOnEnter) e.beginIntro()
     })
     return () => {
       cancelled = true
@@ -87,12 +94,63 @@ export function Journey({
       e?.dispose()
       engine.current = null
     }
-  }, [reduced, scrollYProgress])
+  }, [reduced, scrollYProgress, fetusLeft, formOnEnter])
 
   useEffect(() => {
     readyRef.current = ready
-    if (ready) engine.current?.beginIntro()
-  }, [ready, reduced])
+    if (ready && !formOnEnter) engine.current?.beginIntro()
+  }, [ready, reduced, formOnEnter])
+
+  // The fetus forms as the flying dots arrive (the section's top a little over halfway up), and
+  // the page holds at the top of the section until it has fully formed, so the next scenes wait.
+  useEffect(() => {
+    if (!formOnEnter || reduced) return
+    let held = false
+    let released = false
+    const top = () => (wrap.current ? wrap.current.getBoundingClientRect().top + window.scrollY : 0)
+    const formed = () => (engine.current?.introProgress() ?? 0) >= 1
+    const check = () => {
+      const r = wrap.current?.getBoundingClientRect()
+      if (!r || !engine.current) return
+      if (r.top < window.innerHeight * 0.3) engine.current.beginIntro()
+      if (!released && !held && r.top <= 0 && r.top > -window.innerHeight * 0.6 && !formed()) {
+        held = true
+        scrollToY(top(), true)
+      }
+    }
+    const tick = window.setInterval(() => {
+      check()
+      if (held && formed()) {
+        held = false
+        released = true
+      }
+    }, 100)
+    // while held, a scroll down is swallowed (before smooth scrolling sees it); up still works
+    const block = (dy: number, e: Event) => {
+      if (!held || dy <= 0) return
+      e.preventDefault()
+      e.stopPropagation()
+      if (Math.abs(window.scrollY - top()) > 2) scrollToY(top(), true)
+    }
+    const onWheel = (e: WheelEvent) => block(e.deltaY, e)
+    let ty = 0
+    const onTouchStart = (e: TouchEvent) => (ty = e.touches[0]?.clientY ?? 0)
+    const onTouchMove = (e: TouchEvent) => e.cancelable && block(ty - (e.touches[0]?.clientY ?? ty), e)
+    const onKey = (e: KeyboardEvent) => ['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key) && block(1, e)
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true })
+    window.addEventListener('keydown', onKey, { capture: true })
+    return () => {
+      window.clearInterval(tick)
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('wheel', onWheel, { capture: true })
+      window.removeEventListener('touchstart', onTouchStart, { capture: true })
+      window.removeEventListener('touchmove', onTouchMove, { capture: true })
+      window.removeEventListener('keydown', onKey, { capture: true })
+    }
+  }, [formOnEnter, reduced])
 
   // hero copy leaves as the journey begins
   const heroOpacity = useTransform(scrollYProgress, [0, 0.025, 0.09], [1, 1, 0])
@@ -169,7 +227,7 @@ export function Journey({
           style={{ opacity: heroOpacity, y: heroY, filter: heroBlur, pointerEvents: heroPointer }}
           className="absolute inset-0 mx-auto flex max-w-[1400px] flex-col justify-start px-6 pt-[calc(4.75rem+4vh)] wide:justify-center wide:px-12 wide:pb-[max(2.5rem,7vh)] wide:pt-[5.25rem]"
         >
-          <div className="max-w-[62rem]">
+          <div className={fetusLeft ? 'max-w-[62rem] wide:ml-auto wide:max-w-[min(46vw,40rem)]' : 'max-w-[62rem]'}>
             <motion.p
               initial={{ opacity: 0 }}
               animate={ready ? { opacity: 1 } : {}}

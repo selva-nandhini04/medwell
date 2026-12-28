@@ -33,7 +33,6 @@ const PAGES = [
 export function Explore() {
   return (
     <section aria-labelledby="explore-title" data-thread-anchor="explore" className="relative overflow-hidden bg-ink-950 py-28 md:py-40">
-      <div aria-hidden className="absolute left-1/2 top-1/2 h-[70vmax] w-[70vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(123_53_238/0.07),transparent_60%)]" />
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
         <Kicker>Explore Medwell</Kicker>
         <StaggerText

@@ -74,6 +74,8 @@ export interface Curve {
   maxX: number
   minY: number
   maxYAll: number
+  /** arc length at each of the points the curve was built through */
+  knots: Float64Array
 }
 
 /** Samples the smooth curve through `pts` every `step` pixels of its length. */
@@ -81,11 +83,15 @@ export function buildCurve(pts: Pt[], step = 1.5): Curve {
   // dense polyline first
   const dx: number[] = []
   const dy: number[] = []
+  // index in the dense polyline of each input point
+  const at = new Int32Array(Math.max(1, pts.length))
   if (pts.length === 1) {
     dx.push(pts[0][0])
     dy.push(pts[0][1])
   }
+  let seg = 0
   for (const [p0, c1, c2, p1] of segments(pts)) {
+    at[seg++] = Math.max(0, dx.length - 1)
     const est =
       Math.hypot(c1[0] - p0[0], c1[1] - p0[1]) + Math.hypot(c2[0] - c1[0], c2[1] - c1[1]) + Math.hypot(p1[0] - c2[0], p1[1] - c2[1])
     const m = Math.max(2, Math.ceil(est / 0.6))
@@ -100,10 +106,13 @@ export function buildCurve(pts: Pt[], step = 1.5): Curve {
       dy.push(a * p0[1] + b * c1[1] + c * c2[1] + d * p1[1])
     }
   }
+  if (pts.length > 1) at[pts.length - 1] = dx.length - 1
   // cumulative length
   const cum = new Float64Array(dx.length)
   for (let i = 1; i < dx.length; i++) cum[i] = cum[i - 1] + Math.hypot(dx[i] - dx[i - 1], dy[i] - dy[i - 1])
   const length = Math.max(step, cum[cum.length - 1] || 0)
+  const knots = new Float64Array(at.length)
+  for (let i = 0; i < at.length; i++) knots[i] = cum[at[i]]
   const n = Math.max(2, Math.floor(length / step) + 1)
   const x = new Float32Array(n)
   const y = new Float32Array(n)
@@ -139,7 +148,7 @@ export function buildCurve(pts: Pt[], step = 1.5): Curve {
     maxX = Math.max(maxX, x[i])
     minY = Math.min(minY, y[i])
   }
-  return { n, step, length, x, y, nx, ny, maxY, minX, maxX, minY, maxYAll: my }
+  return { n, step, length, x, y, nx, ny, maxY, minX, maxX, minY, maxYAll: my, knots }
 }
 
 /** Arc length at which the curve, drawn from its start, first reaches height y. */

@@ -2,6 +2,7 @@ import { MessageCircle } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { CLINIC, VISIT_REASONS } from '../data/clinic'
 import { Kicker, Reveal } from './fx/Text'
+import { SideBackdrop } from './fx/SideBackdrop'
 
 const WA_NUMBER = CLINIC.whatsappHref.replace(/^.*wa\.me\//, '')
 
@@ -34,8 +35,8 @@ export function BookingForm() {
     'mt-2 w-full rounded-xl border border-white/12 bg-white/[0.05] px-4 py-3 text-[0.98rem] text-text outline-none transition-colors placeholder:text-text/35 focus:border-glow/70 focus:bg-white/[0.08]'
 
   return (
-    <section aria-labelledby="booking-title" className="relative overflow-hidden bg-ink-950 pb-28 md:pb-40">
-      <div aria-hidden className="absolute -right-[10%] top-0 h-[50vmax] w-[50vmax] rounded-full bg-[radial-gradient(circle,rgb(214_92_246/0.2),transparent_65%)] blur-2xl" />
+    <section aria-labelledby="booking-title" className="relative overflow-hidden bg-ink-950 pb-16 md:pb-24">
+      <SideBackdrop name="hands-navy" side="left" position="object-[50%_45%]" width="w-[40%]" opacity="opacity-60" />
       <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 md:grid-cols-12 md:px-12">
         <div className="md:col-span-5">
           <Kicker>Appointment booking</Kicker>

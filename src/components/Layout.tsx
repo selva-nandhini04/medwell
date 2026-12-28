@@ -14,7 +14,7 @@ export function Layout({ page, children }: { page: PageId; children: ReactNode }
   // inertial smooth scrolling; native scrolling when the user prefers reduced motion
   useEffect(() => {
     if (reduced) return
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, anchors: { offset: 0 } })
+    const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.7, touchMultiplier: 1, anchors: { offset: 0 } })
     setLenis(lenis)
     let raf = requestAnimationFrame(function tick(t) {
       lenis.raf(t)

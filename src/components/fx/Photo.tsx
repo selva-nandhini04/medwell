@@ -26,7 +26,7 @@ export function Photo({
   return (
     <img
       src={`${base}.webp`}
-      srcSet={`${base}-sm.webp 800w, ${base}.webp 1600w`}
+      srcSet={`${base}-sm.webp 1200w, ${base}.webp 2400w`}
       sizes={sizes}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}

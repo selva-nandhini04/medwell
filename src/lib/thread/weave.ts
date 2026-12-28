@@ -209,7 +209,18 @@ export function paintStrokes(
  */
 export function stitchStrokes(
   img: ImageData,
-  opts: { spacing: number; angle: number; maxLen: number; start: [number, number]; seed: number },
+  opts: {
+    spacing: number
+    angle: number
+    maxLen: number
+    start: [number, number]
+    seed: number
+    /**
+     * When each stroke is laid, 0..1, from its middle (u, v in the box, 0..1); used as given, not
+     * spread by rank, so a formation can keep pace with something else (a pen drawing the mark)
+     */
+    order?: (u: number, v: number) => number
+  },
 ): Strokes {
   const { width: w, height: h, data } = img
   const rnd = mulberry32(opts.seed)
@@ -266,12 +277,15 @@ export function stitchStrokes(
           const my = Math.round(cy + py * off + ay * mt)
           const o = (Math.min(h - 1, Math.max(0, my)) * w + Math.min(w - 1, Math.max(0, mx))) * 4
           const col = B.of(data[o], data[o + 1], data[o + 2])
-          list.push({ pts, col, o: Math.hypot(mx - su * w, my - sv * h) / maxD })
+          const when = opts.order
+            ? clamp01(opts.order((cx + px * off + ax * mt) / w, (cy + py * off + ay * mt) / h) + (rnd() - 0.5) * 0.012)
+            : Math.hypot(mx - su * w, my - sv * h) / maxD
+          list.push({ pts, col, o: when })
         }
       }
     }
   }
-  spreadOrder(list, 0.1, rnd)
+  if (!opts.order) spreadOrder(list, 0.1, rnd)
   return pack(list, B.colours, (opts.spacing * 1.9) / w, opts.seed + 1)
 }
 
@@ -322,6 +336,8 @@ export interface FormOptions {
   texture?: boolean
   /** width of the laid threads (0: the fibre width) */
   thread?: number
+  /** the longest a fibre in flight is seen, in px (its streak) */
+  streak?: number
   /** a custom flight path (box coordinates), for fibres that travel along something */
   via?: (i: number, t: number, sx: number, sy: number, ex: number, ey: number) => [number, number]
 }
@@ -338,7 +354,7 @@ export class Formation {
   private o: Required<Omit<FormOptions, 'via'>> & Pick<FormOptions, 'via'>
   constructor(strokes: Strokes, opts: FormOptions = {}) {
     this.s = strokes
-    this.o = { flight: 0.16, landed: 0.85, keep: 0, width: 0.75, bend: 0.7, sag: 0.08, texture: false, thread: 0, ...opts }
+    this.o = { flight: 0.16, landed: 0.85, keep: 0, width: 0.75, bend: 0.7, sag: 0.08, texture: false, thread: 0, streak: 64, ...opts }
   }
 
   /** progress of stroke i: 0 still in the thread, 1 landed */
@@ -501,7 +517,7 @@ export class Formation {
       const dist = Math.hypot(dx, dy) || 1
       const e = easeInOut(t)
       const head = Math.min(1, e * 1.12)
-      const tail = Math.max(0, head - Math.min(0.22, 64 / dist) - 0.06 * (1 - t))
+      const tail = Math.max(0, head - Math.min(0.22, o.streak / dist) - Math.min(0.06, (o.streak * 0.3) / dist) * (1 - t))
       const ang = Math.atan2(dy, dx)
       const sector = Math.round(ang / 0.24)
       const sa = sector * 0.24 + Math.sin(sector * 12.9898) * 0.05

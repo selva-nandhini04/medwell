@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import {
   careFor,
@@ -84,7 +84,7 @@ function Ring({ week }: { week: number }) {
             y={y - 6}
             textAnchor="middle"
             fill="#21124f"
-            style={{ font: `${major ? 600 : 400} ${Math.round(22 + 8 * d)}px Archivo Narrow, Arial Narrow, sans-serif` }}
+            style={{ fontWeight: major ? 600 : 500, fontSize: Math.round(19 + 7 * d), fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums' }}
           >
             {w}
           </text>
@@ -146,7 +146,7 @@ function Ring({ week }: { week: number }) {
           y={CY - B - BAND / 2 - 16}
           textAnchor="middle"
           fill="rgba(246,241,236,0.85)"
-          style={{ font: '600 22px Archivo Narrow, Arial Narrow, sans-serif', letterSpacing: '0.28em', textTransform: '' }}
+          style={{ font: '600 19px var(--font-sans)', letterSpacing: '0.24em' }}
         >
           {tri.name}
         </text>
@@ -158,7 +158,7 @@ function Ring({ week }: { week: number }) {
           y={CY + B + 13}
           textAnchor="middle"
           fill="#f6f1ec"
-          style={{ font: '700 38px Archivo Narrow, Arial Narrow, sans-serif' }}
+          style={{ fontWeight: 700, fontSize: 33, fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' }}
         >
           {shown}
         </text>
@@ -197,8 +197,6 @@ export function PregnancyWeeks() {
   const [week, setWeek] = useState(() => toWeek(scrollYProgress.get()))
   useMotionValueEvent(scrollYProgress, 'change', (p) => setWeek(toWeek(p)))
 
-  const orbA = useTransform(scrollYProgress, [0, 1], ['-10%', '25%'])
-  const orbB = useTransform(scrollYProgress, [0, 1], ['15%', '-20%'])
 
   const shown = Math.round(week)
   const cp = checkpointFor(shown)
@@ -292,21 +290,11 @@ export function PregnancyWeeks() {
       id="pregnancy"
       ref={ref}
       aria-labelledby="pregnancy-title"
-      className="relative h-[460svh] bg-ink-950"
+      className="relative z-[1] -mt-[100svh] h-[460svh] bg-ink-950"
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         {/* coloured light for the glass to frost */}
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_55%,#efe8f9_0%,#fbfaf8_75%)]" />
-        <motion.div
-          aria-hidden
-          style={{ y: orbA }}
-          className="absolute -left-[10%] top-[10%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle,rgb(123_53_238/0.10),transparent_65%)] blur-2xl"
-        />
-        <motion.div
-          aria-hidden
-          style={{ y: orbB }}
-          className="absolute -right-[12%] top-[30%] h-[50vmax] w-[50vmax] rounded-full bg-[radial-gradient(circle,rgb(214_92_246/0.10),transparent_65%)] blur-2xl"
-        />
 
         <div className="relative mx-auto grid h-full max-w-[1400px] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 px-5 pb-24 pt-[5.25rem] [grid-template-areas:'head'_'stage'_'baby'] wide:grid-cols-[minmax(0,3.2fr)_minmax(0,5fr)_minmax(0,3.2fr)] wide:grid-rows-[auto_minmax(0,1fr)] wide:gap-x-8 wide:px-12 wide:pb-10 wide:[grid-template-areas:'head_stage_side'_'baby_stage_side']">
           {/* heading */}

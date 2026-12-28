@@ -1,15 +1,21 @@
 @import 'tailwindcss';
-/* Type: Archivo Narrow for headlines (a free, open-licence cut in the spirit of Arial Narrow),
-   Archivo for reading text. Self-hosted via @fontsource, OFL. */
-@import '@fontsource/archivo-narrow/latin-400.css';
-@import '@fontsource/archivo-narrow/latin-500.css';
-@import '@fontsource/archivo-narrow/latin-600.css';
-@import '@fontsource/archivo-narrow/latin-700.css';
-@import '@fontsource/archivo-narrow/latin-400-italic.css';
-@import '@fontsource/archivo/latin-300.css';
-@import '@fontsource/archivo/latin-400.css';
-@import '@fontsource/archivo/latin-500.css';
-@import '@fontsource/archivo/latin-600.css';
+/* Type: Cormorant Garamond for headlines (an editorial serif, with a true italic for the
+   accents) and Manrope for reading text and interface. Self-hosted variable fonts via
+   @fontsource, OFL; only the subsets a page uses are downloaded. */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/400-italic.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/500-italic.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/poppins/700-italic.css';
+/* Tamil (the services page's lines in Tamil): Noto Serif Tamil, a serif that sits with Cormorant;
+   only its Tamil subset is ever fetched, and only where Tamil is set (see :lang(ta) below). */
+@import '@fontsource-variable/noto-serif-tamil/wght.css';
 /* 'wide' = a screen at least tablet-wide AND not taller than ~1.15x its width. Portrait tablets   fall back to the phone-style story layout (copy on top, figures below); see computeLayout. */@custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 20/23));
 
 
@@ -33,8 +39,9 @@
   /* "white/10"-style hairlines and tints now read as soft ink on the light page */
   --color-white: #15102b;
 
-  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Archivo Narrow', 'Arial Narrow', ui-sans-serif, sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  /* headings: Plus Jakarta Sans (as on the reference site); the font preview may override it */
+  --font-display: var(--font-preview, 'Poppins'), 'Cormorant Garamond Variable', 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --font-serif: var(--font-display);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -53,15 +60,28 @@
   html.lenis body {
     height: auto;
   }
+  /* the home page's opening: the bar's logo waits while the thread forms it (see index.html) */
+  html.intro [data-nav-logo] {
+    visibility: hidden;
+  }
   .lenis.lenis-smooth {
     scroll-behavior: auto !important;
+  }
+  /* nothing wider than the screen may pan the page sideways (the body alone left html scrollable) */
+  html {
+    overflow-x: clip;
   }
   body {
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    font-feature-settings: 'kern', 'liga';
     overflow-x: clip;
     min-height: 100svh;
+  }
+  /* Cormorant sets the Latin punctuation; the Tamil letters fall through to the Tamil serif */
+  :lang(ta) {
+    font-family: 'Cormorant Garamond Variable', 'Noto Serif Tamil Variable', Georgia, serif;
   }
   ::selection {
     background: var(--color-brand);
@@ -96,7 +116,7 @@
   }
   @media (min-width: 768px) {
     .t-hero {
-      font-size: clamp(2rem, min(3.7vw, 6.2vh), 3.5rem);
+      font-size: clamp(2.3rem, min(4.5vw, 7.8vh), 4.6rem);
     }
     .t-panel {
       font-size: clamp(1.5rem, min(2.6vw, 4.4vh), 2.4rem);
@@ -115,12 +135,16 @@
     margin-top: clamp(0.9rem, 3.4vh, 2.5rem);
   }
 
-  /* Display: Archivo Narrow, sentence case, set close */
+  /* Display: Cormorant Garamond, sentence case. Its x-height is small for its size, so it is set
+     a little larger (font-size-adjust) to sit at the size each heading asks for */
   .display {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.012em;
-    line-height: 1.04;
+    font-weight: var(--display-weight, 500);
+    /* the font preview turns this off: it was tuned for one face and blows up short-x-height ones */
+    font-size-adjust: var(--display-adjust, none);
+    letter-spacing: -0.008em;
+    line-height: 1.08;
+    font-feature-settings: 'kern', 'liga', 'lnum';
     overflow-wrap: break-word;
     text-wrap: balance;
   }
@@ -135,8 +159,17 @@
     color: transparent;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-    font-style: normal;
     font-weight: inherit;
+    /* the italic's slanted strokes overhang its box: room for them, so the gradient covers them */
+    padding-inline: 0.04em 0.08em;
+    margin-inline: -0.04em -0.08em;
+  }
+  /* the accents in a serif headline are its true italic */
+  .display em,
+  .display .accent,
+  .display .stroke-text,
+  .statement em {
+    font-style: italic;
   }
   /* quiet italic asides */
   .accent {
@@ -144,15 +177,16 @@
     font-style: italic;
     font-weight: 500;
   }
-  /* a large, light statement (quotes, testimonials) with gradient emphasis */
+  /* a large statement (quotes, testimonials), set in the serif with gradient emphasis */
   .statement {
-    font-family: var(--font-sans);
-    font-weight: 300;
-    letter-spacing: -0.015em;
-    line-height: 1.28;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size-adjust: ex-height 0.45;
+    letter-spacing: -0.004em;
+    line-height: 1.3;
   }
   .statement em {
-    font-weight: 600;
+    font-weight: 500;
   }
   /* section kicker: a short brand rule, then a quiet line of text */
   .kicker {
@@ -160,30 +194,27 @@
     align-items: center;
     gap: 0.75rem;
     font-family: var(--font-sans);
-    font-size: 0.84rem;
-    font-weight: 500;
+    font-size: 0.8rem;
+    font-weight: 600;
     line-height: 1.4;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.035em;
     color: var(--color-brand);
   }
-  .kicker::before {
-    content: '';
-    flex: none;
-    width: 1.75rem;
-    height: 1px;
-    background: linear-gradient(90deg, #4120a9, var(--color-orchid));
-  }
+  /* the small label over a heading: words only (no dash before them) */
   .label {
-    font-size: 0.8rem;
-    letter-spacing: 0.01em;
-    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    font-weight: 600;
     color: var(--color-lavender);
   }
   /* gradient numerals for indexes (01, 02 …) */
+  /* "01 / 02" counters read as template: not shown */
   .index-num {
+    display: none !important;
     font-family: var(--font-display);
     font-weight: 500;
-    font-variant-numeric: tabular-nums;
+    font-style: italic;
+    font-variant-numeric: lining-nums tabular-nums;
     background: linear-gradient(120deg, #4120a9, var(--color-orchid));
     -webkit-background-clip: text;
     background-clip: text;
@@ -374,16 +405,13 @@
   }
 
   /* glass: a frosted white panel with a hairline and a long, soft shadow */
+  /* a plain card (it was frosted glass, which read as template) */
   .glass {
     position: relative;
-    border-radius: 1.5rem;
-    border: 1px solid rgb(65 32 169 / 0.08);
-    background: linear-gradient(150deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.66));
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    backdrop-filter: blur(20px) saturate(140%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.9),
-      0 30px 60px -42px rgb(33 18 80 / 0.35);
+    border-radius: 1.25rem;
+    border: 1px solid rgb(21 16 43 / 0.08);
+    background: #fff;
+    box-shadow: 0 18px 40px -34px rgb(33 18 80 / 0.3);
   }
   .glass-tile {
     border-radius: 1rem;

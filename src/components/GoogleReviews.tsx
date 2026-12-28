@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useIsMobile } from '../lib/hooks'
 import { GOOGLE_REVIEWS } from '../data/clinic'
 import { Kicker, Reveal, StaggerText } from './fx/Text'
+import { SideBackdrop } from './fx/SideBackdrop'
 
 type Review = (typeof GOOGLE_REVIEWS.items)[number]
 
@@ -213,7 +214,7 @@ export function GoogleReviews() {
 
   return (
     <section aria-label="Google reviews" className="relative overflow-hidden bg-ink-950 py-24 md:py-36">
-      <div aria-hidden className="absolute left-1/2 top-1/2 h-[50vmax] w-[80vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(123_53_238/0.22),transparent)] blur-2xl" />
+      <SideBackdrop name="couple" side="left" position="object-[50%_35%]" width="w-[44%]" opacity="opacity-70" />
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

@@ -41,7 +41,7 @@ export function StaggerText({
   return (
     <MotionTag className={className} initial={reduce ? 'show' : 'hidden'} {...state} aria-label={text.replace(/\*/g, '').replace(/\n/g, ' ')}>
       {lines.map((line, li) => (
-        <span key={li} aria-hidden className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+        <span key={li} aria-hidden className="-mx-[0.12em] -mb-[0.2em] -mt-[0.18em] block overflow-hidden px-[0.12em] pb-[0.2em] pt-[0.18em]">
           <motion.span
             className="block"
             variants={{

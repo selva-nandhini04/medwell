@@ -1,25 +1,24 @@
 import { motion, useScroll, useTransform } from 'motion/react'
-import { ChevronRight } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import { Photo } from './fx/Photo'
 import { Reveal, StaggerText } from './fx/Text'
 
 /**
- * Opening of an inner page: breadcrumb, a large solid-and-outline title, a short intro on a
+ * Opening of an inner page: a large solid-and-outline title, a short intro on a
  * frosted panel, and a duotone photograph melting into the violet night.
  */
 export function PageHero({
-  crumb,
   title,
   intro,
   photo,
-  chips = [],
   visual,
 }: {
-  crumb: string
+  /** no longer shown (the breadcrumb was removed); kept so the pages need no change */
+  crumb?: string
   title: string
   intro: string
   photo?: { name: string; alt: string; position?: string }
+  /** no longer shown (pill tags read as template); kept so the pages need no change */
   chips?: (string | { label: string; href: string })[]
   /** replaces the photograph, e.g. a particle mark */
   visual?: ReactNode
@@ -40,36 +39,25 @@ export function PageHero({
           <Photo
             name={photo.name}
             alt=""
-            duo
             eager
             sizes="100vw"
-            className={`h-full w-full object-cover opacity-55 ${photo.position ?? 'object-center'}`}
+            className={`h-full w-full object-cover ${photo.position ?? 'object-center'}`}
           />
           ))}
       </motion.div>
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${visual ? 'from-ink-950 via-transparent to-transparent' : 'from-ink-950 via-ink-950/55 to-ink-950/70'}`}
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${visual ? 'from-ink-950 via-transparent to-transparent' : 'from-ink-950 via-ink-950/10 to-transparent'}`}
       />
-      <div aria-hidden className="absolute -left-[15%] bottom-[-20%] h-[60vmax] w-[60vmax] rounded-full bg-[radial-gradient(circle,rgb(123_53_238/0.35),transparent_65%)] blur-2xl" />
-      <div aria-hidden className="absolute -right-[10%] top-[5%] h-[45vmax] w-[45vmax] rounded-full bg-[radial-gradient(circle,rgb(214_92_246/0.22),transparent_65%)] blur-2xl" />
+      {/* behind the title only: a soft light veil on the left, so the words read over the photo */}
+      {!visual && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--veil)/0.92)_0%,rgb(var(--veil)/0.75)_32%,rgb(var(--veil)/0.15)_62%,transparent_80%)]" style={{ ['--veil' as string]: '251 250 248' }} />
+      )}
+      {!visual && (
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink-950/85 to-transparent" />
+      )}
 
       <div className="relative mx-auto w-full max-w-[1400px] px-6 md:px-12">
-        <nav aria-label="Breadcrumb" className="mb-8">
-          <ol className="flex items-center gap-2 text-[0.7rem] font-medium text-text/60">
-            <li>
-              <a href="/" className="hover:text-glow">
-                Home
-              </a>
-            </li>
-            <li aria-hidden>
-              <ChevronRight size={13} />
-            </li>
-            <li aria-current="page" className="text-glow">
-              {crumb}
-            </li>
-          </ol>
-        </nav>
         <StaggerText
           as="h1"
           animateOnMount
@@ -79,23 +67,6 @@ export function PageHero({
         />
         <Reveal delay={0.35} className="mt-10 grid gap-6 md:mt-14 md:grid-cols-12 md:items-end">
           <p className="glass p-6 text-[1.02rem] font-light leading-relaxed text-text/90 md:col-span-6 md:p-7 md:text-lg">{intro}</p>
-          {chips.length > 0 && (
-            <ul className="flex flex-wrap gap-2.5 md:col-span-5 md:col-start-8 md:justify-end">
-              {chips.map((c) =>
-                typeof c === 'string' ? (
-                  <li key={c} className="chip backdrop-blur-md">
-                    {c}
-                  </li>
-                ) : (
-                  <li key={c.label}>
-                    <a href={c.href} className="chip backdrop-blur-md transition-colors hover:border-glow/60 hover:text-text">
-                      {c.label}
-                    </a>
-                  </li>
-                ),
-              )}
-            </ul>
-          )}
         </Reveal>
       </div>
     </section>

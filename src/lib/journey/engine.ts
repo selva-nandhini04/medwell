@@ -29,6 +29,10 @@ export interface EngineOptions {
   getProgress: () => number
   reducedMotion: boolean
   tier: Tier
+  /** place the fetus on the left of the opening screen (text on the right) */
+  mirror?: boolean
+  /** how long the fetus takes to gather, in ms (default 5200) */
+  introMs?: number
   sources: { fetus: SourceImage; mother: SourceImage }
 }
 
@@ -84,7 +88,7 @@ interface Layout {
 }
 
 /** Maps scroll progress (0..1 across the journey) to the stage. Pure function of viewport + progress. */
-export function computeLayout(vw: number, vh: number, s: number): Layout {
+export function computeLayout(vw: number, vh: number, s: number, mirror = false): Layout {
   const mobile = !(vw >= 768 && vh <= vw * 1.15) // phones and portrait tablets (matches the CSS "wide" variant)
   // phones held sideways: little height, so the mother stands to the right of the copy
   const short = !mobile && vh < 560
@@ -132,6 +136,19 @@ export function computeLayout(vw: number, vh: number, s: number): Layout {
     S0 = Math.max(S0, Math.min(h * 0.4, w * 0.22))
     const x = Math.max(w * 0.6, textRight + 24 + S0 * FW)
     P0 = [Math.min(x, w - S0 * FW - 16), h * (short ? 0.55 : 0.54)]
+  }
+  // mirrored: the baby sits in the left half, centred in the space beside the words
+  if (mirror) {
+    if (mobile) P0[0] = w - P0[0]
+    else {
+      // a little smaller, centred in the space left of the words (which sit at the container's
+      // right, at most min(46vw, 40rem) wide; see Journey's hero copy)
+      S0 *= 0.86
+      const left = Math.max(0, (w - 1400) / 2) + 48
+      const textLeft = w - left - Math.min(w * 0.46, 640)
+      P0[0] = Math.max(S0 * 0.42 + 24, (left + textLeft) / 2)
+      P0[1] += h * 0.045
+    }
   }
   const P1 = mobile ? [w * 0.38, h * 0.68] : [w * 0.26, h * 0.52]
   const C = mobile ? [w * 0.24, h * 0.42] : [w * 0.34, h * 0.24]
@@ -417,7 +434,8 @@ export class JourneyEngine {
     for (let k = 0; k < fetus.count; k++, i++) {
       this.role[i] = ROLE_FETUS
       // normalised around the fetus's brightness-weighted centre
-      this.tx[i] = (fetus.pts[k * 2] - fetus.cx) / FETUS_BOX
+      // mirrored, the baby faces right, towards the words beside it
+      this.tx[i] = ((fetus.pts[k * 2] - fetus.cx) / FETUS_BOX) * (this.o.mirror ? -1 : 1)
       this.ty[i] = (fetus.pts[k * 2 + 1] - fetus.cy) / FETUS_BOX
       this.edge[i] = fetus.edge[k]
       this.lum[i] = fetus.lum[k]
@@ -454,6 +472,12 @@ export class JourneyEngine {
     if (!this.running) this.frame(performance.now())
   }
 
+  /** 0 before the fetus starts gathering, 1 once it has fully formed. */
+  introProgress() {
+    if (this.o.reducedMotion) return 1
+    return this.introStart < 0 ? 0 : clamp01((performance.now() - this.introStart) / (this.o.introMs ?? 5200))
+  }
+
   /** Begin the formation sequence (called once the preloader has gone). */
   beginIntro() {
     if (this.introStart < 0) this.introStart = performance.now()
@@ -488,8 +512,8 @@ export class JourneyEngine {
     this.lastProgress = s
     this.dirty = false
     const t = reduced ? 12 : (now - this.t0) / 1000
-    const intro = reduced ? 1 : this.introStart < 0 ? 0 : clamp01((now - this.introStart) / 5200)
-    const L = computeLayout(W, H, s)
+    const intro = reduced ? 1 : this.introStart < 0 ? 0 : clamp01((now - this.introStart) / (o.introMs ?? 5200))
+    const L = computeLayout(W, H, s, o.mirror)
 
     // smoothed pointer
     if (this.mouseX < -9000) {
