@@ -1,4 +1,4 @@
-import { REASSURANCE, WELCOME_OFFER } from '../data/clinic'
+import { REASSURANCE } from '../data/clinic'
 import { Cta } from './fx/Cta'
 import { Reveal, StaggerText } from './fx/Text'
 import { SideBackdrop } from './fx/SideBackdrop'
@@ -23,7 +23,7 @@ export function Reassurance() {
           </div>
           <Reveal delay={0.1} className="md:col-span-6 lg:col-span-5 lg:col-start-8">
             <ul className="glass grid gap-2.5 p-5 md:p-6">
-              {[REASSURANCE.points[0], ...WELCOME_OFFER, REASSURANCE.points[1]].map((pt) => (
+              {REASSURANCE.points.map((pt) => (
                 <li key={pt} className="glass-tile flex items-start gap-3 px-4 py-3 text-[0.95rem] leading-snug text-text/90">
                   <svg aria-hidden viewBox="0 0 16 16" fill="currentColor" className="mt-[0.28em] h-[0.8em] w-[0.8em] shrink-0 text-orchid">
                     <path d="M8 0c.5 4.2 3.3 7.4 8 8-4.7.6-7.5 3.8-8 8-.5-4.2-3.3-7.4-8-8 4.7-.6 7.5-3.8 8-8Z" />

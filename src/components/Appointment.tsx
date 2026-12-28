@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { MessageCircle, Phone } from 'lucide-react'
 import { useRef } from 'react'
-import { CLINIC, WELCOME_OFFER } from '../data/clinic'
+import { CLINIC } from '../data/clinic'
 import { Cta } from './fx/Cta'
 import { Photo } from './fx/Photo'
 import { Reveal, StaggerText } from './fx/Text'
@@ -44,13 +44,6 @@ export function Appointment() {
               <Photo name="doctor-talk" alt="" sizes="(max-width: 1024px) 100vw, 40vw" className="h-full w-full object-cover object-[50%_45%]" />
             </motion.div>
           </div>
-          <ul className="mt-8 grid gap-3 text-[0.95rem] text-text/80">
-            {WELCOME_OFFER.map((o) => (
-              <li key={o} className="border-t border-white/10 pt-3">
-                {o}
-              </li>
-            ))}
-          </ul>
         </Reveal>
       </div>
     </section>

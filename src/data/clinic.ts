@@ -236,10 +236,6 @@ export const DIFFERENTIATORS = [
   },
 ]
 
-export const WELCOME_OFFER = [
-  'Priority scheduling for new patients',
-  'Book instantly via Docterz App',
-]
 
 export const DOCTOR = {
   name: 'Dr. Anusuya V.',
