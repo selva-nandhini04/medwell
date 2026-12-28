@@ -254,8 +254,8 @@ export const DOCTOR = {
   origin:
     'Seeing a gap in personalized care for women in our region, Dr. Anusuya envisioned a space that combined advanced diagnostic capabilities with a warm, supportive atmosphere.',
   legacy: 'Today, we serve as a beacon of health for thousands of families.',
-  /** PLACEHOLDER: no individual portrait is published on the current site. */
-  portrait: null as string | null,
+  /** cropped from the team photograph (public/img/clinic-photo.jpg) */
+  portrait: '/img/dr-anusuya.webp' as string | null,
 }
 
 /**

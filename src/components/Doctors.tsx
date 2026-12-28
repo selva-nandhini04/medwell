@@ -70,9 +70,8 @@ export function Doctors() {
             </div>
 
             <Reveal className="mt-12 flex items-center gap-5 border-t border-white/10 pt-8">
-              {/* PLACEHOLDER: replace with a verified portrait of Dr. Anusuya V. (DOCTOR.portrait in src/data/clinic.ts) */}
               {DOCTOR.portrait ? (
-                <img src={DOCTOR.portrait} alt={DOCTOR.name} className="h-20 w-20 rounded-full object-cover" />
+                <img src={DOCTOR.portrait} alt={DOCTOR.name} className="h-20 w-20 rounded-full object-cover object-center ring-2 ring-violet/20" />
               ) : (
                 <div
                   data-placeholder="doctor-portrait"
