@@ -10,7 +10,7 @@ const TOOLS = [
     title: 'Ovulation Calculator',
     body: 'See your estimated fertile window on a cycle wheel and calendar, learn the four phases, and compare birth-control options.',
     img: 'tool-card-cycle',
-    alt: 'A smiling young woman in a sari',
+    alt: 'A young woman in a red and white sari',
     cta: 'Explore my cycle',
   },
   {
@@ -19,7 +19,7 @@ const TOOLS = [
     title: 'Due Date Calculator',
     body: 'Find your expected date of delivery (EDD) from your last period, a known due date, an ultrasound or an IVF transfer, and explore the weeks ahead.',
     img: 'tool-card-pregnancy',
-    alt: 'An expectant mother in a cream sari and flower garlands',
+    alt: 'A smiling woman in a gold silk sari',
     cta: 'Calculate my due date',
   },
 ]
