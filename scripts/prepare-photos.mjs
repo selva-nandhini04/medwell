@@ -28,6 +28,8 @@ const PHOTOS = {
   'stethoscope': ['u-stethoscope.jpg', 'centre'],
   'waiting-room': ['u-waiting-room.jpg', 'centre'],
   'young-sari': ['u-young-sari.jpg', 'north'],
+  // the original mother-in-the-grass photo, kept for the pregnancy-weeks ring
+  'mother-grass-original': ['mother-grass.jpg', 'north'],
   // Indian faces (Unsplash, Unsplash License)
   'consult-doctor': ['in-consult-doctor.jpg', 'centre'],
   'consult': ['in-consult.jpg', 'centre'],

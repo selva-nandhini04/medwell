@@ -321,7 +321,7 @@ export function PregnancyWeeks() {
           <div className="relative min-h-0 [grid-area:stage]">
             <div data-thread="stage" className="absolute left-1/2 top-1/2 aspect-[1000/1368] w-[min(76vw,calc(100%*0.95))] -translate-x-[53%] -translate-y-[54%] wide:w-auto wide:h-[min(96%,900px)] wide:-translate-y-[55%]">
               <Photo
-                name="mother-grass"
+                name="mother-grass-original"
                 alt="An expectant mother sitting in tall grass, hands cradling her belly"
                 sizes="(max-width: 768px) 120vw, 40vw"
                 className="absolute inset-0 h-full w-full object-cover [mask-image:radial-gradient(ellipse_48%_44%_at_53%_54%,#000_58%,transparent_100%)]"
