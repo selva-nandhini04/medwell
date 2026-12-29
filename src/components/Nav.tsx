@@ -4,13 +4,14 @@ import { useEffect, useState } from 'react'
 import { CLINIC } from '../data/clinic'
 import { Cta } from './fx/Cta'
 
-export type PageId = 'home' | 'about' | 'services' | 'stories' | 'contact'
+export type PageId = 'home' | 'about' | 'services' | 'stories' | 'tools' | 'contact'
 
 export const NAV_LINKS: { id: PageId; label: string; href: string }[] = [
   { id: 'home', label: 'Home', href: '/' },
   { id: 'about', label: 'About', href: '/about/' },
   { id: 'services', label: 'Our Services', href: '/services/' },
   { id: 'stories', label: 'Patient Stories', href: '/stories/' },
+  { id: 'tools', label: 'Tools', href: '/tools/' },
   { id: 'contact', label: 'Contact', href: '/contact/' },
 ]
 

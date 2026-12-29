@@ -17,12 +17,16 @@ CACHE = 'assets-src/cutouts/'
 for d in (OUT_STAGE, OUT_CUT, CACHE):
     os.makedirs(d, exist_ok=True)
 
-STAGES = ['teen', 'family', 'pregnancy', 'birth', 'newmother', 'midlife']
+STAGES = ['teen', 'family', 'pregnancy', 'birth', 'newmother', 'midlife', 'tool-card-cycle', 'tool-card-pregnancy']
+# stage art normally comes from st-<name>.jpg; the tools cards keep their own file names
+STAGE_FILE = {'tool-card-cycle': 'tool-card-cycle.jpg', 'tool-card-pregnancy': 'tool-card-pregnancy.jpg'}
 # close-ups do not cut out cleanly: these are cropped (fractions of the frame) and vignetted instead
 OVAL = {'birth': (0.0, 0.0, 1.0, 1.0), 'midlife': (0.0, 0.0, 0.74, 1.0)}
 # photos shown as a black-and-white cut-out over a purple circle
 CUTOUTS = {
     'consult-doctor': 'in-consult-doctor.jpg',
+    'tool-cycle': 'tool-cycle.jpg',
+    'tool-pregnancy': 'tool-pregnancy.jpg',
 }
 
 session = new_session('isnet-general-use')
@@ -98,7 +102,7 @@ for i, name in enumerate(STAGES):
         im.putalpha(Image.fromarray(a))
         person = bw(im)
     else:
-        person = bw(cutout('st-' + name, 'st-' + name + '.jpg'))
+        person = bw(cutout('st-' + name, STAGE_FILE.get(name, 'st-' + name + '.jpg')))
     bg = watercolour(W, H, seed=11 + i * 7)
     s = min(W * 0.92 / person.width, H * 0.9 / person.height)
     person = person.resize((int(person.width * s), int(person.height * s)), Image.LANCZOS)

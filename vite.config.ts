@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 
-// Five pages, each its own HTML file (so every page has its own title and works on any static host).
+// Eight pages, each its own HTML file (so every page has its own title and works on any static host).
 const page = (p: string) => resolve(import.meta.dirname, p)
 
 // Every page sets its text in the same three faces (Cormorant roman and italic, Manrope; latin).
@@ -35,6 +35,9 @@ export default defineConfig({
         services: page('services/index.html'),
         stories: page('stories/index.html'),
         contact: page('contact/index.html'),
+        tools: page('tools/index.html'),
+        toolCycle: page('tools/cycle/index.html'),
+        toolPregnancy: page('tools/pregnancy/index.html'),
       },
     },
   },

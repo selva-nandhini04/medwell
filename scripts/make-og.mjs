@@ -7,6 +7,9 @@ const CARDS = [
   ['services', 'consult-doctor', 'Care for every stage', 'of womanhood.'],
   ['stories', 'crimson', 'Patient stories', 'of hope and healing.'],
   ['contact', 'bump-window', 'Visit us in Thanjavur', 'or book online.'],
+  ['tools', 'mother-daughter', 'Tools that help,', 'private and free.'],
+  ['tools-cycle', 'young-sari', 'The rhythm within:', 'know your cycle.'],
+  ['tools-pregnancy', 'mother-grass', 'The miracle within:', 'your due date.'],
 ]
 const logo = await sharp('public/img/medwell-logo.png').resize({ width: 300 }).toBuffer()
 for (const [name, photo, l1, l2] of CARDS) {
