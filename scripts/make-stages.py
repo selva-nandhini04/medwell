@@ -119,3 +119,22 @@ for name, file in CUTOUTS.items():
     p.thumbnail((1400, 1400))
     p.save(OUT_CUT + name + '.webp', quality=86)
     print('cutout', name)
+
+# the hero's first three milestones: the realistic early stages, in their own colour, on the wash
+FETUS = {'beginning': 'public/img/stages/1.webp', 'heartbeat': 'public/img/stages/4.webp', 'growth': 'public/img/stages/6.webp'}
+for i, (name, file) in enumerate(FETUS.items()):
+    f = Image.open(file).convert('RGBA')
+    bg = watercolour(W, H, seed=101 + i * 13)
+    s = min(W * 0.62 / f.width, H * 0.6 / f.height)
+    f = f.resize((int(f.width * s), int(f.height * s)), Image.LANCZOS)
+    # a soft glow of the wash behind it, so it floats rather than sits
+    glow = Image.new('RGBA', bg.size, (0, 0, 0, 0))
+    a = f.getchannel('A').filter(ImageFilter.GaussianBlur(40)).point(lambda v: int(v * 0.35))
+    tint = Image.new('RGBA', f.size, (150, 110, 220, 255))
+    tint.putalpha(a)
+    x, y = (W - f.width) // 2, (H - f.height) // 2
+    glow.paste(tint, (x, y + 20), tint)
+    out = Image.alpha_composite(bg.convert('RGBA'), glow)
+    out.alpha_composite(f, (x, y))
+    out.convert('RGB').save(OUT_STAGE + 'hero-' + name + '.webp', quality=86)
+    print('fetus', name)

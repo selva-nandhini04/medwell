@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { arcPts, buildCurve, clamp01, easeInOut, frameAt, lengthAtY, lengthNear, runPts, smooth, type Curve, type Pt } from '../lib/thread/curve'
 import { FibreThread } from '../lib/thread/fibre'
 import { coilStrokes, Formation, stitchStrokes, type Box, type FormOptions, type Source, type Strokes } from '../lib/thread/weave'
-import { STAGES } from '../lib/thread/stages'
+import { MILESTONES as STAGES } from '../lib/thread/milestones'
 import { usePrefersReducedMotion } from '../lib/hooks'
 import { RING_GEOM } from './PregnancyWeeks'
 
@@ -589,6 +589,7 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
     let rewindArmed = true
     let lastSteer = 0
     let builtProg = -1 // the progress A's curve was last built with
+    let sentProg = -1
     let blurAmt = 0
     let prevExtra = 0
     let blurDrawn = 0 // the blur the hero's thread was last drawn with
@@ -906,9 +907,10 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
         if (x.width) wordsR = Math.max(wordsR, x.left + x.width)
       }
       const wordsB = cb.top + cb.height
-      const roomUnder = bandY - wordsB - 28
+      // the headline gives way to each milestone, so a loop may stand in its space: never too small to read
+      const roomUnder = Math.max(bandY - wordsB - 28, mobile ? 70 : 110)
       const roomFree = bandY - navBottom - 40
-      const Hf = mobile ? Math.min(240, roomUnder) : Math.min(400, Math.max(200, 0.46 * (bandY - navBottom)))
+      const Hf = mobile ? Math.max(170, Math.min(240, roomUnder)) : Math.min(400, Math.max(200, 0.46 * (bandY - navBottom)))
       const nSlots = STAGES.length // every stage stays, each in a place of its own
       const slotW = span / nSlots
       const slotOf = (i: number) => Math.floor((i * nSlots) / STAGES.length)
@@ -1790,6 +1792,11 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
         if (sy > 0.5 * H) progT = n // scrolled on past the hero: all of them are there
         prog = snap ? progT : prog + (progT - prog) * (1 - Math.exp(-dt * 7))
         if (Math.abs(progT - prog) < 0.0015) prog = progT
+        // the hero shows the milestone being laid (its picture and words)
+        if (prog !== sentProg) {
+          sentProg = prog
+          window.dispatchEvent(new CustomEvent('medwell:milestone', { detail: prog }))
+        }
         if (Math.abs(prog - builtProg) > 1e-4) {
           setHeroThread(bb)
           heroDirty = true

@@ -56,7 +56,8 @@ export function SectionRail() {
         <motion.span
           key={stops[cur].label}
           initial={{ opacity: 0, x: 8 }}
-          animate={{ opacity: 1, x: 0 }}
+          animate={{ opacity: [0, 1, 1, 0], x: [8, 0, 0, 0] }}
+          transition={{ duration: 2.4, times: [0, 0.12, 0.75, 1] }}
           className="absolute top-1/2 right-[calc(100%+0.75rem)] -translate-y-1/2 rounded-md bg-[#0c0818] px-2.5 py-1 font-mono text-[0.66rem] tracking-[0.14em] whitespace-nowrap text-[#fff] uppercase"
         >
           {String(cur + 1).padStart(2, '0')} · {stops[cur].label}

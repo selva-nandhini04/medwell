@@ -7,7 +7,6 @@ import { PregnancyWeeks } from '../components/PregnancyWeeks'
 import { Explore } from '../components/Explore'
 import { GoogleReviews } from '../components/GoogleReviews'
 import { Appointment } from '../components/Appointment'
-import { LifeJourney } from '../components/LifeJourney'
 import { SectionRail } from '../components/SectionRail'
 import { usePrefersReducedMotion } from '../lib/hooks'
 import { mount } from './mount'
@@ -44,9 +43,6 @@ function Home() {
       </div>
       <div data-rail="Week by week">
         <PregnancyWeeks />
-      </div>
-      <div data-rail="Every stage">
-        <LifeJourney />
       </div>
       <div data-rail="Explore">
         <Explore />
