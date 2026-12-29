@@ -57,12 +57,12 @@ export function WhyMedwell() {
         <div aria-hidden className="absolute inset-0 bg-[#0c0818]/55" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#0c0818]/70 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1400px] px-6 pb-16 md:px-12 md:pb-24">
-          <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-y-10 sm:grid-cols-3">
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col-reverse gap-3 border-l border-[rgb(255_255_255/0.35)] pl-5 md:pl-8">
                 <dt className="text-[0.68rem] font-medium tracking-[0.2em] text-ivory/75">{s.label}</dt>
                 <dd className="display text-[2rem] leading-none text-ivory min-[400px]:text-[2.3rem] sm:text-[2.8rem] lg:text-[3.6rem]">
-                  <Counter value={s.value} suffix={s.suffix} plain={s.plain} />
+                  <Counter value={s.value} suffix={s.suffix} />
                 </dd>
               </div>
             ))}

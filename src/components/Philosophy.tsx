@@ -55,7 +55,7 @@ export function Philosophy() {
                 <li className="chip">Thanjavur</li>
                 {STATS.map((st) => (
                   <li key={st.label} className="chip">
-                    {st.plain ? `Since ${st.value}` : `${st.value.toLocaleString('en-IN')}${st.suffix} ${st.label.toLowerCase()}`}
+                    {`${st.value.toLocaleString("en-IN")}${st.suffix} ${st.label.toLowerCase()}`}
                   </li>
                 ))}
               </ul>

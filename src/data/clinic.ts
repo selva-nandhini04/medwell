@@ -35,7 +35,7 @@ export const PHILOSOPHY = {
   intro:
     "Our clinic was founded on the belief that women's health needs a more personal, empathetic approach. We're not just another clinic; we're your partners in wellness.",
   origin:
-    'Medwell was founded in 2021 with a singular purpose: to create a specialized environment where high-end gynaecological care feels like home.',
+    'Medwell was founded with a singular purpose: to create a specialized environment where high-end gynaecological care feels like home.',
   belief: 'We believe in a holistic, whole-person approach to wellness that empowers women at every life stage.',
   bridge:
     'We bridge science and soul to provide compassionate healthcare that respects your unique journey through every life stage.',
@@ -210,7 +210,6 @@ export const STATS = [
   { value: 15, suffix: '+', label: 'Years of practice' },
   { value: 10, suffix: 'k+', label: 'Patients served' },
   { value: 5000, suffix: '+', label: 'Mothers who trusted us' },
-  { value: 2021, suffix: '', label: 'Medwell founded', plain: true },
 ]
 
 export const DIFFERENTIATORS = [

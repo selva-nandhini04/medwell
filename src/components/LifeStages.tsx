@@ -6,7 +6,7 @@ import { Kicker, StaggerText } from './fx/Text'
 
 const IMAGES = [
   { name: 'young-sari', alt: 'A young woman in a sari' },
-  { name: 'mother-red-sari', alt: 'A woman in a red sari' },
+  { name: 'mother-red-sari', alt: 'A woman in a silk sari and gold jewellery' },
   { name: 'elder-sari', alt: 'A smiling older woman in a yellow and orange sari' },
 ]
 

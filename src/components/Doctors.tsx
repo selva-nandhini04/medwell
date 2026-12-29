@@ -41,7 +41,6 @@ function DepthPhoto() {
         </div>
         <figcaption className="flex items-center justify-between gap-4 px-5 py-4 text-sm text-muted">
           <span>The Medwell team, Thanjavur</span>
-          <span className="chip">Since 2021</span>
         </figcaption>
       </motion.figure>
     </div>

@@ -52,12 +52,11 @@ function Tile({ p, i }: { p: MotionValue<number>; i: number }) {
   const flare = useTransform(p, [start, start + 0.05, start + 0.14], [0, 1, 0.35])
   const scale = useTransform(p, [start, start + 0.08], [0.9, 1])
   const d = wedge(a0, a1, RI, RO)
-  const early = i < 3
   return (
     <motion.g style={{ opacity }}>
-      <motion.path d={d} fill="none" stroke="#ff9fc0" strokeWidth={26} filter="url(#ring-glow)" style={{ opacity: flare }} />
-      <path d={d} fill="url(#ring-glass)" stroke="rgba(255,214,226,0.9)" strokeWidth={2.2} />
-      <path d={wedge(a0, a1, RI, RB)} fill="rgba(255,196,214,0.55)" />
+      <motion.path d={d} fill="none" stroke="#7b35ee" strokeWidth={26} filter="url(#ring-glow)" style={{ opacity: flare }} />
+      <path d={d} fill="url(#ring-glass)" stroke="rgba(214,196,255,0.9)" strokeWidth={2.2} />
+      <path d={wedge(a0, a1, RI, RB)} fill="rgba(150,110,240,0.5)" />
       <clipPath id={`ring-clip-${i}`}>
         <path d={d} />
       </clipPath>
@@ -69,7 +68,8 @@ function Tile({ p, i }: { p: MotionValue<number>; i: number }) {
           width={size}
           height={size}
           preserveAspectRatio="xMidYMid meet"
-          style={{ scale, transformBox: 'fill-box', transformOrigin: 'center', filter: early ? 'saturate(0.85) hue-rotate(-12deg) brightness(1.12)' : undefined }}
+          style={{ scale, transformBox: 'fill-box', transformOrigin: 'center', }}
+          filter="url(#ring-tint)"
         />
       </g>
     </motion.g>
@@ -122,11 +122,15 @@ export function RingHero({ title, intro }: { title: string; intro: string }) {
               <mask id="ring-edge-y" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
                 <rect width={W} height={H} fill="url(#ring-edge-v)" />
               </mask>
-              {/* frosted pink glass, a little brighter towards the outer edge */}
+              {/* frosted brand-purple glass, a little brighter towards the outer edge */}
               <radialGradient id="ring-glass" gradientUnits="userSpaceOnUse" cx={CX} cy={CY} r={RO}>
-                <stop offset="0.6" stopColor="#f7a9c2" stopOpacity="0.42" />
-                <stop offset="1" stopColor="#ffc2d4" stopOpacity="0.62" />
+                <stop offset="0.6" stopColor="#4120a9" stopOpacity="0.5" />
+                <stop offset="1" stopColor="#7b35ee" stopOpacity="0.62" />
               </radialGradient>
+              {/* every stage in the brand purple: luminance mapped from #4120a9 to lavender */}
+              <filter id="ring-tint" colorInterpolationFilters="sRGB">
+                <feColorMatrix type="matrix" values="0.143 0.480 0.048 0 0.255  0.160 0.539 0.054 0 0.125  0.072 0.241 0.024 0 0.663  0 0 0 1 0" />
+              </filter>
               <filter id="ring-glow" x="-30%" y="-30%" width="160%" height="160%">
                 <feGaussianBlur stdDeviation="16" />
               </filter>

@@ -7,11 +7,11 @@ import { Photo } from './fx/Photo'
 import { Kicker, StaggerText } from './fx/Text'
 
 const IMG: Record<string, { name: string; alt: string }> = {
-  gynae: { name: 'young-woman', alt: 'A young woman learning about gynaecological health' },
+  gynae: { name: 'young-woman', alt: 'A smiling young woman' },
   maternity: { name: 'hands-navy', alt: 'An expectant mother’s hands on her belly' },
-  fertility: { name: 'couple', alt: 'A couple embracing with a positive pregnancy test' },
-  menopause: { name: 'wisdom', alt: 'A smiling woman in midlife' },
-  preventive: { name: 'meditate', alt: 'A woman meditating at sunrise' },
+  fertility: { name: 'couple', alt: 'A smiling couple in traditional dress' },
+  menopause: { name: 'wisdom', alt: 'An older woman reading in a chair' },
+  preventive: { name: 'meditate', alt: 'A smiling young woman outdoors' },
 }
 
 /**

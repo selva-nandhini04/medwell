@@ -8,9 +8,9 @@ const ITEMS = [
   { name: 'pregnant-wicker', caption: 'Wellbeing through every trimester', alt: 'An expectant mother resting in a wicker chair' },
   { name: 'baby-feet', caption: 'Every beginning, cared for', alt: 'A newborn’s tiny feet held in a parent’s hands' },
   { name: 'baby-finger', caption: 'Safe, gentle deliveries', alt: 'A newborn holding a parent’s finger' },
-  { name: 'mother-kiss', caption: 'Supporting new mothers', alt: 'A mother kissing her baby' },
-  { name: 'mother-lift', caption: 'Postnatal care & recovery', alt: 'A mother lifting her baby up' },
-  { name: 'yoga', caption: 'Preventive & holistic wellness', alt: 'A woman practising yoga' },
+  { name: 'mother-kiss', caption: 'Supporting new mothers', alt: 'A mother holding her baby close' },
+  { name: 'mother-lift', caption: 'Postnatal care & recovery', alt: 'A mother holding her smiling baby' },
+  { name: 'yoga', caption: 'Care at every age', alt: 'Two women of different generations sitting together' },
 ]
 
 /**

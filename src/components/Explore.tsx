@@ -19,7 +19,7 @@ const PAGES = [
     href: '/stories/',
     title: 'Patient stories',
     body: 'Journeys of hope and healing, in the words of the women we care for.',
-    photo: { name: 'mother-laugh-baby', alt: 'A mother laughing with her baby' },
+    photo: { name: 'mother-laugh-baby', alt: 'A mother with her baby by a window' },
   },
   {
     href: '/contact/',

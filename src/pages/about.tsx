@@ -13,9 +13,9 @@ mount(
     <PageHero
       crumb="About"
       title={'Where care\nbecomes *new life.*'}
-      intro="Medwell began in 2021 with one purpose: a place where specialist care for women feels like home. Everything we do leads to one moment: a mother, safe and well cared for, holding her baby for the first time."
+      intro="Medwell began with one purpose: a place where specialist care for women feels like home. Everything we do leads to one moment: a mother, safe and well cared for, holding her baby for the first time."
       visual={<LogoParticles className="h-full w-full" flyTo="journey" />}
-      chips={['Thanjavur', 'Since 2021', 'Obstetrics & Gynaecology']}
+      chips={['Thanjavur', 'Obstetrics & Gynaecology']}
     />
     <Journey
       ready
