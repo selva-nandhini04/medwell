@@ -7,6 +7,8 @@ import { PregnancyWeeks } from '../components/PregnancyWeeks'
 import { Explore } from '../components/Explore'
 import { GoogleReviews } from '../components/GoogleReviews'
 import { Appointment } from '../components/Appointment'
+import { LifeJourney } from '../components/LifeJourney'
+import { SectionRail } from '../components/SectionRail'
 import { usePrefersReducedMotion } from '../lib/hooks'
 import { mount } from './mount'
 
@@ -34,12 +36,28 @@ function Home() {
   }, [])
   return (
     <Layout page="home">
-      <ThreadHero revealed={revealed || reduced} />
-      <ImageBridge />
-      <PregnancyWeeks />
-      <Explore />
-      <GoogleReviews />
-      <Appointment />
+      <div data-rail="Welcome">
+        <ThreadHero revealed={revealed || reduced} />
+      </div>
+      <div data-rail="Our promise">
+        <ImageBridge />
+      </div>
+      <div data-rail="Week by week">
+        <PregnancyWeeks />
+      </div>
+      <div data-rail="Every stage">
+        <LifeJourney />
+      </div>
+      <div data-rail="Explore">
+        <Explore />
+      </div>
+      <div data-rail="Reviews">
+        <GoogleReviews />
+      </div>
+      <div data-rail="Book a visit">
+        <Appointment />
+      </div>
+      <SectionRail />
       {/* the Living Thread, drawn through all of the above and into the footer */}
       <ThreadStory ready={ready} onReveal={() => setRevealed(true)} />
     </Layout>

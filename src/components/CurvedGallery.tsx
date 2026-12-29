@@ -10,7 +10,7 @@ const ITEMS = [
   { name: 'baby-finger', caption: 'Safe, gentle deliveries', alt: 'A newborn holding a parent’s finger' },
   { name: 'mother-kiss', caption: 'Supporting new mothers', alt: 'A mother holding her baby close' },
   { name: 'mother-lift', caption: 'Postnatal care & recovery', alt: 'A mother holding her smiling baby' },
-  { name: 'yoga', caption: 'Care at every age', alt: 'Two women of different generations sitting together' },
+  { name: 'yoga', caption: 'Care at every age', alt: 'A smiling grandmother in a white shawl' },
 ]
 
 /**
