@@ -467,6 +467,7 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
     const ring = document.querySelector<HTMLElement>('[data-thread-obj="ring"]')
     const logo = document.querySelector<HTMLImageElement>('[data-thread-obj="logo"]')
     const explore = document.querySelector<HTMLElement>('[data-thread-anchor="explore"]')
+    const care = document.querySelector<HTMLElement>('[data-thread-anchor="services"]')
     const badge = document.querySelector<HTMLElement>('[data-thread-anchor="reviews-badge"]')
     const booking = document.querySelector<HTMLElement>('[data-thread-anchor="appointment-photo"]')
     const root = document.documentElement
@@ -1292,6 +1293,38 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
         const heart = heartAround(bb, mobile ? 8 : 12)
         ptsB.push([heart[0][0] + (side === 'R' ? 30 : -30), heart[0][1] - 40], ...heart)
         ptsB.push([gx(side) + (side === 'R' ? -8 : 8), bcy + ry + 50], [gx(side), bcy + ry + 120])
+      }
+      // our care: the cards hang on the thread. Row by row it runs along just above them, crossing
+      // the page from one margin to the other, and loops once through the ring on each card's top
+      const careList = care?.querySelector<HTMLElement>('ul')
+      if (careList) {
+        const boxes = (Array.from(careList.children) as HTMLElement[]).map(docBox)
+        const rows: Box[][] = []
+        for (const bx of boxes) {
+          const row = rows.find((r) => Math.abs(r[0].top - bx.top) < 8)
+          if (row) row.push(bx)
+          else rows.push([bx])
+        }
+        for (const row of rows) {
+          row.sort((a, c) => a.left - c.left)
+          const y = row[0].top - (mobile ? 30 : 44)
+          const dir = side === 'R' ? -1 : 1
+          const order = dir > 0 ? row : [...row].reverse()
+          down(y - 90)
+          ptsB.push([gx(side) + dir * 16, y - 30], [gx(side) + dir * 60, y - 4])
+          for (const bx of order) {
+            const cx = bx.left + bx.width / 2
+            const ringY = bx.top
+            const span = Math.min(70, bx.width * 0.3)
+            // the cord sags a little toward each card, drops through its ring and ties off
+            ptsB.push([cx - dir * span, y + 4], [cx - dir * span * 0.3, ringY - 44])
+            ptsB.push(...loopKnot(cx, ringY - 40, dir, mobile ? 7 : 9, mobile ? 16 : 20), [cx + dir * 2, ringY - 4])
+            ptsB.push([cx + dir * span * 0.3, ringY - 30], [cx + dir * span, y + 4])
+          }
+          side = dir > 0 ? 'R' : 'L'
+          ptsB.push([gx(side) - dir * 60, y - 2], [gx(side) - dir * 14, y + 30], [gx(side), y + 90])
+        }
+        down(docBox(care as HTMLElement).top + docBox(care as HTMLElement).height - 40)
       }
       // booking: a bow tied after "Let's begin." (everything is ready), then down beside the photograph
       const begin = booking?.closest('section')?.querySelector<HTMLElement>('h2 em')

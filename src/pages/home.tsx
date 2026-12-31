@@ -6,6 +6,7 @@ import { ImageBridge } from '../components/ImageBridge'
 import { ChapterThread } from '../components/ChapterThread'
 import { PregnancyWeeks } from '../components/PregnancyWeeks'
 import { GoogleReviews } from '../components/GoogleReviews'
+import { CareRange } from '../components/CareRange'
 import { Appointment } from '../components/Appointment'
 import { SectionRail } from '../components/SectionRail'
 import { usePrefersReducedMotion } from '../lib/hooks'
@@ -47,6 +48,9 @@ function Home() {
       </div>
       <div data-rail="Reviews">
         <GoogleReviews />
+      </div>
+      <div data-rail="Our care">
+        <CareRange />
       </div>
       <div data-rail="Book a visit">
         <Appointment />
