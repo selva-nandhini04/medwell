@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { buildCurve, type Pt } from '../lib/thread/curve'
-import { FibreThread } from '../lib/thread/fibre'
+import type { Pt } from '../lib/thread/curve'
 import { usePrefersReducedMotion } from '../lib/hooks'
 
 /** "For every chapter": one thread down the page that, at each chapter of a woman's health, draws
@@ -78,91 +77,56 @@ function sign(id: Id): Pt[] {
   return p
 }
 
-const look = (mobile: boolean) => {
-  const d = mobile ? 4 : 5
-  return { d, pitch: d * 3.1, hairEvery: 7 }
-}
 
 export function ChapterThread() {
   const ref = useRef<HTMLElement>(null)
-  const cv = useRef<HTMLCanvasElement>(null)
   const discs = useRef<(HTMLDivElement | null)[]>([])
   const reduced = usePrefersReducedMotion()
   const [reached, setReached] = useState(-1)
 
   useEffect(() => {
     const sec = ref.current
-    const canvas = cv.current
-    if (!sec || !canvas) return
-    const ctx = canvas.getContext('2d')!
-    let thread: FibreThread | null = null
-    let marks: number[] = [] // arc length at which each sign is complete
-    let W = 0
-    let H = 0
-    let dpr = 1
-    let shown = 0
+    if (!sec) return
+    // the rope itself is the page's one thread (ThreadStory): this lays out its path through the
+    // signs, in page coordinates, and lights each chapter as the thread's head gets past its sign
+    let exits: number[] = []
     let raf = 0
-
+    let sent = ''
     const build = () => {
-      dpr = Math.min(2, devicePixelRatio || 1)
-      W = sec.clientWidth
-      H = innerHeight
-      canvas.width = Math.round(W * dpr)
-      canvas.height = Math.round(H * dpr)
-      canvas.style.width = `${W}px`
-      canvas.style.height = `${H}px`
-      const top = sec.getBoundingClientRect().top + scrollY
-      const mobile = W < 768
-      const pts: Pt[] = []
       const ds = discs.current.filter(Boolean) as HTMLDivElement[]
       if (!ds.length) return
-      const centre = (el: HTMLDivElement) => {
+      const mobile = sec.clientWidth < 768
+      const cs = ds.map((el) => {
         const r = el.getBoundingClientRect()
-        return { x: r.left - sec.getBoundingClientRect().left + r.width / 2, y: r.top + scrollY - top + r.height / 2, r: r.width / 2 }
-      }
-      const cs = ds.map(centre)
-      // in from the top of the section, straight above the first disc
-      pts.push([cs[0].x, 0], [cs[0].x + 6, cs[0].y * 0.4])
-      const lens: number[] = []
+        return { x: r.left + scrollX + r.width / 2, y: r.top + scrollY + r.height / 2, r: r.width / 2 }
+      })
+      const pts: Pt[] = []
       cs.forEach((c, i) => {
         const s = c.r * 0.62
         const glyph = sign(CHAPTERS[i].id).map(([x, y]): Pt => [c.x + x * s, c.y + y * s])
         pts.push([c.x, c.y - c.r - 18], ...glyph, [c.x, c.y + c.r + 18])
-        lens.push(pts.length - 1)
         const n = cs[i + 1]
         if (n) {
-          // a slow, hand-laid S between the discs
           const mid = (c.y + c.r + n.y - n.r) / 2
           pts.push([c.x + (mobile ? 10 : 26), mid - 20], [n.x - (mobile ? 6 : 18), mid + 20])
         }
       })
-      const last = cs[cs.length - 1]
-      pts.push([last.x, sec.offsetHeight])
-      const curve = buildCurve(pts)
-      thread = new FibreThread(curve, { ...look(mobile), seed: 21 })
-      // arc length of each sign's end: the knot nearest each disc's exit
-      marks = lens.map((k) => curve.knots[Math.min(curve.knots.length - 1, k)])
-      sec.dataset.top = String(top)
+      exits = cs.map((c) => c.y + c.r * 0.7)
+      const key = pts.map((p) => p.map(Math.round).join(',')).join(' ')
+      if (key !== sent) {
+        sent = key
+        ;(window as unknown as { __medwellChapter?: { pts: Pt[] } }).__medwellChapter = { pts }
+        dispatchEvent(new Event('medwell:chapter-path'))
+      }
     }
-
     const frame = () => {
       raf = 0
-      if (!thread) return
-      const top = Number(sec.dataset.top)
-      const view = scrollY - top // the section's y at the top of the window
-      // the thread is laid down to a little past the middle of the window
-      const target = reduced ? thread.c.length : Math.max(0, Math.min(thread.c.length, lenAt(thread, view + H * 0.62)))
-      shown += (target - shown) * (reduced ? 1 : 0.14)
-      if (Math.abs(target - shown) < 0.5) shown = target
-      ctx.setTransform(dpr, 0, 0, dpr, 0, -view * dpr)
-      ctx.clearRect(0, view - 2, W, H + 4)
-      thread.draw(ctx, shown, { clip: [0, view - 40, W, view + H + 40] })
+      const head = reduced ? Infinity : scrollY + innerHeight * 0.62
       let k = -1
-      marks.forEach((m, i) => {
-        if (shown >= m - 4) k = i
+      exits.forEach((y, i) => {
+        if (head >= y) k = i
       })
       setReached(k)
-      if (Math.abs(target - shown) > 0.5) raf = requestAnimationFrame(frame)
     }
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(frame)
@@ -172,25 +136,21 @@ export function ChapterThread() {
       kick()
     }
     rebuild()
-    const t = window.setTimeout(rebuild, 1200) // after fonts and pictures settle
+    const t = window.setTimeout(rebuild, 1200)
+    const ro = new ResizeObserver(rebuild)
+    ro.observe(sec)
     addEventListener('scroll', kick, { passive: true })
-    addEventListener('resize', rebuild)
     return () => {
       cancelAnimationFrame(raf)
       window.clearTimeout(t)
+      ro.disconnect()
       removeEventListener('scroll', kick)
-      removeEventListener('resize', rebuild)
     }
   }, [reduced])
 
   return (
     <section ref={ref} data-rail="Every chapter" aria-labelledby="chapters-title" className="relative bg-ink-950">
-      {/* the thread: a window-sized canvas that stays in view and draws the part of the section under it */}
-      <div aria-hidden className="pointer-events-none sticky top-0 z-[1] h-svh">
-        <canvas ref={cv} className="absolute inset-0" />
-      </div>
-
-      <div className="relative -mt-[100svh] pb-[clamp(6rem,14svh,10rem)]">
+      <div className="relative pb-[clamp(6rem,14svh,10rem)]">
         <header className="mx-auto max-w-[44rem] px-6 pt-[clamp(6rem,16svh,11rem)] text-center">
           <p className="kicker">Every stage of womanhood</p>
           <h2 id="chapters-title" className="display mt-4 text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.04]">
@@ -240,18 +200,3 @@ export function ChapterThread() {
   )
 }
 
-/** arc length at which the thread first gets down to y (section coordinates) */
-function lenAt(t: FibreThread, y: number) {
-  const c = t.c
-  const { maxY, n, step } = c
-  if (y <= maxY[0]) return 0
-  if (y >= maxY[n - 1]) return c.length
-  let lo = 0
-  let hi = n - 1
-  while (hi - lo > 1) {
-    const m = (lo + hi) >> 1
-    if (maxY[m] <= y) lo = m
-    else hi = m
-  }
-  return lo * step
-}

@@ -973,13 +973,26 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       line.push(...arcPts(xC, yTurn, rc, -Math.PI / 2, 0, 6).slice(1))
       // through the photograph's section, down the margin; where the page has risen over it, the
       // cord ties a loop knot: a promise, made before the weeks begin
+      // section two's chapter signs are this same rope: it swings in from the margin, draws each
+      // sign, and swings back out to the margin below them
+      let yOut = yTurn
+      const cp = (window as unknown as { __medwellChapter?: { pts: Pt[] } }).__medwellChapter
+      if (cp && cp.pts.length > 2 && cp.pts[0][1] > yTurn + 320 && cp.pts[cp.pts.length - 1][1] < pregTop - 300) {
+        const [ax, ay] = cp.pts[0]
+        const [zx, zy] = cp.pts[cp.pts.length - 1]
+        line.push(...runPts([R, yTurn], [R, ay - 190], 200), [R, ay - 190])
+        line.push([R - 14, ay - 120], [R - 70, ay - 78], [ax + 180, ay - 64], [ax + 40, ay - 44], [ax + 4, ay - 14])
+        line.push(...cp.pts)
+        line.push([zx, zy + 60], [zx + 40, zy + 130], [(zx + R) / 2, zy + 190], [R - 12, zy + 250], [R, zy + 320])
+        yOut = zy + 320
+      }
       const kY = pregTop - H * 0.62
-      if (kY > yTurn + 160) {
-        line.push(...runPts([R, yTurn], [R, kY], 200), [R, kY])
+      if (kY > yOut + 160) {
+        line.push(...runPts([R, yOut], [R, kY], 200), [R, kY])
         line.push(...loopKnot(R, kY, -1, mobile ? 14 : 21, mobile ? 30 : 46).slice(1))
         const after = line[line.length - 1]
         line.push(...runPts(after, [R, pregTop + 24], 200), [R, pregTop + 24])
-      } else line.push(...runPts([R, yTurn], [R, pregTop + 24], 200), [R, pregTop + 24])
+      } else line.push(...runPts([R, yOut], [R, pregTop + 24], 200), [R, pregTop + 24])
 
       // the shapes, each placed on its point of the line, turned with it
       const figures: (Figure | null)[] = STAGES.map((st, i) => {
@@ -1914,6 +1927,7 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       else schedule()
     }
     window.addEventListener('resize', onResize)
+    window.addEventListener('medwell:chapter-path', schedule)
     /** the hero takes the scroll while it has stages to lay (or, at the very top, to take back) */
     const steer = (dy: number) => {
       if (!b || reduced || window.scrollY > 2) return false
