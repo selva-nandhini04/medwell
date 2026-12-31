@@ -828,7 +828,9 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
 
       const mobile = W < 768
       const pad = W >= 768 ? 48 : 24
-      const g = Math.round(Math.max(0, (W - 1400) / 2) + pad * 0.42)
+      // on a phone there is no margin to spare: the cord runs down just off the screen edge (it would
+      // read as a border line there), and comes into view only where it swings in to draw something
+      const g = mobile ? -16 : Math.round(Math.max(0, (W - 1400) / 2) + pad * 0.42)
       const L = g
       const R = W - g
       const gx = (s: Side) => (s === 'L' ? L : R)
@@ -891,8 +893,8 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       line.push([xS, lineY(xS)])
 
       // the places the shapes stand: as many as there is room for, up to one for each stage
-      const spanL = xS + (mobile ? 6 : 28)
-      const spanR = xC - (mobile ? 6 : 16)
+      const spanL = mobile ? 20 : xS + 28 // on a phone the line starts off screen; the shapes stay in view
+      const spanR = mobile ? W - 34 : xC - 16
       const span = Math.max(0, spanR - spanL)
       // the words above: a shape beneath them stays below them, one beside them may stand taller
       let wordsR = cb.left
