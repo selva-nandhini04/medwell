@@ -1317,9 +1317,14 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
             const ringY = bx.top
             const span = Math.min(70, bx.width * 0.3)
             // the cord sags a little toward each card, drops through its ring and ties off
-            ptsB.push([cx - dir * span, y + 4], [cx - dir * span * 0.3, ringY - 44])
-            ptsB.push(...loopKnot(cx, ringY - 40, dir, mobile ? 7 : 9, mobile ? 16 : 20), [cx + dir * 2, ringY - 4])
-            ptsB.push([cx + dir * span * 0.3, ringY - 30], [cx + dir * span, y + 4])
+            // a small, tight hitch: down to the card's ring, once round it, and back up to the line
+            const kr = mobile ? 5 : 6.5
+            ptsB.push([cx - dir * span, y + 4], [cx - dir * (kr + 10), ringY - 22], [cx - dir * kr * 0.9, ringY - kr - 3])
+            for (let i = 0; i <= 18; i++) {
+              const t = -Math.PI / 2 - dir * (Math.PI * 0.15) + dir * ((i / 18) * Math.PI * 2.3)
+              ptsB.push([cx + kr * Math.cos(t), ringY + kr * Math.sin(t)])
+            }
+            ptsB.push([cx + dir * (kr + 10), ringY - 22], [cx + dir * span, y + 4])
           }
           side = dir > 0 ? 'R' : 'L'
           ptsB.push([gx(side) - dir * 60, y - 2], [gx(side) - dir * 14, y + 30], [gx(side), y + 90])
