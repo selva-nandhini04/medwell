@@ -51,7 +51,7 @@ export const MILESTONE_INFO = [
     title: 'The moment everything changes',
     body: 'A new beginning for your family. Unhurried counselling helps you talk through birth preferences and delivery planning.',
     tags: 'Delivery planning · labour counselling',
-    img: '/img/stages-v2/birth.webp',
+    img: '/img/stages-v2/hero-birth.webp',
     alt: 'A mother nose to nose with her newborn',
   },
   {
@@ -61,7 +61,7 @@ export const MILESTONE_INFO = [
     title: 'A new chapter of love',
     body: 'Care continues beyond pregnancy. Your own recovery, confidence and emotional wellbeing deserve attention too.',
     tags: 'Postnatal recovery · feeding support',
-    img: '/img/stages-v2/newmother.webp',
+    img: '/img/stages-v2/hero-motherhood.webp',
     alt: 'A mother holding her smiling baby',
   },
 ] as const
