@@ -3,8 +3,8 @@ import { Layout } from '../components/Layout'
 import { ThreadHero } from '../components/ThreadHero'
 import { ThreadStory } from '../components/ThreadStory'
 import { ImageBridge } from '../components/ImageBridge'
+import { ChapterThread } from '../components/ChapterThread'
 import { PregnancyWeeks } from '../components/PregnancyWeeks'
-import { Explore } from '../components/Explore'
 import { GoogleReviews } from '../components/GoogleReviews'
 import { Appointment } from '../components/Appointment'
 import { SectionRail } from '../components/SectionRail'
@@ -38,14 +38,12 @@ function Home() {
       <div data-rail="Welcome">
         <ThreadHero revealed={revealed || reduced} />
       </div>
+      <ChapterThread />
       <div data-rail="Our promise">
         <ImageBridge />
       </div>
       <div data-rail="Week by week">
         <PregnancyWeeks />
-      </div>
-      <div data-rail="Explore">
-        <Explore />
       </div>
       <div data-rail="Reviews">
         <GoogleReviews />
