@@ -3,7 +3,6 @@ import { MessageCircle, Phone } from 'lucide-react'
 import { useRef } from 'react'
 import { CLINIC } from '../data/clinic'
 import { Cta } from './fx/Cta'
-import { Photo } from './fx/Photo'
 import { Reveal, StaggerText } from './fx/Text'
 
 /** Closing invitation: a quiet headline, the ways to book, and one framed photograph. */
@@ -39,10 +38,8 @@ export function Appointment() {
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
-          <div data-thread-anchor="appointment-photo" className="relative aspect-[4/5] max-h-[34rem] overflow-hidden rounded-[2rem] sm:aspect-[5/4] lg:aspect-[4/5]">
-            <motion.div aria-hidden style={{ y }} className="absolute -inset-y-[10%] inset-x-0">
-              <Photo name="doctor-talk" alt="" sizes="(max-width: 1024px) 100vw, 40vw" className="h-full w-full object-cover object-[50%_45%]" />
-            </motion.div>
+          <div data-thread-anchor="appointment-photo" className="relative mx-auto max-w-[30rem] lg:-mr-10">
+            <motion.img style={{ y }} src="/img/cutouts/doctor-booking.webp" alt="A doctor in scrubs with a stethoscope and clipboard" width={1000} height={1250} loading="lazy" className="block h-auto w-full" />
           </div>
         </Reveal>
       </div>
