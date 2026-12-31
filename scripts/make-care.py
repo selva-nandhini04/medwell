@@ -44,7 +44,7 @@ PEOPLE = {'care-postnatal', 'hero-heartbeat'}
 HUMAN = ns['new_session']('u2net_human_seg')
 
 W, H = 1400, 1000
-JOBS = sorted(x[:-4] for x in os.listdir('assets-src/photos') if x.startswith(('care-', 'hero-')))
+JOBS = sorted(x[:-4] for x in os.listdir('assets-src/photos') if x.startswith('care-'))
 for i, key in enumerate(JOBS):
     f = key + '.jpg'
     name = key.split('-', 1)[1]
