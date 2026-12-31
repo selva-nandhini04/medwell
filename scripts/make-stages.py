@@ -86,7 +86,18 @@ def watercolour(w, h, seed):
         canvas = canvas * (1 - a) + (canvas * col) * a  # multiply, like layered glazes
     grain = noise(h, w, rng, 6)[..., None]
     canvas *= 0.97 + 0.03 * grain
-    return Image.fromarray((np.clip(canvas, 0, 1) * 255).astype(np.uint8))
+    # on a transparent ground, not a sheet of paper: the wash is the only thing there, and it thins
+    # out well inside the frame, so it melts into whatever page it lies on with no edge anywhere
+    canvas = np.clip(canvas, 0, 1)
+    paper = np.array([252, 250, 252]) / 255
+    pigment = np.clip((paper - canvas).max(axis=2) / 0.32, 0, 1) ** 0.85
+    yy, xx = np.mgrid[0:h, 0:w]
+    edge = np.sqrt(((xx - w / 2) / (w * 0.5)) ** 2 + ((yy - h / 2) / (h * 0.5)) ** 2)
+    alpha = pigment * np.clip((1 - edge) / 0.3, 0, 1)
+    page = np.array([251, 250, 248]) / 255
+    colour = np.clip((canvas - page * (1 - pigment[..., None])) / np.maximum(pigment[..., None], 1e-3), 0, 1)
+    rgba = np.dstack([colour, alpha])
+    return Image.fromarray((rgba * 255).astype(np.uint8), 'RGBA')
 
 
 W, H = 1000, 1150
@@ -110,7 +121,7 @@ for i, name in enumerate(STAGES):
     a = np.asarray(person.getchannel('A')).astype(float)
     fade = np.clip((person.height - np.arange(person.height)) / (person.height * 0.14), 0, 1)[:, None]
     person.putalpha(Image.fromarray((a * fade).astype(np.uint8)))
-    bg.paste(person, ((W - person.width) // 2, H - person.height), person)
+    bg.alpha_composite(person, ((W - person.width) // 2, H - person.height))
     bg.save(OUT_STAGE + name + '.webp', quality=84)
     print('stage', name)
 
@@ -134,7 +145,7 @@ for i, (name, file) in enumerate(FETUS.items()):
     tint.putalpha(a)
     x, y = (W - f.width) // 2, (H - f.height) // 2
     glow.paste(tint, (x, y + 20), tint)
-    out = Image.alpha_composite(bg.convert('RGBA'), glow)
+    out = Image.alpha_composite(bg, glow)
     out.alpha_composite(f, (x, y))
-    out.convert('RGB').save(OUT_STAGE + 'hero-' + name + '.webp', quality=86)
+    out.save(OUT_STAGE + 'hero-' + name + '.webp', quality=86)
     print('fetus', name)

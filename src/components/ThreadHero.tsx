@@ -161,7 +161,7 @@ export function ThreadHero({ revealed }: { revealed: boolean }) {
                   <img
                     src={m.img}
                     alt={m.alt}
-                    className="absolute inset-0 h-full w-full object-contain [mask-image:radial-gradient(closest-side,#000_48%,transparent_96%)]"
+                    className="absolute inset-0 h-full w-full object-contain"
                   />
                 </motion.div>
                 <div className="relative md:col-span-5 md:col-start-8">
