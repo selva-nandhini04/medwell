@@ -62,7 +62,7 @@ for i, key in enumerate(JOBS):
     xs = np.arange(p.width)
     side = np.clip(np.minimum(xs, p.width - 1 - xs) / (p.width * 0.07), 0, 1)[None, :]
     p.putalpha(Image.fromarray((a * fade * side).astype(np.uint8)))
-    bg = wash(W, H, 5 + i * 9)
-    bg.alpha_composite(p, (int(W * 0.62 - p.width / 2), H - p.height))
+    bg = ns['watercolour'](W, H, 5 + i * 9)  # the same cloudy lilac wash as the hero
+    bg.alpha_composite(p, (int(W * 0.5 - p.width / 2), H - p.height))
     bg.save((OUT + name if key.startswith('care-') else 'public/img/stages-v2/' + key) + '.webp', quality=88)
     print(name)
