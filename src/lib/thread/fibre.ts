@@ -30,6 +30,7 @@ const FIBRE_DARK = 'rgba(34,15,92,0.5)'
 const FIBRE_LIGHT = 'rgba(180,156,255,0.45)'
 const HAIRS = ['rgba(96,66,204,0.5)', 'rgba(162,140,240,0.42)']
 const LINT = 'rgba(150,128,236,0.42)'
+const RIM = 'rgba(244,240,252,0.55)'
 const SHADOW_CAST = 'rgba(33,18,80,0.05)' // the cord lifted a little off the page: a wide, soft shadow
 const SHADOW_SOFT = 'rgba(33,18,80,0.08)'
 const SHADOW_CONTACT = 'rgba(33,18,80,0.15)'
@@ -336,6 +337,10 @@ export class FibreThread {
     }
     const axis = axisPath(sharpStart, sharpEnd)
     if (axis) {
+      // a pale rim, lost on the light page, that keeps the cord's weight where it crosses a photograph
+      ctx.strokeStyle = RIM
+      ctx.lineWidth = d * 2
+      ctx.stroke(axis)
       ctx.save()
       ctx.translate(2.6, 6)
       ctx.strokeStyle = SHADOW_CAST
