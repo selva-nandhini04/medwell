@@ -582,13 +582,6 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
     let progT = prog
     // the wheel turned at the top while the logo was still forming: the opening hurries along
     let hurry = 1
-    // when the page last left the very top: arriving there with the scroll still running must not
-    // take the stages back
-    let awayAt = -1e9
-    // taking stages back waits for a pause in the wheel at the top, so a fast scroll's momentum
-    // carrying on there does not unmake them
-    let rewindArmed = true
-    let lastSteer = 0
     let builtProg = -1 // the progress A's curve was last built with
     let sentProg = -1
     let blurAmt = 0
@@ -1977,12 +1970,7 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       }
       const n = b.hero.figures.length
       if (dy > 0 ? progT >= n - 1e-3 : progT <= 1e-3) return false
-      // just back at the top: the scroll that brought the visitor here does not unmake stages
-      const now = performance.now()
-      const gap = now - lastSteer
-      lastSteer = now
-      if (!rewindArmed && gap > 400 && now - awayAt > 400) rewindArmed = true
-      if (dy < 0 && !rewindArmed) return false
+      // scrolling up at the top steps back through the stages, to the opening words
       progT = Math.max(0, Math.min(n, progT + dy / STAGE_PX))
       return true
     }
@@ -2026,13 +2014,6 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
     // without motion, the tiles near the screen are drawn as the page scrolls
     const onScroll = () => paint()
     if (reduced) window.addEventListener('scroll', onScroll, { passive: true })
-    const onAway = () => {
-      if (window.scrollY > 2) {
-        awayAt = performance.now()
-        rewindArmed = false
-      }
-    }
-    window.addEventListener('scroll', onAway, { passive: true })
     document.fonts?.ready.then(schedule)
     logoImg.onload = schedule
     logoImg.src = logo.currentSrc || logo.src
@@ -2056,7 +2037,6 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       window.removeEventListener('touchmove', onTouchMove, { capture: true })
       window.removeEventListener('keydown', onKey, { capture: true })
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('scroll', onAway)
       logoImg.onload = null
       glide.onload = null
       hideGlide()
