@@ -66,12 +66,13 @@ function sign(id: Id): Pt[] {
     arc(30, (t) => [0.32 - 0.32 * t, -0.43])
     add(0, 0.42)
   } else {
-    // a spiral opening outwards: what comes next
+    // a spiral opening outwards: what comes next (ends cleanly at the end of the spiral)
     arc(150, (t) => {
       const th = -Math.PI / 2 - t * Math.PI * 4
       const r = 0.08 + 0.6 * t
       return [r * Math.cos(th), r * Math.sin(th) + 0.04]
     })
+    return p
   }
   add(0, 1)
   return p
@@ -104,14 +105,19 @@ export function ChapterThread() {
       cs.forEach((c, i) => {
         const s = c.r * 0.62
         const glyph = sign(CHAPTERS[i].id).map(([x, y]): Pt => [c.x + x * s, c.y + y * s])
-        pts.push([c.x, c.y - c.r - 18], ...glyph, [c.x, c.y + c.r + 18])
+        const isLast = i === CHAPTERS.length - 1
+        if (isLast) {
+          pts.push([c.x, c.y - c.r - 18], ...glyph)
+        } else {
+          pts.push([c.x, c.y - c.r - 18], ...glyph, [c.x, c.y + c.r + 18])
+        }
         const n = cs[i + 1]
         if (n) {
           const mid = (c.y + c.r + n.y - n.r) / 2
           pts.push([c.x + (mobile ? 10 : 26), mid - 20], [n.x - (mobile ? 6 : 18), mid + 20])
         }
       })
-      exits = cs.map((c) => c.y + c.r * 0.7)
+      exits = cs.map((c, i) => (i === CHAPTERS.length - 1 ? c.y + c.r * 0.05 : c.y + c.r * 0.7))
       const key = pts.map((p) => p.map(Math.round).join(',')).join(' ')
       if (key !== sent) {
         sent = key
@@ -150,8 +156,8 @@ export function ChapterThread() {
 
   return (
     <section ref={ref} data-rail="Every chapter" aria-labelledby="chapters-title" className="relative bg-ink-950">
-      <div className="relative pb-[clamp(6rem,14svh,10rem)]">
-        <header className="mx-auto max-w-[44rem] px-6 pt-[clamp(6rem,16svh,11rem)] text-center">
+      <div className="relative pb-[clamp(3.5rem,7svh,5.5rem)]">
+        <header className="mx-auto max-w-[44rem] px-6 pt-[clamp(3.5rem,8svh,6rem)] text-center">
           <p className="kicker">Every stage of womanhood</p>
           <h2 id="chapters-title" className="display mt-4 text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.04]">
             For every <em className="text-brand">chapter.</em>
@@ -161,7 +167,7 @@ export function ChapterThread() {
           </p>
         </header>
 
-        <ol className="mx-auto mt-[clamp(4rem,12svh,8rem)] grid max-w-[1100px] gap-[clamp(5rem,16svh,10rem)] px-6 md:px-12">
+        <ol className="mx-auto mt-[clamp(2.5rem,7svh,4.5rem)] grid max-w-[1100px] gap-[clamp(3rem,9svh,5.5rem)] px-6 md:px-12">
           {CHAPTERS.map((c, i) => {
             const right = i % 2 === 0
             const on = reached >= i

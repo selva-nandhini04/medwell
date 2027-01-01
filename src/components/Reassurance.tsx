@@ -6,7 +6,7 @@ import { SideBackdrop } from './fx/SideBackdrop'
 /** "You don't need a big problem to come to us." A gentle nudge before the booking section. */
 export function Reassurance() {
   return (
-    <section aria-label="You don’t need a big problem to come to us" className="relative overflow-hidden bg-ink-950 py-28 md:py-40">
+    <section aria-label="You don’t need a big problem to come to us" className="relative overflow-hidden bg-ink-950 py-14 md:py-20">
       <SideBackdrop name="consult" side="right" position="object-[40%_35%]" width="w-[42%]" opacity="opacity-70" />
       <div className="relative mx-auto max-w-[1240px] px-6 md:px-12">
         {/* the words and the card side by side, centred on each other */}

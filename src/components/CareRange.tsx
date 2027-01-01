@@ -15,7 +15,7 @@ const CARE = [
 
 export function CareRange() {
   return (
-    <section data-thread-anchor="services" aria-labelledby="care-title" className="relative bg-ink-950 py-24 md:py-32">
+    <section data-thread-anchor="services" aria-labelledby="care-title" className="relative bg-ink-950 py-14 md:py-20">
       <div className="mx-auto max-w-[1120px] px-6 md:px-12">
         <header className="mx-auto max-w-[40rem] text-center">
           <p className="kicker">More than pregnancy</p>
@@ -37,7 +37,7 @@ export function CareRange() {
                 className="group block origin-top rounded-[1.2rem] bg-[#fff] p-3 pt-5 sm:rounded-[1.6rem] sm:p-6 sm:pt-8 shadow-[0_24px_60px_-34px_rgba(65,32,169,0.35)] ring-1 ring-brand/8 transition-transform duration-500 hover:-rotate-[1.2deg]"
               >
                 <img
-                  src={`/img/services/${c.id}.webp`}
+                  src={`/img/watercolor/care-${c.id}.webp`}
                   alt=""
                   loading="lazy"
                   className="mx-auto aspect-square w-full sm:aspect-[16/10] object-contain mix-blend-multiply"

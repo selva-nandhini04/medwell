@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Layout } from '../components/Layout'
-import { ThreadHero } from '../components/ThreadHero'
+import { AuroraHero } from '../components/AuroraHero'
 import { ThreadStory } from '../components/ThreadStory'
 import { ImageBridge } from '../components/ImageBridge'
 import { ChapterThread } from '../components/ChapterThread'
@@ -8,7 +8,6 @@ import { PregnancyWeeks } from '../components/PregnancyWeeks'
 import { GoogleReviews } from '../components/GoogleReviews'
 import { CareRange } from '../components/CareRange'
 import { Appointment } from '../components/Appointment'
-import { SectionRail } from '../components/SectionRail'
 import { usePrefersReducedMotion } from '../lib/hooks'
 import { mount } from './mount'
 
@@ -37,7 +36,7 @@ function Home() {
   return (
     <Layout page="home">
       <div data-rail="Welcome">
-        <ThreadHero revealed={revealed || reduced} />
+        <AuroraHero revealed={revealed || reduced} />
       </div>
       <ChapterThread />
       <div data-rail="Our promise">
@@ -55,7 +54,6 @@ function Home() {
       <div data-rail="Book a visit">
         <Appointment />
       </div>
-      <SectionRail />
       {/* the Living Thread, drawn through all of the above and into the footer */}
       <ThreadStory ready={ready} onReveal={() => setRevealed(true)} />
     </Layout>

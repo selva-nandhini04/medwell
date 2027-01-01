@@ -28,7 +28,7 @@ export function Stories() {
   const t = TESTIMONIALS[i]
 
   return (
-    <section id="stories" className="relative overflow-hidden bg-ink-950 py-28 md:py-44">
+    <section id="stories" className="relative overflow-hidden bg-ink-950 py-14 md:py-20">
       {/* a photograph that bleeds in from the right edge and melts into the night */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] lg:block">
         <Photo name="crimson" alt="" duo sizes="46vw" className="h-full w-full object-cover object-[60%_30%] opacity-80" />
@@ -51,7 +51,7 @@ export function Stories() {
         </div>
 
         <div
-          className="mt-16 grid gap-10 overflow-x-clip md:mt-24 lg:grid-cols-12"
+          className="mt-10 grid gap-10 overflow-x-clip md:mt-14 lg:grid-cols-12"
           onPointerEnter={() => setPaused(true)}
           onPointerLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}

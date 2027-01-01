@@ -4,6 +4,7 @@ import { MotionConfig } from 'motion/react'
 import { Nav, type PageId } from './Nav'
 import { Footer } from './Footer'
 import { MobileCTA } from './MobileCTA'
+import { SectionRail } from './SectionRail'
 import { usePrefersReducedMotion } from '../lib/hooks'
 import { setLenis } from '../lib/scroll'
 
@@ -37,7 +38,8 @@ export function Layout({ page, children }: { page: PageId; children: ReactNode }
       </a>
       <Nav page={page} />
       <main id="main">{children}</main>
-      <Footer rise={page !== 'home'} />
+      <SectionRail />
+      <Footer rise={page !== 'home'} showLogo={page === 'home' || page === 'about'} />
       <MobileCTA />
     </MotionConfig>
   )

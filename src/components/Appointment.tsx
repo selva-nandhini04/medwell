@@ -31,7 +31,7 @@ export function Appointment() {
         <div aria-hidden className="absolute inset-y-0 right-0 hidden w-1/3 bg-gradient-to-l from-ink-900 to-transparent lg:block" />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1200px] px-6 pb-20 md:px-12 lg:min-h-[100svh] lg:grid-cols-12 lg:items-center lg:py-28">
+      <div className="relative mx-auto grid max-w-[1200px] px-6 py-14 md:px-12 lg:grid-cols-12 lg:items-center lg:py-20">
         <div className="-mt-16 lg:col-span-6 lg:col-start-7 lg:mt-0 lg:pl-10">
           <p className="kicker">Take your first step today</p>
           <StaggerText

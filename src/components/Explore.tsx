@@ -32,7 +32,7 @@ const PAGES = [
 /** Home page index of the other pages: frosted glass cards over their photographs. */
 export function Explore() {
   return (
-    <section aria-labelledby="explore-title" data-thread-anchor="explore" className="relative overflow-hidden bg-ink-950 py-28 md:py-40">
+    <section aria-labelledby="explore-title" data-thread-anchor="explore" className="relative overflow-hidden bg-ink-950 py-14 md:py-20">
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
         <Kicker>Explore Medwell</Kicker>
         <StaggerText

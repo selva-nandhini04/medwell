@@ -31,7 +31,7 @@ export function PageHero({
   return (
     <section
       ref={ref}
-      className={`relative flex min-h-[86svh] items-end overflow-hidden bg-ink-950 pb-16 md:min-h-[92svh] md:pb-24 md:pt-32 ${visual ? 'pt-[50svh]' : 'pt-32'}`}
+      className={`relative flex min-h-[72svh] items-end overflow-hidden bg-ink-950 pb-12 md:min-h-[78svh] md:pb-16 md:pt-28 ${visual ? 'pt-[42svh]' : 'pt-28'}`}
     >
       <motion.div aria-hidden style={{ y: imgY, opacity: fade }} className="absolute inset-0">
         {visual ??

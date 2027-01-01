@@ -2,19 +2,8 @@
 /* Type: Cormorant Garamond for headlines (an editorial serif, with a true italic for the
    accents) and Manrope for reading text and interface. Self-hosted variable fonts via
    @fontsource, OFL; only the subsets a page uses are downloaded. */
-@import '@fontsource-variable/cormorant-garamond/wght.css';
-@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-@import '@fontsource-variable/manrope/wght.css';
-@import '@fontsource-variable/plus-jakarta-sans/wght.css';
-@import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
-@import '@fontsource/poppins/400.css';
-@import '@fontsource/poppins/400-italic.css';
-@import '@fontsource/poppins/500.css';
-@import '@fontsource/poppins/500-italic.css';
-@import '@fontsource/poppins/700.css';
-@import '@fontsource/poppins/700-italic.css';
-/* Tamil (the services page's lines in Tamil): Noto Serif Tamil, a serif that sits with Cormorant;
-   only its Tamil subset is ever fetched, and only where Tamil is set (see :lang(ta) below). */
+@import '@fontsource-variable/roboto/wght.css';
+@import '@fontsource-variable/roboto/wght-italic.css';
 @import '@fontsource-variable/noto-serif-tamil/wght.css';
 /* 'wide' = a screen at least tablet-wide AND not taller than ~1.15x its width. Portrait tablets   fall back to the phone-style story layout (copy on top, figures below); see computeLayout. */@custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 20/23));
 
@@ -39,9 +28,8 @@
   /* "white/10"-style hairlines and tints now read as soft ink on the light page */
   --color-white: #15102b;
 
-  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
-  /* headings: Plus Jakarta Sans (as on the reference site); the font preview may override it */
-  --font-display: var(--font-preview, 'Poppins'), 'Cormorant Garamond Variable', 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Roboto Variable', 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-preview, 'Roboto Variable'), 'Roboto', ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-display);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);

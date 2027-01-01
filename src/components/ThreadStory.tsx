@@ -49,50 +49,27 @@ const INTRO_FLIGHT = 0.05 // how much of the logo's making each fibre's flight t
 /** A layout box in page coordinates, ignoring transforms (reveal animations move things only visually). */
 // ---- the shapes the cord makes on its way down the page, each one a moment of care ----
 
-/** A loop knot, hanging from (x, y): the cord comes down, turns back up on itself, crosses over and
- *  goes on down. `dir` is the side the loop swings to (+1 right, -1 left). A promise, tied. */
-function loopKnot(x: number, y: number, dir: number, a = 15, b = 32): Pt[] {
-  const out: Pt[] = []
-  // a prolate cycloid stood on end: y = a t − b sin t, x = b cos t, from t = π to 3π (one loop)
-  const x0 = b * Math.cos(Math.PI)
-  const y0 = a * Math.PI - b * Math.sin(Math.PI)
-  for (let i = 0; i <= 36; i++) {
-    const t = Math.PI + (2 * Math.PI * i) / 36
-    out.push([x + dir * (b * Math.cos(t) - x0), y + (a * t - b * Math.sin(t)) - y0])
-  }
-  return out
-}
-
-/** A heart round a box, drawn from the dip between its lobes, round, and back to it. */
-function heartAround(box: Box, pad: number): Pt[] {
+/** A classic, well-proportioned symmetric heart whose inner belly cleanly clears the text inside `box`. */
+function heartAround(box: Box, padX: number, padY = padX): Pt[] {
   const cx = box.left + box.width / 2
-  const cy = box.top + box.height / 2
-  // the classic heart: x = 16 sin³t, y = −(13 cos t − 5 cos 2t − 2 cos 3t − cos 4t); its widest
-  // part (|x| = 16) sits a little above its middle, so the box goes there
-  const sx = (box.width / 2 + pad) / 15
-  const sy = sx * 0.78
+  // Shift the heart centre slightly down so the wide upper lobes clear the top line
+  // and the tapered bottom tip still sits cleanly below the bottom line ("Thanjavur.")
+  const cy = box.top + box.height * 0.56
+  // At y ≈ 0..+0.35 of the heart height, the width is ~0.68 of max width, so scale generously
+  const sx = (box.width * 0.5 + padX) / 11.8
+  const sy = (box.height * 0.5 + padY) / 10.2
   const out: Pt[] = []
-  for (let i = 0; i <= 64; i++) {
-    const t = (2 * Math.PI * i) / 64
+  for (let i = 0; i <= 80; i++) {
+    const t = (2 * Math.PI * i) / 80
     const hx = 16 * Math.sin(t) ** 3
     const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))
-    out.push([cx + hx * sx, cy + (hy + 3) * sy])
+    // Keep the heart nicely proportioned (not squashed flat)
+    out.push([cx + hx * sx, cy + (hy + 2.5) * sy])
   }
   return out
 }
 
-/** A bow, tied at (x, y): two loops either side of the knot, then one tail hanging away. */
-function bowAt(x: number, y: number, w: number, h: number, tailDir: number): Pt[] {
-  const out: Pt[] = []
-  // a figure of eight on its side (the lemniscate of Gerono), from its centre round both loops
-  for (let i = 0; i <= 48; i++) {
-    const t = Math.PI / 2 + (2 * Math.PI * i) / 48
-    out.push([x + w * Math.cos(t), y + h * Math.sin(2 * t) * 0.5 * -1])
-  }
-  // the tail: down and away from the knot, with a little swing
-  out.push([x + tailDir * w * 0.25, y + h * 0.7], [x + tailDir * w * 0.45, y + h * 1.25], [x + tailDir * w * 0.42, y + h * 1.7])
-  return out
-}
+/** A layout box in page coordinates, ignoring transforms (reveal animations move things only visually). */
 
 function docBox(el: HTMLElement): Box {
   let x = 0
@@ -461,15 +438,15 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
     const navLogo = document.querySelector<HTMLElement>('[data-nav-logo]')
     const captions = Array.from(document.querySelectorAll<HTMLElement>('[data-stage-caption]'))
     const pictures = Array.from(document.querySelectorAll<HTMLElement>('[data-stage-img]'))
+    const hasMilestones = pictures.length > 0
     const preg = document.getElementById('pregnancy')
     const lane = document.querySelector<HTMLCanvasElement>('canvas[data-thread-lane="pregnancy"]')
     const stage = document.querySelector<HTMLElement>('[data-thread="stage"]')
     const ring = document.querySelector<HTMLElement>('[data-thread-obj="ring"]')
     const logo = document.querySelector<HTMLImageElement>('[data-thread-obj="logo"]')
     const explore = document.querySelector<HTMLElement>('[data-thread-anchor="explore"]')
-    const care = document.querySelector<HTMLElement>('[data-thread-anchor="services"]')
+    // keep thread helper anchors clean
     const badge = document.querySelector<HTMLElement>('[data-thread-anchor="reviews-badge"]')
-    const booking = document.querySelector<HTMLElement>('[data-thread-anchor="appointment-photo"]')
     const root = document.documentElement
     /** the bar's logo is shown (the opening is over, or never ran) */
     const showNavLogo = () => root.classList.remove('intro')
@@ -477,7 +454,7 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       openingDone = true
       showNavLogo()
     }
-    if (!reduced && !openingDone) root.classList.add('intro')
+    if (!reduced && hasMilestones && !openingDone) root.classList.add('intro')
     const called = { reveal: false }
     const revealWords = () => {
       if (called.reveal) return
@@ -551,7 +528,12 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
         ringFront.style.clipPath = clip
       }
     }
-    if (!reduced) {
+    if (!reduced && hasMilestones) {
+      setOpacity(logo, 0)
+      ringMask(HIDE_RING, NO_FACE)
+    } else if (!reduced && !hasMilestones) {
+      showNavLogo()
+      revealWords()
       setOpacity(logo, 0)
       ringMask(HIDE_RING, NO_FACE)
     } else {
@@ -564,18 +546,17 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
     let introForm: ImageForm | null = null
     let introStrokes: { key: string; s: Strokes } | null = null
     let logoForm: ImageForm | null = null
-    let logoStrokes: { key: string; s: Strokes } | null = null
     let ringForm: Formation | null = null
     let ringSrcU = 0
     // the hero
-    let phase: Phase = reduced ? 'cycle' : 'wait'
+    let phase: Phase = reduced || !hasMilestones ? 'cycle' : 'wait'
     let waitT = 0
     let introK = 0 // the logo being embroidered
     let swapT = 0
     let glideT = 0
-    let penDone = reduced
+    let penDone = reduced || !hasMilestones
     let penAt = 0 // how far past the line's start (J) the pen is: negative while on the mark
-    let revealedAt = reduced ? 0 : -1
+    let revealedAt = reduced || !hasMilestones ? 0 : -1
     let beyond = 0 // past the line's end, how far down the margin the thread has been drawn
     // how far the stages are laid (0..number of stages), and where the visitor's scrolling is taking it
     let prog = reduced ? STAGES.length : 0
@@ -701,26 +682,6 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
 
     const logoImg = new Image()
     logoImg.decoding = 'async'
-    const prepareLogo = (lb: Box) => {
-      dropCanvases(logoForm)
-      logoForm = null
-      if (!logoImg.complete || !logoImg.naturalWidth) return
-      const w = Math.round(lb.width)
-      const h = Math.round(lb.height)
-      if (w < 20 || h < 10) return
-      const key = `${w}x${h}`
-      if (logoStrokes?.key !== key) {
-        const data = readPixels(w, h, (ctx) => ctx.drawImage(logoImg, 0, 0, w, h))
-        if (!data) return
-        logoStrokes = {
-          key,
-          s: stitchStrokes(data, { spacing: Math.max(1.6, w / 420), angle: -1.05, maxLen: Math.max(8, w / 50), start: [0.1444, 0.02], seed: 23 }),
-        }
-      }
-      logoForm = makeForm(lb, logoStrokes.s, { flight: 0.15, landed: 0.9, width: 0.8, bend: 0.4, sag: 0.04, texture: true }, (ctx) =>
-        ctx.drawImage(logoImg, 0, 0, lb.width, lb.height),
-      )
-    }
 
 
     /** the logo the opening embroiders: its stitches laid in step with the thread being used up,
@@ -794,9 +755,9 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       }
       const { pts, front, box } = reduced ? { pts: allFigures(h), front: -1, box: null } : linePoints(h, p)
       const c = buildCurve(pts)
-      return { c, offset: h.offset, from: c.knots[2], j0: c.knots[Math.min(c.knots.length - 1, h.jTurn + 2)], bandEnd: c.knots[pts.length - tail], front: front >= 0 ? c.knots[front] : -1, box }
+      return { c, offset: h.offset, from: hasMilestones ? c.knots[2] : 0, j0: c.knots[Math.min(c.knots.length - 1, h.jTurn + 2)], bandEnd: hasMilestones ? c.knots[pts.length - tail] : 0, front: front >= 0 ? c.knots[front] : -1, box }
     }
-    let look = { d: 5.4, pitch: 5.4 * 3.1, hairEvery: 7 }
+    let look = { d: 3.2, pitch: 3.2 * 3.1, hairEvery: 7 }
     /** (re)builds A for the hero's present state, keeping the thread's ends where they are */
     const setHeroThread = (bb: Built) => {
       const h = bb.hero
@@ -834,8 +795,8 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       const L = g
       const R = W - g
       const gx = (s: Side) => (s === 'L' ? L : R)
-      // a cord, not a sewing thread: thick enough to read its three plies and their long twist
-      const d = mobile ? 4 : 5.4
+      // a refined cord: slim enough to feel delicate while still showing its three plies and twist
+      const d = mobile ? 2.5 : 3.2
       look = { d, pitch: d * 3.1, hairEvery: 7 }
       const navBottom = 76
       const pregBox = docBox(preg)
@@ -845,15 +806,21 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       // ======== the hero: the logo, the line at the foot of the screen, the shapes on it ========
       const cb = docBox(copy)
       const sb = docBox(heroStage)
-      // the line, with room under it for the captions; a thread laid by hand is never quite straight
-      const bandY = Math.round(sb.top + sb.height - (mobile ? 54 : 60))
+      const heroBox = docBox(hero)
+      const heroEnd = document.querySelector<HTMLElement>('[data-thread="hero-end"]')
+      const heroEndBox = heroEnd ? docBox(heroEnd) : null
+      // when using AuroraHero, start the descending thread RIGHT inside the "First embrace" dot
+      // at the bottom of #home so there is zero visual gap into "For every chapter."
+      const bandY = hasMilestones
+        ? Math.round(sb.top + sb.height - (mobile ? 54 : 60))
+        : Math.round(heroBox.top + heroBox.height - (mobile ? 36 : 39))
       const lineY = (x: number) => bandY + 2.4 * Math.sin(x / 187 + 1.3) + 1.1 * Math.sin(x / 61 + 0.4)
       const rc = mobile ? 18 : 28 // the turn down the margin, at the line's end
       const xC = R - rc
 
       // the logo, formed large in the middle of the line, standing on it, clear of the words
       let lbox: Box | null = null
-      if (!reduced) {
+      if (!reduced && hasMilestones) {
         const hl = Math.floor(
           Math.min(mobile ? 92 : 190, (R - L - 16) / LOGO_W, bandY - 18 - (navBottom + 24), bandY - 18 - (cb.top + cb.height) - 16),
         )
@@ -863,7 +830,7 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       // between the mark and the words, and onto the line again
       const head: Pt[] = []
       let nMark = 0
-      const xS = L + 4
+      const xS = hasMilestones ? L + 4 : xC
       let xJ = xS
       const special: number[] = [] // the line's points the opening leaves and rejoins it by
       const line: Pt[] = []
@@ -948,10 +915,12 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       // the line itself: even points, and three close together at each foot (so a cord's strands
       // leave and rejoin it without moving what lies before)
       const xs: number[] = []
-      for (let x = xS + 48; x < xC - 24; x += 64) if (feet.every((a) => Math.abs(x - a) > 22) && special.every((q) => Math.abs(x - q) > 10)) xs.push(x)
-      for (const a of feet) xs.push(a - 6, a, a + 6)
-      xs.push(...special)
-      xs.sort((p, q) => p - q)
+      if (hasMilestones) {
+        for (let x = xS + 48; x < xC - 24; x += 64) if (feet.every((a) => Math.abs(x - a) > 22) && special.every((q) => Math.abs(x - q) > 10)) xs.push(x)
+        for (const a of feet) xs.push(a - 6, a, a + 6)
+        xs.push(...special)
+        xs.sort((p, q) => p - q)
+      }
       const atIdx = new Map<number, number>()
       const spIdx: number[] = []
       for (const x of xs) {
@@ -964,34 +933,43 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       const jLead = lbox ? spIdx[0] : 0
       const jTurn = lbox ? spIdx[1] : 0
       line.push([xC, lineY(xC)])
-      const iEnd = line.length - 1
-      const yTurn = lineY(xC) + rc
-      line.push(...arcPts(xC, yTurn, rc, -Math.PI / 2, 0, 6).slice(1))
+      const iEnd = hasMilestones ? line.length - 1 : 0
+      const yTurn = hasMilestones ? lineY(xC) + rc : bandY
+      if (hasMilestones) line.push(...arcPts(xC, yTurn, rc, -Math.PI / 2, 0, 6).slice(1))
+      else {
+        line.length = 0
+        line.push([R, bandY - 12], [R, yTurn])
+      }
       // through the photograph's section, down the margin; where the page has risen over it, the
       // cord ties a loop knot: a promise, made before the weeks begin
       // section two's chapter signs are this same rope: it swings in from the margin, draws each
       // sign, and swings back out to the margin below them
-      let yOut = yTurn
       const cp = (window as unknown as { __medwellChapter?: { pts: Pt[] } }).__medwellChapter
-      if (cp && cp.pts.length > 2 && cp.pts[0][1] > yTurn + 320 && cp.pts[cp.pts.length - 1][1] < pregTop - 300) {
+      if (cp && cp.pts.length > 2 && cp.pts[0][1] > yTurn + 40 && cp.pts[cp.pts.length - 1][1] < pregTop - 40) {
         const [ax, ay] = cp.pts[0]
-        const [zx, zy] = cp.pts[cp.pts.length - 1]
-        line.push(...runPts([R, yTurn], [R, ay - 190], 200), [R, ay - 190])
-        line.push([R - 14, ay - 120], [R - 70, ay - 78], [ax + 180, ay - 64], [ax + 40, ay - 44], [ax + 4, ay - 14])
+        const startX = hasMilestones
+          ? R
+          : heroEndBox
+            ? Math.round(heroEndBox.left + heroEndBox.width / 2)
+            : Math.min(R, Math.round((W + Math.min(W, 1400)) / 2 - pad - 4))
+        if (!hasMilestones) {
+          line.length = 0
+          line.push([startX, bandY], [startX, yTurn + 18])
+        }
+        const bendY = Math.max(yTurn + 28, ay - 110)
+        if (bendY > yTurn + 20) line.push(...runPts([startX, yTurn + 18], [startX, bendY], 200), [startX, bendY])
+        const midY = bendY + Math.max(18, (ay - bendY) * 0.5)
+        line.push([startX - 8, midY - 14], [startX - 48, midY + 4], [ax + 140, ay - 46], [ax + 34, ay - 32], [ax + 4, ay - 10])
         line.push(...cp.pts)
-        line.push([zx, zy + 60], [zx + 40, zy + 130], [(zx + R) / 2, zy + 190], [R - 12, zy + 250], [R, zy + 320])
-        yOut = zy + 320
+        // end right where the Menopause spiral finishes — no extra trailing thread below
+      } else {
+        line.push(...runPts([R, yTurn], [R, yTurn + 120], 120), [R, yTurn + 120])
       }
-      const kY = pregTop - H * 0.62
-      if (kY > yOut + 160) {
-        line.push(...runPts([R, yOut], [R, kY], 200), [R, kY])
-        line.push(...loopKnot(R, kY, -1, mobile ? 14 : 21, mobile ? 30 : 46).slice(1))
-        const after = line[line.length - 1]
-        line.push(...runPts(after, [R, pregTop + 24], 200), [R, pregTop + 24])
-      } else line.push(...runPts([R, yOut], [R, pregTop + 24], 200), [R, pregTop + 24])
 
       // the shapes, each placed on its point of the line, turned with it
-      const figures: (Figure | null)[] = STAGES.map((st, i) => {
+      const figures: (Figure | null)[] = !hasMilestones
+        ? []
+        : STAGES.map((st, i) => {
         const ax = anchorX[i]
         const at = atIdx.get(ax)
         if (at === undefined) return null
@@ -1261,120 +1239,29 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
           eyelets()
         }
       }
-      // reviews: a hand-drawn ring round the rating
+      // reviews: curve in cleanly above the lobes and draw a well-proportioned heart framing "Loved across Thanjavur."
       if (badge) {
-        const bb = docBox(badge)
-        const h2 = badge.closest('section')?.querySelector<HTMLElement>('h2')
-        const h2b = h2 ? docBox(h2) : null
-        const bcx = bb.left + bb.width / 2
-        const bcy = bb.top + bb.height / 2
-        const bside: Side = bcx > W / 2 ? 'R' : 'L'
-        const rx = bb.width / 2 + (mobile ? 14 : 22)
-        const ry = bb.height / 2 + (mobile ? 12 : 16)
-        const sideX = bside === 'R' ? bcx + rx : bcx - rx
-        if (bside !== side) {
-          // over to the rating's side, in the gap above it
-          const loopTop = bcy - ry
-          const h2Bottom = h2b ? h2b.top + h2b.height : -Infinity
-          const crossY = h2Bottom < loopTop - 24 ? (h2Bottom + loopTop) / 2 : loopTop - 20
-          down(crossY - 30)
-          const dir = bside === 'R' ? 1 : -1
-          const from: Pt = [gx(side) + dir * 30, crossY]
-          const to: Pt = [sideX + dir * 24, crossY]
-          ptsB.push(from, ...runPts(from, to, 120), to)
-          side = bside
-        } else down(bcy - ry - 46)
-        // a heart drawn round the rating: the trust of the women who wrote these
-        const heart = heartAround(bb, mobile ? 8 : 12)
-        ptsB.push([heart[0][0] + (side === 'R' ? 30 : -30), heart[0][1] - 40], ...heart)
-        ptsB.push([gx(side) + (side === 'R' ? -8 : 8), bcy + ry + 50], [gx(side), bcy + ry + 120])
-      }
-      // our care: the cards hang on the thread. Row by row it runs along just above them, crossing
-      // the page from one margin to the other, and loops once through the ring on each card's top
-      const careList = care?.querySelector<HTMLElement>('ul')
-      if (careList) {
-        const boxes = (Array.from(careList.children) as HTMLElement[]).map(docBox)
-        const rows: Box[][] = []
-        for (const bx of boxes) {
-          const row = rows.find((r) => Math.abs(r[0].top - bx.top) < 8)
-          if (row) row.push(bx)
-          else rows.push([bx])
-        }
-        for (const row of rows) {
-          row.sort((a, c) => a.left - c.left)
-          const y = row[0].top - (mobile ? 30 : 44)
-          const dir = side === 'R' ? -1 : 1
-          const order = dir > 0 ? row : [...row].reverse()
-          down(y - 90)
-          ptsB.push([gx(side) + dir * 16, y - 30], [gx(side) + dir * 60, y - 4])
-          for (const bx of order) {
-            const cx = bx.left + bx.width / 2
-            const ringY = bx.top
-            const span = Math.min(70, bx.width * 0.3)
-            // the cord sags a little toward each card, drops through its ring and ties off
-            // a small, tight hitch: down to the card's ring, once round it, and back up to the line
-            const kr = mobile ? 5 : 6.5
-            ptsB.push([cx - dir * span, y + 4], [cx - dir * (kr + 10), ringY - 22], [cx - dir * kr * 0.9, ringY - kr - 3])
-            for (let i = 0; i <= 18; i++) {
-              const t = -Math.PI / 2 - dir * (Math.PI * 0.15) + dir * ((i / 18) * Math.PI * 2.3)
-              ptsB.push([cx + kr * Math.cos(t), ringY + kr * Math.sin(t)])
-            }
-            ptsB.push([cx + dir * (kr + 10), ringY - 22], [cx + dir * span, y + 4])
-          }
-          side = dir > 0 ? 'R' : 'L'
-          ptsB.push([gx(side) - dir * 60, y - 2], [gx(side) - dir * 14, y + 30], [gx(side), y + 90])
-        }
-        down(docBox(care as HTMLElement).top + docBox(care as HTMLElement).height - 40)
-      }
-      // booking: a bow tied after "Let's begin." (everything is ready), then down beside the photograph
-      const begin = booking?.closest('section')?.querySelector<HTMLElement>('h2 em')
-      let bowTied = false
-      if (begin && booking && !mobile) {
-        const eb = docBox(begin)
-        const pb = docBox(booking)
-        const bx = eb.left + eb.width + 90
-        const by = eb.top + eb.height * 0.55
-        // only in the open gap between the words and the photograph, never across either
-        if (bx + 60 < pb.left && side === 'R') {
-          const yOver = pb.top - 40
-          down(yOver - 60)
-          ptsB.push([R - 30, yOver], ...runPts([R - 30, yOver], [bx + 30, yOver], 120), [bx + 30, yOver])
-          ptsB.push([bx + 8, yOver + 40], ...runPts([bx + 4, yOver + 60], [bx, by - 40], 100), [bx, by - 32])
-          ptsB.push(...bowAt(bx, by, 40, 28, 1))
-          // the tail runs on down the gap, then under the photograph back to the margin
-          const yLow = pb.top + pb.height + 50
-          const t = ptsB[ptsB.length - 1]
-          ptsB.push(...runPts(t, [t[0] + 10, yLow - 40], 120), [t[0] + 10, yLow - 40], [(t[0] + R) / 2, yLow], [R - 20, yLow + 20], [R, yLow + 90])
-          bowTied = true
+        const titleEl = badge.closest('section')?.querySelector<HTMLElement>('[data-thread-anchor="reviews-title"]')
+          ?? badge.closest('section')?.querySelector<HTMLElement>('h2')
+        if (titleEl) {
+          const tb = docBox(titleEl)
+          const heart = heartAround(tb, mobile ? 20 : 28, mobile ? 22 : 30)
+          const topY = Math.min(...heart.map((p) => p[1]))
+          const entryY = Math.round(topY - 22)
+          const dip = heart[0]
+          down(entryY - 18)
+          // Approach cleanly from above the heart dip — never crossing across a lobe
+          ptsB.push(
+            [gx(side) + (side === 'R' ? -20 : 20), entryY],
+            [dip[0] + (side === 'R' ? 28 : -28), entryY],
+            [dip[0], dip[1] - 10],
+            ...heart,
+          )
+        } else {
+          const bb = docBox(badge)
+          down(bb.top - 40)
         }
       }
-      if (booking && !bowTied) {
-        const pb = docBox(booking)
-        const near = side === 'R' ? pb.left + pb.width > W * 0.55 : pb.left < W * 0.45
-        if (near && pb.height > 80) {
-          const fx = side === 'R' ? Math.min(R, pb.left + pb.width + 16) : Math.max(L, pb.left - 16)
-          down(pb.top - 100)
-          ptsB.push([fx + (gx(side) - fx) * 0.4, pb.top - 34], [fx, pb.top + 26])
-          ptsB.push(...runPts([fx, pb.top + 26], [fx, pb.top + pb.height - 26], 120), [fx, pb.top + pb.height - 26])
-          ptsB.push([fx + (gx(side) - fx) * 0.45, pb.top + pb.height + 40], [gx(side), pb.top + pb.height + 110])
-        }
-      }
-      // the footer: down the margin, a turn into the gap above the logo, along it, and a turn down
-      // onto the mark's head
-      const lb = docBox(logo)
-      const headPt: Pt = [lb.left + lb.width * 0.1444, lb.top + lb.height * 0.01]
-      const sweepY = lb.top - (mobile ? 34 : 56)
-      const sweepY2 = sweepY + 10
-      const rad = mobile ? 16 : 26
-      const gx0 = gx(side)
-      const toHead = headPt[0] > gx0 ? 1 : -1
-      down(sweepY - rad)
-      ptsB.push(...arcPts(gx0 + toHead * rad, sweepY - rad, rad, toHead > 0 ? Math.PI : 0, Math.PI / 2, 6).slice(1))
-      const startX = gx0 + toHead * rad
-      const turnX = headPt[0] - toHead * rad
-      if ((turnX - startX) * toHead > 4) ptsB.push(...runPts([startX, sweepY], [turnX, sweepY2], 140), [turnX, sweepY2])
-      ptsB.push(...arcPts(turnX, sweepY2 + rad, rad, -Math.PI / 2, toHead > 0 ? 0 : -Math.PI, 6).slice(1))
-      ptsB.push(headPt)
       const cB = buildCurve(ptsB)
 
 
@@ -1392,10 +1279,11 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
         const c = buildCurve(hr.lead as Pt[])
         return { c, t: new FibreThread(c, { ...look, seed: 7, offset: hr.offset }), shown: b?.Lp ? Math.min(b.Lp.shown, c.length) : 0, drawn: -1 }
       }
-      prepareLogo(lb)
+      dropCanvases(logoForm)
+      logoForm = null
 
       // ======== page tiles: canvases in the page, each only as wide as what it holds ========
-      const logoRegion: Box = { left: lb.left - 60, top: lb.top - 180, width: lb.width + 120, height: lb.height + 330 }
+      const logoRegion: Box = { left: 0, top: 0, width: 0, height: 0 }
       const tiles: Tile[] = []
       // a tile's left edge sits on a whole device pixel (a multiple of 4 px does at any common
       // zoom); its right edge stops at the screen's, or the page would scroll sideways
@@ -1447,7 +1335,7 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
         stageBox,
         thStart,
         thEnd,
-        headY: headPt[1],
+        headY: docH,
         tiles,
         logoRegion,
       }
@@ -1916,8 +1804,8 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
       }
       if (sy + H > bb.pregTop - 50 && sy < bb.pregBottom + 50) paintLane()
 
-      // ---- hand the finished objects over to the page (they are identical, pixel for pixel)
-      setOpacity(logo, smooth(0.965, 1, logoK))
+      // ---- keep footer logo visible (the thread now ends in the Reviews section)
+      setOpacity(logo, 1)
       if (ringK >= 1) ringMask('', frontClip)
       else if (ringK <= 0) ringMask(HIDE_RING, NO_FACE)
       else {
@@ -1963,7 +1851,7 @@ export function ThreadStory({ ready, onReveal }: { ready: boolean; onReveal?: ()
     window.addEventListener('medwell:chapter-path', schedule)
     /** the hero takes the scroll while it has stages to lay (or, at the very top, to take back) */
     const steer = (dy: number) => {
-      if (!b || reduced || window.scrollY > 2) return false
+      if (!b || reduced || !hasMilestones || window.scrollY > 2) return false
       // the opening is still going: hold the page (so nothing is skipped) and hurry it on
       if (phase !== 'cycle' || !penDone) {
         if (dy <= 0) return false

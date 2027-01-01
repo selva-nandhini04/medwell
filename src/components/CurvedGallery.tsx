@@ -1,16 +1,16 @@
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { Photo } from './fx/Photo'
 import { Kicker, StaggerText } from './fx/Text'
 
 const ITEMS = [
-  { name: 'couple-scan', caption: 'Pregnancy & maternity care', alt: 'An expecting couple looking at an ultrasound scan' },
-  { name: 'pregnant-wicker', caption: 'Wellbeing through every trimester', alt: 'An expectant mother resting in a wicker chair' },
-  { name: 'baby-feet', caption: 'Every beginning, cared for', alt: 'A newborn’s tiny feet held in a parent’s hands' },
-  { name: 'baby-finger', caption: 'Safe, gentle deliveries', alt: 'A newborn holding a parent’s finger' },
-  { name: 'mother-kiss', caption: 'Supporting new mothers', alt: 'A mother holding her baby close' },
-  { name: 'mother-lift', caption: 'Postnatal care & recovery', alt: 'A mother holding her smiling baby' },
-  { name: 'yoga', caption: 'Care at every age', alt: 'A smiling grandmother in a white shawl' },
+  { src: '/img/watercolor/gal-1.webp', caption: 'Pregnancy & maternity care', alt: 'Family walking together in soft morning light' },
+  { src: '/img/watercolor/gal-2.webp', caption: 'Wellbeing through every trimester', alt: 'Expectant mother with her young daughter' },
+  { src: '/img/watercolor/gal-3.webp', caption: 'Every beginning, cared for', alt: 'Expectant couple sharing a joyful moment' },
+  { src: '/img/watercolor/gal-4.webp', caption: 'Safe, gentle deliveries', alt: 'Mother smiling warmly holding her newborn' },
+  { src: '/img/watercolor/gal-5.webp', caption: 'Supporting new mothers', alt: 'Three generations sharing a warm embrace' },
+  { src: '/img/watercolor/gal-6.webp', caption: 'Postnatal care & recovery', alt: 'Grandmother and mother smiling together' },
+  { src: '/img/watercolor/gal-7.webp', caption: 'Care at every age', alt: 'Expectant mother resting peacefully' },
+  { src: '/img/watercolor/gal-8.webp', caption: 'Tender first moments', alt: 'Mother smiling closely with her baby' },
 ]
 
 /**
@@ -76,14 +76,14 @@ export function CurvedGallery({ reduced }: { reduced: boolean }) {
         <motion.div ref={strip} data-strip style={{ x }} className="relative flex w-max gap-6 pl-6 pr-[30vw] md:gap-10 md:pl-[8vw]">
           {ITEMS.map((it, i) => (
             <figure
-              key={it.name}
+              key={it.src}
               ref={(el) => {
                 cards.current[i] = el
               }}
               className="w-[min(68vw,36vh)] shrink-0 will-change-transform sm:w-[min(42vw,38vh)] lg:w-[min(25vw,42vh)]"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
-                <Photo name={it.name} alt={it.alt} sizes="(max-width: 768px) 70vw, 30vw" className="h-full w-full object-cover" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-[#ffffff] shadow-[0_18px_40px_-28px_rgba(33,18,80,0.28)]">
+                <img src={it.src} alt={it.alt} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-[clamp(0.5rem,1.6vh,1rem)] flex items-baseline justify-between gap-4">
                 <span className="text-[clamp(0.72rem,1.7vh,0.85rem)] font-semibold text-text/90">{it.caption}</span>

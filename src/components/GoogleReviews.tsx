@@ -3,14 +3,10 @@ import {
   useAnimationFrame,
   useMotionValue,
   useReducedMotion,
-  useScroll,
-  useSpring,
   useTransform,
-  useVelocity,
 } from 'motion/react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import { useIsMobile } from '../lib/hooks'
+import { ArrowUpRight, Star } from 'lucide-react'
+import { useRef } from 'react'
 import { GOOGLE_REVIEWS } from '../data/clinic'
 import { Kicker, Reveal, StaggerText } from './fx/Text'
 import { SideBackdrop } from './fx/SideBackdrop'
@@ -70,38 +66,81 @@ function ReviewCard({ r, className = 'w-[22rem]' }: { r: Review; className?: str
  * (after React Bits' "Scroll Velocity"). Hover or touch slows it to a stop for reading.
  */
 function VelocityRow({ items, baseSpeed }: { items: Review[]; baseSpeed: number }) {
+  const trackRef = useRef<HTMLDivElement>(null)
   const x = useMotionValue(0)
-  const { scrollY } = useScroll()
-  const velocity = useVelocity(scrollY)
-  const smooth = useSpring(velocity, { damping: 50, stiffness: 400 })
-  const boost = useTransform(smooth, [-1000, 0, 1000], [-4, 0, 4], { clamp: false })
-  const dir = useRef(1)
-  const hold = useRef(1) // 1 = moving, eases toward 0 while hovered
+  const hold = useRef(1) // 1 = auto-scrolling, eases to 0 while hovered/dragged
   const holdTarget = useRef(1)
+  const hovering = useRef(false)
+  const dragging = useRef(false)
+  const dragStartX = useRef(0)
+  const dragStartVal = useRef(0)
 
+  const wrap = (v: number) => {
+    while (v <= -50) v += 50
+    while (v > 0) v -= 50
+    return v
+  }
+
+  // Always smoothly auto-scroll unless hovered or dragged by mouse
   useAnimationFrame((_, delta) => {
-    hold.current += (holdTarget.current - hold.current) * 0.08
-    const b = boost.get()
-    if (b < 0) dir.current = -1
-    else if (b > 0) dir.current = 1
-    const move = dir.current * baseSpeed * (delta / 1000) * (1 + Math.abs(b)) * hold.current
-    // the track holds two copies, so wrapping at -50% is seamless
-    let v = x.get() + move
-    if (v <= -50) v += 50
-    if (v > 0) v -= 50
-    x.set(v)
+    hold.current += (holdTarget.current - hold.current) * 0.1
+    if (dragging.current || hold.current < 0.01) return
+    const move = baseSpeed * (delta / 1000) * hold.current
+    x.set(wrap(x.get() + move))
   })
   const tx = useTransform(x, (v) => `${v}%`)
 
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragging.current = true
+    holdTarget.current = 0
+    dragStartX.current = e.clientX
+    dragStartVal.current = x.get()
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) return
+    const w = trackRef.current?.scrollWidth || 1
+    const pctDelta = ((e.clientX - dragStartX.current) / w) * 100
+    x.set(wrap(dragStartVal.current + pctDelta))
+  }
+
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) return
+    dragging.current = false
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
+    if (!hovering.current) holdTarget.current = 1
+  }
+
+  const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    // When hovering over the row, mouse wheel smoothly scrubs left/right
+    if (!hovering.current && Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+    if (!delta) return
+    e.preventDefault()
+    const w = trackRef.current?.scrollWidth || 1
+    x.set(wrap(x.get() - (delta / w) * 100))
+  }
+
   return (
     <div
-      className="overflow-hidden"
-      onPointerEnter={() => (holdTarget.current = 0)}
-      onPointerLeave={() => (holdTarget.current = 1)}
-      onPointerDown={() => (holdTarget.current = 0)}
-      onPointerUp={(e) => e.pointerType !== 'mouse' && window.setTimeout(() => (holdTarget.current = 1), 2500)}
+      className="cursor-grab overflow-hidden select-none active:cursor-grabbing"
+      onPointerEnter={() => {
+        hovering.current = true
+        holdTarget.current = 0
+      }}
+      onPointerLeave={() => {
+        hovering.current = false
+        dragging.current = false
+        holdTarget.current = 1
+      }}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onWheel={onWheel}
     >
-      <motion.div style={{ x: tx }} className="flex w-max">
+      <motion.div ref={trackRef} style={{ x: tx }} className="flex w-max">
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex gap-5 pr-5">
             {items.map((r) => (
@@ -116,114 +155,26 @@ function VelocityRow({ items, baseSpeed }: { items: Review[]; baseSpeed: number 
   )
 }
 
-/**
- * Phones (and reduced motion): a swipeable deck. One card at a time with the next peeking in,
- * snapping into place, with arrows and a counter. It turns on its own until the visitor
- * touches it.
- */
-function SwipeDeck({ items, auto }: { items: Review[]; auto: boolean }) {
-  const ref = useRef<HTMLUListElement>(null)
-  const [i, setI] = useState(0)
-  const [touched, setTouched] = useState(false)
-  const n = items.length
-
-  const go = (k: number) => {
-    const el = ref.current
-    if (!el) return
-    const card = el.children[((k % n) + n) % n] as HTMLElement | undefined
-    if (card) el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' })
-  }
-  const onScroll = () => {
-    const el = ref.current
-    if (!el) return
-    const mid = el.scrollLeft + el.clientWidth / 2
-    let best = 0
-    let bestD = Infinity
-    Array.from(el.children).forEach((c, k) => {
-      const h = c as HTMLElement
-      const d = Math.abs(h.offsetLeft + h.offsetWidth / 2 - mid)
-      if (d < bestD) {
-        bestD = d
-        best = k
-      }
-    })
-    setI(best)
-  }
-  useEffect(() => {
-    if (!auto || touched) return
-    const id = window.setTimeout(() => go(i + 1), 6500)
-    return () => window.clearTimeout(id)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [i, auto, touched])
-
-  return (
-    <div role="region" aria-roledescription="carousel" aria-label="Google reviews">
-      <ul
-        ref={ref}
-        onScroll={onScroll}
-        onPointerDown={() => setTouched(true)}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(1.5rem,calc((100%-22rem)/2))] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {items.map((r, k) => (
-          <li key={r.name} className="flex snap-center" aria-label={`${k + 1} of ${n}`}>
-            <ReviewCard r={r} className="w-[min(84vw,22rem)]" />
-          </li>
-        ))}
-      </ul>
-      <div className="mx-auto mt-6 flex max-w-[22rem] items-center justify-between px-6 sm:px-0">
-        <button
-          type="button"
-          onClick={() => {
-            setTouched(true)
-            go(i - 1)
-          }}
-          aria-label="Previous review"
-          className="orb orb--still h-11 w-11"
-        >
-          <ArrowLeft size={17} />
-        </button>
-        <p className="text-sm tabular-nums text-muted" aria-live="polite">
-          <span className="font-semibold text-text">{i + 1}</span> / {n}
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setTouched(true)
-            go(i + 1)
-          }}
-          aria-label="Next review"
-          className="orb orb--still h-11 w-11"
-        >
-          <ArrowRight size={17} />
-        </button>
-      </div>
-    </div>
-  )
-}
-
 export function GoogleReviews() {
   const reduce = useReducedMotion()
-  // phones and tablets get the swipe deck; the drifting rows need a wide screen and a mouse
-  const narrow = useIsMobile(1024)
-  const [touch] = useState(() => window.matchMedia('(hover: none)').matches)
-  const mobile = narrow || touch
   const items = GOOGLE_REVIEWS.items
-  const half = Math.ceil(items.length / 2)
   const full = Math.floor(GOOGLE_REVIEWS.rating)
   const part = GOOGLE_REVIEWS.rating - full
 
   return (
-    <section aria-label="Google reviews" className="relative overflow-hidden bg-ink-950 py-24 md:py-36">
+    <section aria-label="Google reviews" className="relative overflow-hidden bg-ink-950 py-14 md:py-20">
       <SideBackdrop name="mother-daughter" side="left" position="object-[50%_35%]" width="w-[44%]" opacity="opacity-70" />
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+          <div className="flex flex-col items-start lg:col-span-7">
             <Kicker>Google reviews</Kicker>
-            <StaggerText
-              as="h2"
-              className="display mt-6 text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[3.4rem]"
-              text={'Loved across\n*Thanjavur.*'}
-            />
+            <div data-thread-anchor="reviews-title" className="mt-4 inline-block">
+              <StaggerText
+                as="h2"
+                className="display text-[1.9rem] min-[400px]:text-[2.1rem] sm:text-[2.6rem] lg:text-[3.4rem]"
+                text={'Loved across\n*Thanjavur.*'}
+              />
+            </div>
           </div>
           <Reveal className="lg:col-span-5 lg:justify-self-end">
             <a
@@ -263,22 +214,15 @@ export function GoogleReviews() {
         </div>
       </div>
 
-      {mobile || reduce ? (
-        <div className="relative mt-12 md:mt-20">
-          <SwipeDeck items={items} auto={!reduce} />
-        </div>
-      ) : (
-        <div
-          className="relative mt-20 flex flex-col gap-5"
-          style={{
-            maskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
-            WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
-          }}
-        >
-          <VelocityRow items={items.slice(0, half)} baseSpeed={-1.6} />
-          <VelocityRow items={items.slice(half)} baseSpeed={1.6} />
-        </div>
-      )}
+      <div
+        className="relative mt-12 flex flex-col md:mt-14"
+        style={{
+          maskImage: 'linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)',
+          WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)',
+        }}
+      >
+        <VelocityRow items={items} baseSpeed={reduce ? 0 : -1.2} />
+      </div>
     </section>
   )
 }

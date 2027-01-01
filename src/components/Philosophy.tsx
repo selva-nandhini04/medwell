@@ -14,7 +14,7 @@ export function Philosophy() {
   const imgY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%'])
 
   return (
-    <section id="about" ref={ref} className="relative overflow-hidden bg-ink-950 pb-32 pt-28 md:pb-48 md:pt-44">
+    <section id="about" ref={ref} className="relative overflow-hidden bg-ink-950 pb-16 pt-16 md:pb-24 md:pt-20">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -65,7 +65,7 @@ export function Philosophy() {
       </div>
 
       {/* drifting line of type */}
-      <div className="relative mt-28 md:mt-44">
+      <div className="relative mt-14 md:mt-20">
         <motion.p
           style={{ x: quoteX }}
           aria-hidden
@@ -83,7 +83,7 @@ export function Philosophy() {
       </div>
 
       {/* values as an editorial list, not cards */}
-      <div className="mx-auto mt-28 max-w-[1400px] px-6 md:mt-40 md:px-12">
+      <div className="mx-auto mt-14 max-w-[1400px] px-6 md:mt-20 md:px-12">
         <ol className="border-t border-white/10">
           {PHILOSOPHY.values.map((v, i) => (
             <Reveal

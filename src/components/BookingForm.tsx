@@ -2,7 +2,6 @@ import { MessageCircle } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { CLINIC, VISIT_REASONS } from '../data/clinic'
 import { Kicker, Reveal } from './fx/Text'
-import { SideBackdrop } from './fx/SideBackdrop'
 
 const WA_NUMBER = CLINIC.whatsappHref.replace(/^.*wa\.me\//, '')
 
@@ -35,9 +34,8 @@ export function BookingForm() {
     'mt-2 w-full rounded-xl border border-white/12 bg-white/[0.05] px-4 py-3 text-[0.98rem] text-text outline-none transition-colors placeholder:text-text/35 focus:border-glow/70 focus:bg-white/[0.08]'
 
   return (
-    <section aria-labelledby="booking-title" className="relative overflow-hidden bg-ink-950 pb-16 md:pb-24">
-      <SideBackdrop name="writing" side="left" position="object-[50%_45%]" width="w-[40%]" opacity="opacity-60" />
-      <div className="relative mx-auto grid max-w-[1400px] gap-12 px-6 md:grid-cols-12 md:px-12">
+    <section aria-labelledby="booking-title" className="relative overflow-hidden bg-ink-950 py-12 md:py-16">
+      <div className="relative mx-auto grid max-w-[1200px] items-start gap-8 px-6 md:grid-cols-12 md:px-12 lg:gap-10">
         <div className="md:col-span-5">
           <Kicker>Appointment booking</Kicker>
           <h2 id="booking-title" className="display mt-6 text-[2rem] sm:text-[2.6rem]">
@@ -49,27 +47,29 @@ export function BookingForm() {
           </p>
         </div>
 
-        <Reveal className="md:col-span-6 md:col-start-7">
-          <form onSubmit={onSubmit} className="glass grid gap-5 p-6 md:p-9">
-            <label className="block">
-              <span className="label">Name</span>
-              <input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={field} placeholder="Your full name" />
-            </label>
-            <label className="block">
-              <span className="label">Phone</span>
-              <input
-                required
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                pattern="[0-9+ \-]{10,15}"
-                title="A 10-digit mobile number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className={field}
-                placeholder="10-digit mobile number"
-              />
-            </label>
+        <Reveal className="md:col-span-7 md:col-start-6">
+          <form onSubmit={onSubmit} className="glass grid gap-4 p-6 md:p-7">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="label">Name</span>
+                <input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={field} placeholder="Your full name" />
+              </label>
+              <label className="block">
+                <span className="label">Phone</span>
+                <input
+                  required
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  pattern="[0-9+ \-]{10,15}"
+                  title="A 10-digit mobile number"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className={field}
+                  placeholder="10-digit mobile number"
+                />
+              </label>
+            </div>
             <fieldset>
               <legend className="label">Reason for visit</legend>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -83,7 +83,7 @@ export function BookingForm() {
             </fieldset>
             <label className="block">
               <span className="label">Preferred date</span>
-              <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className={`${field} [color-scheme:dark]`} />
+              <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className={`${field} [color-scheme:light]`} />
             </label>
             <button type="submit" className="cta mt-2 justify-between">
               <span>Send request on WhatsApp</span>

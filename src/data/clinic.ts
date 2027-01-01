@@ -301,7 +301,7 @@ export const TESTIMONIALS = [
 export const GOOGLE_REVIEWS = {
   rating: 4.9,
   count: 147,
-  href: 'https://share.google/LUqcQX0NoHLg8Dkyf',
+  href: 'https://www.google.com/search?q=Medwell+Women%27s+Clinic&kgmid=/g/11rb0svdlg#lrd=0x3baab9f9d9d68c8f:0x6823936a2e186b24,1',
   items: [
     { name: 'Sindhu R.', text: 'My heartfelt thanks to Medwell Clinic and Dr. Anushya for making my motherhood journey so beautiful and memorable. Dr. Anushya is truly an amazing doctor – kind, friendly, caring, and supportive, just like an elder sister.' },
     { name: 'Keerthika C.', text: 'I first started coming here for a different medical issue and felt so comfortable with Dr. Anushya that I decided to continue with her for my entire pregnancy journey. She always welcomes with a warm smile that instantly gives a great hope.' },

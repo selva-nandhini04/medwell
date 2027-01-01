@@ -32,7 +32,7 @@ export function WhyMedwell() {
   const clip = useTransform(scrollYProgress, [0, 0.35], ['inset(8% 6% 8% 6% round 2rem)', 'inset(0% 0% 0% 0% round 0rem)'])
 
   return (
-    <section id="why" className="relative overflow-hidden bg-ink-950 pt-28 md:pt-44">
+    <section id="why" className="relative overflow-hidden bg-ink-950 pt-14 md:pt-20">
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
         <Kicker>Why Medwell</Kicker>
         <StaggerText
@@ -43,7 +43,7 @@ export function WhyMedwell() {
       </div>
 
       {/* full-bleed photograph that opens to the edges, figures set on it */}
-      <motion.div ref={band} style={{ clipPath: clip }} className="relative mt-16 h-[110svh] overflow-hidden md:mt-24">
+      <motion.div ref={band} style={{ clipPath: clip }} className="relative mt-10 h-[85svh] overflow-hidden md:mt-14">
         <motion.div style={{ y: imgY }} className="absolute -inset-y-[14%] inset-x-0">
           <Photo
             name="newborn-window"
@@ -71,20 +71,24 @@ export function WhyMedwell() {
         </div>
       </motion.div>
 
-      <div className="relative mx-auto max-w-[1400px] px-6 pb-28 md:px-12 md:pb-44">
-        <ul className="mt-20 md:mt-28">
+      <div className="relative mx-auto max-w-[1320px] px-6 pb-14 md:px-12 md:pb-20">
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {DIFFERENTIATORS.map((d, i) => (
-            <Reveal
-              as="li"
-              key={d.title}
-              delay={i * 0.04}
-              className="group grid gap-3 border-t border-white/10 py-9 last:border-b md:grid-cols-12 md:gap-8 md:py-12"
-            >
-              <h3 className="display flex items-baseline gap-5 text-[1.45rem] leading-[1.1] transition-[color,transform] duration-700 group-hover:translate-x-2 group-hover:text-glow md:col-span-6 md:text-[2.1rem]">
-                <span className="index-num shrink-0 text-sm tracking-normal md:text-base">{String(i + 1).padStart(2, '0')}</span>
-                <span>{d.title}</span>
-              </h3>
-              <p className="leading-relaxed text-muted md:col-span-5 md:col-start-8 md:pt-2">{d.body}</p>
+            <Reveal as="li" key={d.title} delay={(i % 3) * 0.06} className="flex">
+              <article className="group flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-[#ffffff] p-5 shadow-[0_20px_48px_-30px_rgba(33,18,80,0.3)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_28px_64px_-28px_rgba(65,32,169,0.4)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#f8f5fc]">
+                  <img
+                    src={`/img/watercolor/why-${i + 1}.webp`}
+                    alt={d.title}
+                    loading="lazy"
+                    className="h-full w-full object-contain object-bottom p-2 mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  />
+                </div>
+                <h3 className="display mt-5 text-[1.28rem] font-semibold leading-[1.2] text-text transition-colors group-hover:text-brand">
+                  {d.title}
+                </h3>
+                <p className="mt-2.5 flex-1 text-[0.94rem] leading-relaxed text-muted">{d.body}</p>
+              </article>
             </Reveal>
           ))}
         </ul>

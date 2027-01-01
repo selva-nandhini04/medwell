@@ -49,7 +49,7 @@ function DepthPhoto() {
 
 export function Doctors() {
   return (
-    <section id="doctors" aria-labelledby="doctors-title" className="relative bg-ink-950 py-28 md:py-44">
+    <section id="doctors" aria-labelledby="doctors-title" className="relative bg-ink-950 py-14 md:py-20">
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <Kicker>Meet our doctor</Kicker>
         <div className="mt-10 grid gap-14 lg:grid-cols-12 lg:gap-10">
